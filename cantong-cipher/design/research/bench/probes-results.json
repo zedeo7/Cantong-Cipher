@@ -1,0 +1,75 @@
+{
+  "purpose": "filter probe; sizes/time are local observations only",
+  "cases": {
+    "x86-bcj-on-binary": {
+      "input_bytes": 10557440,
+      "compressed_bytes": 2279460,
+      "compress_wall_s_median": 2.14339,
+      "decompress_wall_s_median": 0.11894,
+      "compress_peak_bytes": 99033088,
+      "decompress_peak_bytes": 12382208,
+      "command": [
+        "xz.EXE",
+        "-z",
+        "-c",
+        "-T1",
+        "--check=crc32",
+        "--x86",
+        "--lzma2=preset=6,dict=8MiB"
+      ],
+      "roundtrip_sha256_ok": true
+    },
+    "xz6-no-filter-on-binary": {
+      "input_bytes": 10557440,
+      "compressed_bytes": 2353612,
+      "compress_wall_s_median": 2.07721,
+      "decompress_wall_s_median": 0.10749,
+      "compress_peak_bytes": 99049472,
+      "decompress_peak_bytes": 12374016,
+      "command": [
+        "xz.EXE",
+        "-z",
+        "-c",
+        "-T1",
+        "-6",
+        "--check=crc32"
+      ],
+      "roundtrip_sha256_ok": true
+    },
+    "delta2-on-stereo16-wav-tar": {
+      "input_bytes": 4198400,
+      "compressed_bytes": 3261232,
+      "compress_wall_s_median": 0.74226,
+      "decompress_wall_s_median": 0.13879,
+      "compress_peak_bytes": 58998784,
+      "decompress_peak_bytes": 8241152,
+      "command": [
+        "xz.EXE",
+        "-z",
+        "-c",
+        "-T1",
+        "--check=crc32",
+        "--delta=dist=2",
+        "--lzma2=preset=6,dict=8MiB"
+      ],
+      "roundtrip_sha256_ok": true
+    },
+    "xz6-no-filter-on-stereo16-wav-tar": {
+      "input_bytes": 4198400,
+      "compressed_bytes": 3232792,
+      "compress_wall_s_median": 0.67541,
+      "decompress_wall_s_median": 0.13839,
+      "compress_peak_bytes": 59047936,
+      "decompress_peak_bytes": 8228864,
+      "command": [
+        "xz.EXE",
+        "-z",
+        "-c",
+        "-T1",
+        "-6",
+        "--check=crc32"
+      ],
+      "roundtrip_sha256_ok": true
+    }
+  }
+}

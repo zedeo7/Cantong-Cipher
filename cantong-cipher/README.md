@@ -11,6 +11,22 @@
 - 同文 DOCX/PDF（若已生成）：`papers/Cantong-Cipher-Preprint-2026-12-26.docx` / `.pdf`。
 - [命名说明：参同密码 / Cantong Cipher](NAMING.md)
 - [路线图（G3.7 起至下一代算法）](ROADMAP.md)
+- **新（2026-12-26 后续）**：[7z 压缩研究与极简软件设计](design/CANTONG-7Z-DESIGN.md) · [cantong 加密压缩原型实现与验证](PROTOTYPE.md) · [原型独立复核报告](PROTOTYPE-REVIEW.md) · 预编译原型在 [bin/](bin/)
+
+## 最新进展：cantong 加密压缩原型（`0.1.0-prototype`）
+
+为了把“高压缩”真正做出来，新增了纯 Go、CGO-free 的 **`cantong`** 原型（源码在 `argoseal/cmd/cantong/`，二进制在 [bin/](bin/)）：
+
+```powershell
+cantong pack   --to me.recipient.json -o docs.ctar --level 5 DIR
+cantong unpack -i docs.ctar -o DIR.restored --vault me.avlt --passphrase-file pass.txt
+```
+
+- 外层仍是**未改动的 Cantong-S / A2-S（`ARGSEAL3` suite 4，opaque payload）**，Vault/X-Wing/XChaCha20-Poly1305 安全骨架完全复用；不把实验性的 T64-2 放进压缩数据路径。
+- 加密载荷内是 **CTP1 10 字节头 + 单一 xz/LZMA2 流包裹的确定性 tar**（`github.com/ulikunitz/xz v0.5.18`，纯 Go）。整个 tar 一个 solid 流，字典窗口跨文件/跨原 1 MiB 边界；这是向 7-Zip 学习的第一阶段。
+- 默认 level 5（16 MiB 字典）；`pack` 只写 CTP1 codec=1，`unpack` 显式按 CTP1 选码、`SingleStream`/`DictCap`/独立 `--max-output`/安全 tar 提取/私有 staging；仅完整 Footer、xz EOF 与限额全部通过后才提交新目录。
+- 实测（Windows/amd64，重复源码语料 570 文件、9,133,302 B）：`cantong` 默认 705,454 B，旧 `a2pack --compress auto/zstd` 2,874,763 B、DEFLATE 3,382,523 B；对未重复源码树约比旧 `a2pack auto` 小 2.8%（单次采样）。数字证据可复核性被独立复核列为 Low（缺固定基准脚本/原始记录），不是产品性能承诺；限制和 UOS 矩阵见 [PROTOTYPE.md](PROTOTYPE.md) 与 [原型复核](PROTOTYPE-REVIEW.md)。
+- 已知限制：无 `vault-init/vault-pub`、不支持单文件/管道/随机访问/多卷；Linux 产物仅交叉编译，未在真实 UOS/Linux 运行；尚未外部审计。后续 v4 草案（原始 LZMA2 块、BCJ 可选、逻辑内容流、加密 manifest）见 [设计报告](design/CANTONG-7Z-DESIGN.md)，**不是已实现格式**。
 
 ## 当前结论（一句话版）
 
@@ -38,6 +54,10 @@ cantong-cipher/
   README.md          本页
   NAMING.md          名称、寓意、旧标识关系、备选
   ROADMAP.md         从 G3.7 到 G4/G5/G6 与下一代算法的路线
+  PROTOTYPE.md       cantong 0.1.0-prototype 用法、格式、测试、基准与限制
+  PROTOTYPE-REVIEW.md 独立复核（无未关闭 Blocker/High/Medium；F-01 已修复，余 Low 基准可复核性）
+  design/            7z 压缩设计 CANTONG-7Z-DESIGN.md + 研究数据
+  bin/               cantong 预编译原型（Windows + Linux 多架构）
   papers/            预印本 Markdown + DOCX/PDF
 ```
 

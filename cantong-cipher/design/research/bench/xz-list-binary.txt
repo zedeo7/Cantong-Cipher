@@ -1,0 +1,14 @@
+C:\Users\Administrator\Documents\deepseek-harness\default-workspace\请假侠\cantong-cipher\design\research\bench\out\xz6-no-filter-on-binary.xz (1/1)
+  Streams:           1
+  Blocks:            1
+  Compressed size:   2298.4 KiB (2353612 B)
+  Uncompressed size: 10.1 MiB (10557440 B)
+  Ratio:             0.223
+  Check:             CRC32
+  Stream Padding:    0 B
+  Streams:
+    Stream    Blocks      CompOffset    UncompOffset        CompSize      UncompSize  Ratio  Check      Padding
+         1         1               0               0         2353612        10557440  0.223  CRC32            0
+  Blocks:
+    Stream     Block      CompOffset    UncompOffset       TotalSize      UncompSize  Ratio  Check
+         1         1              12               0         2353572        10557440  0.223  CRC32

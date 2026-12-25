@@ -18,6 +18,23 @@ GitHub repository name uses a hyphen because repository names cannot contain spa
 
 ## What is in this repository?
 
+### 7z-inspired compression prototype: `cantong` 0.1.0
+
+A first, low-risk compression front-end is now included (2026-12-26 follow-up):
+
+- **[Design study: Cantong 7z compression](cantong-cipher/design/CANTONG-7Z-DESIGN.md)** — what to learn from 7-Zip (LZMA2 solid blocks; optional BCJ later; no 7z container/AES/PPMd in the first cut), a v4 draft with an encrypted manifest and block-level codecs, and a UOS architecture matrix.
+- **[Prototype implementation and verification](cantong-cipher/PROTOTYPE.md)** — `cantong pack/unpack` in `argoseal/cmd/cantong/` (pure Go, CGO-free; prebuilt binaries in `cantong-cipher/bin/`). A `.ctar` file is still an **A2-S suite-4 archive**: its encrypted opaque payload is `CTP1(10 B) || single xz/LZMA2 stream(deterministic tar)`. The whole tar is one solid LZMA2 stream, so the dictionary crosses the old 1 MiB frame boundaries and file boundaries.
+- **[Independent prototype review](cantong-cipher/PROTOTYPE-REVIEW.md)** — no open Blocker/High/Medium after the F-01 error-precedence fix; remaining Low is weak reproducibility of the single-run benchmark, plus an Info note. Not production/audited software.
+
+Quick usage (Vault and recipient bundle are created by the existing `argoseal` CLI):
+
+```powershell
+cantong pack   --to me.recipient.json -o docs.ctar --level 5 DIR
+cantong unpack -i docs.ctar -o DIR.restored --vault me.avlt --passphrase-file pass.txt
+```
+
+On the 570-file / 9.13 MB repeated-source test corpus, `cantong` level 5 produced 705,454 B vs `a2pack --compress auto/zstd` 2,874,763 B and `deflate` 3,382,523 B; on a 1.52 MB non-repeated source tree it was 2.8% smaller than `a2pack auto` (single-run observations, not a benchmark guarantee). T64-2/Cantong-X is deliberately **not** used in this stable compression path. UOS notes: pure-Go amd64/arm64 are the primary targets; loong64 needs ABI 2.0/kernel 5.19+ (older ABI 1.0 UOS needs a different toolchain/real-machine test); mips64le is a secondary port; sw64 is not a Go architecture. No real UOS/Linux execution has been done yet.
+
 ### Cantong-S (stable plane; suite 4)
 
 - A local **Vault** unlocks an X-Wing identity seed once with Argon2id; the seed is wrapped with XChaCha20-Poly1305.

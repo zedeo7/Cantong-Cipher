@@ -36,6 +36,14 @@
 
 **G3.7 首批快照（2026-12-26 更晚）**：P1 已把 s=4 的 8 个 WLOG cube 全部证为 UNSAT（DRUP 留证；RUP 未完成完整独立检查，因此证据等级为 solver/DRUP-produced，部分 RUP 支持），K≤30 的 `(w0,s)` 网格覆盖由 24/240 提升到 **32/240**，s≥5 未开始。P3 新割把并集提升到 23,993 行，主问题重放仍 Optimal 20，**B_bit 仍 OPEN [20,32]、无新下界、无 <32 见证**。这些是子智能体收尾报告，尚未经独立终审；不可比 G3.3/G3.4 的已闭合结论。
 
+## 2A. 高压缩工作流（2026-12-26 后续，独立于 G3）
+
+- **设计**：[CANTONG-7Z-DESIGN.md](design/CANTONG-7Z-DESIGN.md) 已梳理 7z 的 LZMA2 solid、BCJ/BCJ2、Delta、PPMd、BZip2、DEFLATE、zstd 的取舍；建议第一阶段只采用 **LZMA2 solid**（保留 raw/DEFLATE/zstd），BCJ x86/ARM64 只作为后续可选过滤器，PPMd/BZip2/Delta/BCJ2 不进入首版 v4；不采用 7z AES/容器。设计还给出独立 **CANTONG4/version4/suite6** 草案（加密 manifest、逻辑内容流、块级格式），**未冻结、未实现**。
+- **原型**：[PROTOTYPE.md](PROTOTYPE.md) 与 `argoseal/cmd/cantong/` 实现 `cantong 0.1.0-prototype`：`.ctar` = 未改动的 A2-S suite 4 opaque payload 内 CTP1 10B + 单一 xz/LZMA2 确定性 tar solid 流；纯 Go（`github.com/ulikunitz/xz v0.5.18`）、CGO-free；5 个目标交叉编译（Windows/Linux amd64、Linux arm64/loong64/mips64le）；无 T64-2。
+- **证据（当前原型实测）**：570 文件/9,133,302 B 重复源码语料，`cantong --level 5` 705,454 B vs `a2pack auto/zstd` 2,874,763 B、DEFLATE 3,382,523 B；非重复源码树 476,434 B vs auto 490,241 B（单次采样，非审计结论）。测试：`go test -mod=vendor ./...` 与 `go vet` 通过；`cmd/cantong` 15 顶层/129 PASS 事件；独立复核 [PROTOTYPE-REVIEW.md](PROTOTYPE-REVIEW.md) 无未关闭 Blocker/High/Medium（F-01 错误优先级已修复并复跑；F-02 设计稿差异已用头部对齐说明关闭；只剩 Low 基准原始证据不足与 Info mtime 措辞）。 
+- **UOS 兼容边界**：首发目标是 **linux/amd64、linux/arm64**（纯 Go 静态、CGO_ENABLED=0）。`linux/loong64` 需内核 5.19+/ABI2.0，旧 UOS ABI1.0 需 Loongnix 工具链和真机；`linux/mips64le` 为次级端口；`linux/sw64` 不在上游 Go 架构列表。**尚未在真实 UOS/Linux 上运行**，不能对全部国产平台声称已验证。
+- **下一步**：独立复核（安全/实现）、真实 Linux/UOS 真机测试、公开 A/B 基准（cantong xz/none vs a2pack auto/none/zstd）、v4 设计评审后才考虑新格式；不把“高安全已实现”写成已发生事实。
+
 ## 3. 通向 Cantong Cipher 下一代算法：四个工作流
 
 ### 3.1 安全理论（G3→G4）
@@ -52,6 +60,7 @@
 
 ### 3.3 高压缩能力
 - 现有：1 MiB 帧，raw/DEFLATE/zstd 逐帧候选、严格单成员解码、1 MiB 解码上限、逐帧认证；短帧/尾部规则。
+- **新原型**（2026-12-26 后续）：`.ctar` 用 CTP1 + 单 xz/LZMA2 solid 流跨越整个 tar（跨文件窗口不受 1 MiB 帧限制），A2-S 外层保持逐 1 MiB AEAD；纯 Go/LZMA2 的压缩优势已实测，见 [PROTOTYPE.md](PROTOTYPE.md)。下一步是独立的 UOS 真机测试、完整 A/B 基准和后续 v4 草案评审（加密 manifest、块级压缩 ID、可选 BCJ）。
 - 计划：公开基准（文本/二进制/随机/混合；压缩率、吞吐、内存、对抗压缩长度），确认哪些负载采用哪种压缩策略；考虑更细流式编码与 header 开销（单接收者 1272 B 目前可接受，需量化）。
 - 压缩**始终在 AEAD 内层**且不改变侧信道事实；高压缩目标不以牺牲密码学验证为代价。
 

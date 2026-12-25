@@ -1,0 +1,959 @@
+{
+  "environment": {
+    "python": "3.9.1 (tags/v3.9.1:1e5d33e, Dec  7 2020, 17:08:21) [MSC v.1927 64 bit (AMD64)]",
+    "os": "win32",
+    "xz": "xz (XZ Utils) 5.6.4",
+    "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+    "repeat": 3,
+    "timer": "time.perf_counter wall time; no CPU pinning, no warmup beyond first timed run",
+    "memory": "maximum sampled PeakWorkingSetSize of the direct tool process (4 ms poll); Windows only",
+    "solid_commands": {
+      "xz6-crc32": [
+        "C:\\Users\\Administrator\\miniconda3\\Library\\bin\\xz.EXE",
+        "-z",
+        "-c",
+        "-T1",
+        "-6",
+        "--check=crc32"
+      ],
+      "xz9-crc32": [
+        "C:\\Users\\Administrator\\miniconda3\\Library\\bin\\xz.EXE",
+        "-z",
+        "-c",
+        "-T1",
+        "-9",
+        "--check=crc32"
+      ],
+      "zstd3": [
+        "C:\\Users\\Administrator\\miniconda3\\Library\\bin\\zstd.EXE",
+        "-3",
+        "--single-thread",
+        "--check",
+        "-q",
+        "-c"
+      ],
+      "zstd19": [
+        "C:\\Users\\Administrator\\miniconda3\\Library\\bin\\zstd.EXE",
+        "-19",
+        "--single-thread",
+        "--check",
+        "-q",
+        "-c"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "corpus": "text",
+      "method": "xz6-crc32",
+      "input_tar_bytes": 1597440,
+      "compressed_bytes": 465536,
+      "ratio_compressed_over_tar": 0.291426,
+      "tiny_percent": 70.857,
+      "compress_wall_s_median": 0.33748,
+      "decompress_wall_s_median": 0.03057,
+      "compress_peak_bytes": 35794944,
+      "decompress_peak_bytes": 5627904,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 0.3347074,
+            "peak_working_set_bytes": 35794944
+          },
+          {
+            "wall_s": 0.3374843999999999,
+            "peak_working_set_bytes": 35778560
+          },
+          {
+            "wall_s": 0.35184119999999997,
+            "peak_working_set_bytes": 35753984
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.03057199999999982,
+            "peak_working_set_bytes": 5627904
+          },
+          {
+            "wall_s": 0.029984599999999917,
+            "peak_working_set_bytes": 5582848
+          },
+          {
+            "wall_s": 0.030738799999999955,
+            "peak_working_set_bytes": 5591040
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "text",
+      "method": "xz9-crc32",
+      "input_tar_bytes": 1597440,
+      "compressed_bytes": 465536,
+      "ratio_compressed_over_tar": 0.291426,
+      "tiny_percent": 70.857,
+      "compress_wall_s_median": 0.36892,
+      "decompress_wall_s_median": 0.03039,
+      "compress_peak_bytes": 85630976,
+      "decompress_peak_bytes": 5627904,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 0.3502467,
+            "peak_working_set_bytes": 85590016
+          },
+          {
+            "wall_s": 0.368916,
+            "peak_working_set_bytes": 85630976
+          },
+          {
+            "wall_s": 0.4001304000000001,
+            "peak_working_set_bytes": 85606400
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.030391299999999788,
+            "peak_working_set_bytes": 5627904
+          },
+          {
+            "wall_s": 0.03050979999999992,
+            "peak_working_set_bytes": 5611520
+          },
+          {
+            "wall_s": 0.03030210000000011,
+            "peak_working_set_bytes": 5570560
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "text",
+      "method": "zstd3",
+      "input_tar_bytes": 1597440,
+      "compressed_bytes": 595158,
+      "ratio_compressed_over_tar": 0.37257,
+      "tiny_percent": 62.743,
+      "compress_wall_s_median": 0.03029,
+      "decompress_wall_s_median": 0.01467,
+      "compress_peak_bytes": 8286208,
+      "decompress_peak_bytes": 6864896,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 0.028507599999999744,
+            "peak_working_set_bytes": 8273920
+          },
+          {
+            "wall_s": 0.03061500000000006,
+            "peak_working_set_bytes": 8286208
+          },
+          {
+            "wall_s": 0.030291099999999904,
+            "peak_working_set_bytes": 8232960
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.014671499999999948,
+            "peak_working_set_bytes": 6823936
+          },
+          {
+            "wall_s": 0.0149250000000003,
+            "peak_working_set_bytes": 6836224
+          },
+          {
+            "wall_s": 0.014646000000000381,
+            "peak_working_set_bytes": 6864896
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "text",
+      "method": "zstd19",
+      "input_tar_bytes": 1597440,
+      "compressed_bytes": 477744,
+      "ratio_compressed_over_tar": 0.299069,
+      "tiny_percent": 70.093,
+      "compress_wall_s_median": 0.30411,
+      "decompress_wall_s_median": 0.01512,
+      "compress_peak_bytes": 41676800,
+      "decompress_peak_bytes": 6696960,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 0.3041073000000001,
+            "peak_working_set_bytes": 41656320
+          },
+          {
+            "wall_s": 0.32289520000000005,
+            "peak_working_set_bytes": 41660416
+          },
+          {
+            "wall_s": 0.2929111,
+            "peak_working_set_bytes": 41676800
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.015121600000000512,
+            "peak_working_set_bytes": 6688768
+          },
+          {
+            "wall_s": 0.015249700000000033,
+            "peak_working_set_bytes": 6696960
+          },
+          {
+            "wall_s": 0.015082299999999549,
+            "peak_working_set_bytes": 6688768
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "source",
+      "method": "xz6-crc32",
+      "input_tar_bytes": 13035520,
+      "compressed_bytes": 920504,
+      "ratio_compressed_over_tar": 0.070615,
+      "tiny_percent": 92.938,
+      "compress_wall_s_median": 1.92026,
+      "decompress_wall_s_median": 0.06133,
+      "compress_peak_bytes": 101527552,
+      "decompress_peak_bytes": 12369920,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 1.9201189000000003,
+            "peak_working_set_bytes": 101478400
+          },
+          {
+            "wall_s": 1.9202630999999997,
+            "peak_working_set_bytes": 101466112
+          },
+          {
+            "wall_s": 1.9266020000000008,
+            "peak_working_set_bytes": 101527552
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.0612212999999997,
+            "peak_working_set_bytes": 12361728
+          },
+          {
+            "wall_s": 0.06132679999999979,
+            "peak_working_set_bytes": 12369920
+          },
+          {
+            "wall_s": 0.06141810000000092,
+            "peak_working_set_bytes": 12365824
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "source",
+      "method": "xz9-crc32",
+      "input_tar_bytes": 13035520,
+      "compressed_bytes": 920252,
+      "ratio_compressed_over_tar": 0.070596,
+      "tiny_percent": 92.94,
+      "compress_wall_s_median": 2.03542,
+      "decompress_wall_s_median": 0.0613,
+      "compress_peak_bytes": 187830272,
+      "decompress_peak_bytes": 17068032,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 2.0186642,
+            "peak_working_set_bytes": 187830272
+          },
+          {
+            "wall_s": 2.035418999999999,
+            "peak_working_set_bytes": 187789312
+          },
+          {
+            "wall_s": 2.0370322000000005,
+            "peak_working_set_bytes": 187797504
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.060629800000000955,
+            "peak_working_set_bytes": 17014784
+          },
+          {
+            "wall_s": 0.0613022999999977,
+            "peak_working_set_bytes": 17043456
+          },
+          {
+            "wall_s": 0.061686800000000375,
+            "peak_working_set_bytes": 17068032
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "source",
+      "method": "zstd3",
+      "input_tar_bytes": 13035520,
+      "compressed_bytes": 1366255,
+      "ratio_compressed_over_tar": 0.10481,
+      "tiny_percent": 89.519,
+      "compress_wall_s_median": 0.04893,
+      "decompress_wall_s_median": 0.03023,
+      "compress_peak_bytes": 8794112,
+      "decompress_peak_bytes": 8687616,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 0.048933200000000454,
+            "peak_working_set_bytes": 8724480
+          },
+          {
+            "wall_s": 0.045970599999996864,
+            "peak_working_set_bytes": 8790016
+          },
+          {
+            "wall_s": 0.13806399999999996,
+            "peak_working_set_bytes": 8794112
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.029811800000000943,
+            "peak_working_set_bytes": 8687616
+          },
+          {
+            "wall_s": 0.030717599999999123,
+            "peak_working_set_bytes": 8441856
+          },
+          {
+            "wall_s": 0.030232400000002713,
+            "peak_working_set_bytes": 8445952
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "source",
+      "method": "zstd19",
+      "input_tar_bytes": 13035520,
+      "compressed_bytes": 982714,
+      "ratio_compressed_over_tar": 0.075387,
+      "tiny_percent": 92.461,
+      "compress_wall_s_median": 2.32578,
+      "decompress_wall_s_median": 0.03022,
+      "compress_peak_bytes": 98779136,
+      "decompress_peak_bytes": 14364672,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 2.4034231000000013,
+            "peak_working_set_bytes": 98754560
+          },
+          {
+            "wall_s": 2.3065780999999994,
+            "peak_working_set_bytes": 98766848
+          },
+          {
+            "wall_s": 2.3257826999999978,
+            "peak_working_set_bytes": 98779136
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.030219500000001176,
+            "peak_working_set_bytes": 14360576
+          },
+          {
+            "wall_s": 0.02991410000000272,
+            "peak_working_set_bytes": 14225408
+          },
+          {
+            "wall_s": 0.03058640000000068,
+            "peak_working_set_bytes": 14364672
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "binary",
+      "method": "xz6-crc32",
+      "input_tar_bytes": 10557440,
+      "compressed_bytes": 2353612,
+      "ratio_compressed_over_tar": 0.222934,
+      "tiny_percent": 77.707,
+      "compress_wall_s_median": 2.15461,
+      "decompress_wall_s_median": 0.10723,
+      "compress_peak_bytes": 99049472,
+      "decompress_peak_bytes": 12374016,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 2.1546117000000002,
+            "peak_working_set_bytes": 98996224
+          },
+          {
+            "wall_s": 2.1046581000000018,
+            "peak_working_set_bytes": 99020800
+          },
+          {
+            "wall_s": 2.1964654999999986,
+            "peak_working_set_bytes": 99049472
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.1072267999999994,
+            "peak_working_set_bytes": 12374016
+          },
+          {
+            "wall_s": 0.10617260000000073,
+            "peak_working_set_bytes": 12374016
+          },
+          {
+            "wall_s": 0.10774529999999771,
+            "peak_working_set_bytes": 12369920
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "binary",
+      "method": "xz9-crc32",
+      "input_tar_bytes": 10557440,
+      "compressed_bytes": 2353256,
+      "ratio_compressed_over_tar": 0.2229,
+      "tiny_percent": 77.71,
+      "compress_wall_s_median": 2.13517,
+      "decompress_wall_s_median": 0.10877,
+      "compress_peak_bytes": 166772736,
+      "decompress_peak_bytes": 14589952,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 2.1149547999999996,
+            "peak_working_set_bytes": 166658048
+          },
+          {
+            "wall_s": 2.135172600000004,
+            "peak_working_set_bytes": 166772736
+          },
+          {
+            "wall_s": 2.1392746000000002,
+            "peak_working_set_bytes": 166739968
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.10877280000000411,
+            "peak_working_set_bytes": 14585856
+          },
+          {
+            "wall_s": 0.10761719999999997,
+            "peak_working_set_bytes": 14585856
+          },
+          {
+            "wall_s": 0.11115029999999848,
+            "peak_working_set_bytes": 14589952
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "binary",
+      "method": "zstd3",
+      "input_tar_bytes": 10557440,
+      "compressed_bytes": 4579947,
+      "ratio_compressed_over_tar": 0.433812,
+      "tiny_percent": 56.619,
+      "compress_wall_s_median": 0.07668,
+      "decompress_wall_s_median": 0.0306,
+      "compress_peak_bytes": 9031680,
+      "decompress_peak_bytes": 8450048,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 0.0671427000000051,
+            "peak_working_set_bytes": 9027584
+          },
+          {
+            "wall_s": 0.0771318999999977,
+            "peak_working_set_bytes": 9019392
+          },
+          {
+            "wall_s": 0.07667999999999608,
+            "peak_working_set_bytes": 9031680
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.030597499999998945,
+            "peak_working_set_bytes": 8450048
+          },
+          {
+            "wall_s": 0.030633600000001593,
+            "peak_working_set_bytes": 8343552
+          },
+          {
+            "wall_s": 0.030149299999997936,
+            "peak_working_set_bytes": 8450048
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "binary",
+      "method": "zstd19",
+      "input_tar_bytes": 10557440,
+      "compressed_bytes": 2585961,
+      "ratio_compressed_over_tar": 0.244942,
+      "tiny_percent": 75.506,
+      "compress_wall_s_median": 2.20379,
+      "decompress_wall_s_median": 0.0307,
+      "compress_peak_bytes": 99057664,
+      "decompress_peak_bytes": 14700544,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 2.201433900000005,
+            "peak_working_set_bytes": 99057664
+          },
+          {
+            "wall_s": 2.2037888999999993,
+            "peak_working_set_bytes": 99012608
+          },
+          {
+            "wall_s": 2.224853799999998,
+            "peak_working_set_bytes": 99037184
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.13926480000000652,
+            "peak_working_set_bytes": 14516224
+          },
+          {
+            "wall_s": 0.030350099999999713,
+            "peak_working_set_bytes": 14700544
+          },
+          {
+            "wall_s": 0.030698800000003246,
+            "peak_working_set_bytes": 14516224
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "random",
+      "method": "xz6-crc32",
+      "input_tar_bytes": 8396800,
+      "compressed_bytes": 8390004,
+      "ratio_compressed_over_tar": 0.999191,
+      "tiny_percent": 0.081,
+      "compress_wall_s_median": 1.87908,
+      "decompress_wall_s_median": 0.0304,
+      "compress_peak_bytes": 96673792,
+      "decompress_peak_bytes": 12365824,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 1.8609490999999991,
+            "peak_working_set_bytes": 96673792
+          },
+          {
+            "wall_s": 1.8790775999999951,
+            "peak_working_set_bytes": 96661504
+          },
+          {
+            "wall_s": 1.910013400000004,
+            "peak_working_set_bytes": 96661504
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.03011390000000347,
+            "peak_working_set_bytes": 12365824
+          },
+          {
+            "wall_s": 0.030723700000002907,
+            "peak_working_set_bytes": 12365824
+          },
+          {
+            "wall_s": 0.030402999999999736,
+            "peak_working_set_bytes": 12361728
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "random",
+      "method": "xz9-crc32",
+      "input_tar_bytes": 8396800,
+      "compressed_bytes": 8390004,
+      "ratio_compressed_over_tar": 0.999191,
+      "tiny_percent": 0.081,
+      "compress_wall_s_median": 1.70216,
+      "decompress_wall_s_median": 0.03068,
+      "compress_peak_bytes": 147140608,
+      "decompress_peak_bytes": 12435456,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 1.7021554000000023,
+            "peak_working_set_bytes": 147116032
+          },
+          {
+            "wall_s": 1.7145233999999974,
+            "peak_working_set_bytes": 147062784
+          },
+          {
+            "wall_s": 1.7001103999999998,
+            "peak_working_set_bytes": 147140608
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.03032569999999879,
+            "peak_working_set_bytes": 12402688
+          },
+          {
+            "wall_s": 0.030784900000000448,
+            "peak_working_set_bytes": 12402688
+          },
+          {
+            "wall_s": 0.03068280000000101,
+            "peak_working_set_bytes": 12435456
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "random",
+      "method": "zstd3",
+      "input_tar_bytes": 8396800,
+      "compressed_bytes": 8389339,
+      "ratio_compressed_over_tar": 0.999111,
+      "tiny_percent": 0.089,
+      "compress_wall_s_median": 0.12216,
+      "decompress_wall_s_median": 0.01484,
+      "compress_peak_bytes": 9293824,
+      "decompress_peak_bytes": 8998912,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 0.02200849999999832,
+            "peak_working_set_bytes": 9039872
+          },
+          {
+            "wall_s": 0.138225300000002,
+            "peak_working_set_bytes": 9232384
+          },
+          {
+            "wall_s": 0.12215829999999528,
+            "peak_working_set_bytes": 9293824
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.014486599999997907,
+            "peak_working_set_bytes": 8957952
+          },
+          {
+            "wall_s": 0.01520529999999809,
+            "peak_working_set_bytes": 8962048
+          },
+          {
+            "wall_s": 0.01484140000000167,
+            "peak_working_set_bytes": 8998912
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "random",
+      "method": "zstd19",
+      "input_tar_bytes": 8396800,
+      "compressed_bytes": 8389341,
+      "ratio_compressed_over_tar": 0.999112,
+      "tiny_percent": 0.089,
+      "compress_wall_s_median": 1.00139,
+      "decompress_wall_s_median": 0.01515,
+      "compress_peak_bytes": 98811904,
+      "decompress_peak_bytes": 15007744,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 1.024875399999999,
+            "peak_working_set_bytes": 98811904
+          },
+          {
+            "wall_s": 0.9846634000000023,
+            "peak_working_set_bytes": 98746368
+          },
+          {
+            "wall_s": 1.001389500000002,
+            "peak_working_set_bytes": 98775040
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.015152899999996805,
+            "peak_working_set_bytes": 15007744
+          },
+          {
+            "wall_s": 0.1230109999999982,
+            "peak_working_set_bytes": 14761984
+          },
+          {
+            "wall_s": 0.01510940000000005,
+            "peak_working_set_bytes": 14401536
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "mixed",
+      "method": "xz6-crc32",
+      "input_tar_bytes": 29378560,
+      "compressed_bytes": 7934844,
+      "ratio_compressed_over_tar": 0.27009,
+      "tiny_percent": 72.991,
+      "compress_wall_s_median": 5.26178,
+      "decompress_wall_s_median": 0.18452,
+      "compress_peak_bytes": 101539840,
+      "decompress_peak_bytes": 12365824,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 5.211041200000004,
+            "peak_working_set_bytes": 101535744
+          },
+          {
+            "wall_s": 5.521985700000002,
+            "peak_working_set_bytes": 101539840
+          },
+          {
+            "wall_s": 5.2617774,
+            "peak_working_set_bytes": 101535744
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.18451710000000787,
+            "peak_working_set_bytes": 12361728
+          },
+          {
+            "wall_s": 0.20085149999999885,
+            "peak_working_set_bytes": 12365824
+          },
+          {
+            "wall_s": 0.18430560000000185,
+            "peak_working_set_bytes": 12365824
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "mixed",
+      "method": "xz9-crc32",
+      "input_tar_bytes": 29378560,
+      "compressed_bytes": 7924052,
+      "ratio_compressed_over_tar": 0.269722,
+      "tiny_percent": 73.028,
+      "compress_wall_s_median": 5.25789,
+      "decompress_wall_s_median": 0.19975,
+      "compress_peak_bytes": 336179200,
+      "decompress_peak_bytes": 33378304,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 5.257888399999999,
+            "peak_working_set_bytes": 336130048
+          },
+          {
+            "wall_s": 5.276714699999999,
+            "peak_working_set_bytes": 336179200
+          },
+          {
+            "wall_s": 5.205723700000007,
+            "peak_working_set_bytes": 336158720
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.19993329999999787,
+            "peak_working_set_bytes": 33366016
+          },
+          {
+            "wall_s": 0.1997523000000001,
+            "peak_working_set_bytes": 33378304
+          },
+          {
+            "wall_s": 0.18683759999998983,
+            "peak_working_set_bytes": 33370112
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "mixed",
+      "method": "zstd3",
+      "input_tar_bytes": 29378560,
+      "compressed_bytes": 10766660,
+      "ratio_compressed_over_tar": 0.36648,
+      "tiny_percent": 63.352,
+      "compress_wall_s_median": 0.10817,
+      "decompress_wall_s_median": 0.04583,
+      "compress_peak_bytes": 9285632,
+      "decompress_peak_bytes": 9170944,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 0.22054239999999936,
+            "peak_working_set_bytes": 9121792
+          },
+          {
+            "wall_s": 0.10817349999999237,
+            "peak_working_set_bytes": 9199616
+          },
+          {
+            "wall_s": 0.10767729999999176,
+            "peak_working_set_bytes": 9285632
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.04597800000000518,
+            "peak_working_set_bytes": 9162752
+          },
+          {
+            "wall_s": 0.045834600000006276,
+            "peak_working_set_bytes": 9170944
+          },
+          {
+            "wall_s": 0.04542019999999525,
+            "peak_working_set_bytes": 9170944
+          }
+        ]
+      }
+    },
+    {
+      "corpus": "mixed",
+      "method": "zstd19",
+      "input_tar_bytes": 29378560,
+      "compressed_bytes": 8239597,
+      "ratio_compressed_over_tar": 0.280463,
+      "tiny_percent": 71.954,
+      "compress_wall_s_median": 5.50997,
+      "decompress_wall_s_median": 0.04586,
+      "compress_peak_bytes": 99205120,
+      "decompress_peak_bytes": 15351808,
+      "roundtrip_sha256_ok": true,
+      "runs": {
+        "compress": [
+          {
+            "wall_s": 5.380961299999996,
+            "peak_working_set_bytes": 99184640
+          },
+          {
+            "wall_s": 5.509969599999991,
+            "peak_working_set_bytes": 99192832
+          },
+          {
+            "wall_s": 6.100857500000004,
+            "peak_working_set_bytes": 99205120
+          }
+        ],
+        "decompress": [
+          {
+            "wall_s": 0.15918259999999407,
+            "peak_working_set_bytes": 15351808
+          },
+          {
+            "wall_s": 0.04579209999999989,
+            "peak_working_set_bytes": 15351808
+          },
+          {
+            "wall_s": 0.04586009999999874,
+            "peak_working_set_bytes": 15339520
+          }
+        ]
+      }
+    }
+  ],
+  "one_mib_independent_size_proxy": {
+    "text": {
+      "1MiB-independent-xz6-crc32": {
+        "chunks": 2,
+        "compressed_bytes_sum": 488796
+      },
+      "1MiB-independent-zstd19": {
+        "chunks": 2,
+        "compressed_bytes_sum": 502687
+      }
+    },
+    "source": {
+      "1MiB-independent-xz6-crc32": {
+        "chunks": 13,
+        "compressed_bytes_sum": 1079888
+      },
+      "1MiB-independent-zstd19": {
+        "chunks": 13,
+        "compressed_bytes_sum": 1152513
+      }
+    },
+    "binary": {
+      "1MiB-independent-xz6-crc32": {
+        "chunks": 11,
+        "compressed_bytes_sum": 3645472
+      },
+      "1MiB-independent-zstd19": {
+        "chunks": 11,
+        "compressed_bytes_sum": 3951495
+      }
+    },
+    "random": {
+      "1MiB-independent-xz6-crc32": {
+        "chunks": 9,
+        "compressed_bytes_sum": 8390100
+      },
+      "1MiB-independent-zstd19": {
+        "chunks": 9,
+        "compressed_bytes_sum": 8389439
+      }
+    },
+    "mixed": {
+      "1MiB-independent-xz6-crc32": {
+        "chunks": 29,
+        "compressed_bytes_sum": 9453872
+      },
+      "1MiB-independent-zstd19": {
+        "chunks": 29,
+        "compressed_bytes_sum": 9850713
+      }
+    }
+  }
+}
