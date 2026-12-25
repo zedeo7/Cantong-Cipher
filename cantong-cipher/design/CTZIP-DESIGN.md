@@ -2,6 +2,8 @@
 
 > 状态：**架构设计 / 决策草案（2026-12-26）**。未实现、未冻结字节布局、未做 WinRAR/外部后端真机验收、未外部审计。本文只决定范围、接口、安全边界与实施次序；具体压缩参数与格式/后端证据分别见配套的 `CTZIP-COMPRESSION.md`、`CTZIP-FEASIBILITY.md`（若尚未落盘，以后者完成稿为准）。
 
+> **实现更新（2026-12-26 后续）**：文中的 P0 双轨路线已落地为实验原型，见 [CTZIP-P0-IMPLEMENTATION.md](../CTZIP-P0-IMPLEMENTATION.md) 与 [CTZIP-REVIEW.md](../CTZIP-REVIEW.md)。P0 的 AES ZIP/CTK1/跨格式读取已实现并独立复核（0 Blocker/0 High；M-2 7z 资源上限、M-3 AES ZIP 缓冲仍保留）；本文件仍是设计决策，不是冻结字节规范；`.ctz4`/v4 未实现。
+
 ## 0. 硬结论
 
 1. **WinRAR 不能识别 ARGSEAL3/A2-S，也没有可供 CTZIP 使用的自定义解密插件。** 给 `.ctar` 加一个文件、改后缀、把密钥塞进注释，都不会让 WinRAR 解密它。这不是“还差一个参数”，而是 WinRAR 只实现它支持的标准归档格式及其加密。

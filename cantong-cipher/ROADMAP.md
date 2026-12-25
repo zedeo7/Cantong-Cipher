@@ -44,13 +44,14 @@
 - **UOS 兼容边界**：首发目标是 **linux/amd64、linux/arm64**（纯 Go 静态、CGO_ENABLED=0）。`linux/loong64` 需内核 5.19+/ABI2.0，旧 UOS ABI1.0 需 Loongnix 工具链和真机；`linux/mips64le` 为次级端口；`linux/sw64` 不在上游 Go 架构列表。**尚未在真实 UOS/Linux 上运行**，不能对全部国产平台声称已验证。
 - **下一步**：独立复核（安全/实现）、真实 Linux/UOS 真机测试、公开 A/B 基准（cantong xz/none vs a2pack auto/none/zstd）、v4 设计评审后才考虑新格式；不把“高安全已实现”写成已发生事实。
 
-### 2B. CTZIP 总体设计（2026-12-26 后续，**尚未实现**）
+### 2B. CTZIP P0（2026-12-26 后续，**已实现、可运行实验原型**）
 
-- 文档：[CTZIP-DESIGN.md](design/CTZIP-DESIGN.md)、[CTZIP-COMPRESSION.md](design/CTZIP-COMPRESSION.md)、[CTZIP-FEASIBILITY.md](design/CTZIP-FEASIBILITY.md)。
-- **WinRAR 互操作边界**：`.ctar` 默认仍是 A2-S，WinRAR 不能直接解原文。兼容性只能走显式**便携桥**：`*.portable.zip`（WinZip AES-256 AE-2）+ `*.portable.ctkey`（A2-S 封装的 256-bit Bridge Key）；7z AES 仅显式后备。WinRAR 模式的安全最后防线是标准 AES ZIP，而不是 X-Wing/Vault/XChaCha；80-bit 认证、明文文件名等风险必须明示，不能称“同等安全”。
-- **CTZIP 产品（尚未实现）**：`ctzip pack/unpack`（原生 `.ctar`）、`extract`（显式跨格式：tar/zip 内置，7z/rar/加密 ZIP 用受审库或可选后端）、`inspect`、`export-portable`、`key-unlock`；保留 `argoseal`/`cantong` 兼容。未来 `.ctz4`/CT-LZMA2 v4 是独立研究族，不能偷改 A2。
-- **压缩与安全边界**：压缩不提升密码学强度；只能通过资源节约、认证压缩元数据、严格限额、可选 padding 设计来辅助安全。具体 profile/v4 草案见压缩报告；未冻结/未实现。
-- **P0 前置**：用户确认便携桥的降级承诺；AES-ZIP 库 AE-2 互操作/许可证审计；WinRAR 目标版本与 UOS 7z/rar 后端真机验证；先做 `ctzip` 原生 `.ctar` + 安全 tar/zip 读取。未过这些门槛前不发布桥接功能。
+- 设计：[CTZIP-DESIGN.md](design/CTZIP-DESIGN.md)、[CTZIP-COMPRESSION.md](design/CTZIP-COMPRESSION.md)、[CTZIP-FEASIBILITY.md](design/CTZIP-FEASIBILITY.md)。实现/复核：[CTZIP-P0-IMPLEMENTATION.md](CTZIP-P0-IMPLEMENTATION.md)、[CTZIP-REVIEW.md](CTZIP-REVIEW.md)、[互操作夹具](design/CTZIP-INTEROP-NOTES.md)。
+- **WinRAR 互操作边界**：`.ctar` 默认仍是 A2-S，WinRAR 不能直接解原文。兼容性只能走显式**便携桥**：`*.portable.zip`（WinZip AES-256 AE-2）+ `*.portable.ctkey`（A2-S 封装的 256-bit Bridge Key）；7z AES 仅显式后备（P0 未实现）。WinRAR 模式的安全最后防线是标准 AES ZIP，而不是 X-Wing/Vault/XChaCha；80-bit 认证、明文文件名等风险必须明示，不能称“同等安全”。
+- **已实现的 P0（实验）**：`ctzip pack/unpack`（原生 `.ctar`，与旧 cantong 兼容）、`extract`（原生 A2-S 链；tar/zip/7z/RAR4/5 结构化识别；WinZip AES ZIP、加密 7z/RAR；拒绝 ZipCrypto/加密-明文混合 ZIP）、`export-portable`（目录或已认证 `.ctar` 输入）、`key-unlock`（默认/verify-only 不泄 Key，`--reveal` 才显示）。共享实现 `argoseal/internal/cantong` + `cmd/ctzip`；实际二进制 `ctzip-*` 在 `bin/`。`inspect` 未实现；不读普通 ZipCrypto，无 RAR/7z 写入，无 `.portable.7z`。
+- **证据/复核**：完整 Go 测试/vet 通过；独立夹具探针 22/22（含 WinRAR 6.00 CLI 生成的 AES ZIP、WinRAR/7z 加密 7z/RAR5、BCJ 7z、ZipCrypto 拒绝）；7-Zip 21.07 可读本实现导出的 `.portable.zip`。独立复核 **0 Blocker / 0 High**；H-1（7z CRC/错口令可提交）、M-1（混合 ZIP 注入）、L-1/L-2 已修复复跑。**仍保留 M-2（7z 字典/KDF/内存无硬上限）与 M-3（AES ZIP 认证前整段密文缓冲）两个 Medium**，故仅作内部实验原型，不是不受信归档安全沙箱/生产版本。
+- **压缩与安全边界**：压缩不提升密码学强度；只能通过资源节约、认证压缩元数据、严格限额、可选 padding 设计来辅助安全。T64-2 不进入默认数据路径；v4/CANTONG4 未冻结/未实现。
+- **发布前必须做**：真实 WinRAR 7.13+ GUI/CLI 与 UOS/Linux 真机验收；fuzz/资源压测（7z 上限、AES ZIP 缓冲）；外部密码学/工程审计；补 M-2/M-3。未过门槛前不称生产/高安全已实现。
 
 ## 3. 通向 Cantong Cipher 下一代算法：四个工作流
 

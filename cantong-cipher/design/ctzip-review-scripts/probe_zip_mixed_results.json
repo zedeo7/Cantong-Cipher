@@ -1,0 +1,8 @@
+{
+  "rc": 4,
+  "stdout": "",
+  "stderr": "ctzip: 格式错误: argoseal: unsupported format or algorithm: ZIP 同时包含 WinZip AES 加密普通文件与未加密普通文件（9 个加密、1 个明文）；拒绝混合加密 profile；明文目录不受影响\n",
+  "out_exists": false,
+  "injected_exists": false,
+  "injected_content": null
+}

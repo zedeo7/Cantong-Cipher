@@ -1,0 +1,20 @@
+{
+  "sevenzip_create": {
+    "rc": 0,
+    "stdout": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nOpen archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-review-scripts\\_work\\sevenz-crc\\stored.7z\r\n--\r\nPath = C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-review-scripts\\_work\\sevenz-crc\\stored.7z\r\nType = 7z\r\nPhysical Size = 32\r\nHeaders Size = 32\r\nSolid = -\r\nBlocks = 0\r\n\r\nScanning the drive:\r\n1 file, 256 bytes (1 KiB)\r\n\r\nUpdating archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-review-scripts\\_work\\sevenz-crc\\stored.7z\r\n\r\nAdd new data to archive: 1 file, 256 bytes (1 KiB)\r\n\r\n\r\nFiles read from disk: 1\r\nArchive size: 386 bytes (1 KiB)\r\nEverything is Ok\r\n",
+    "stderr": ""
+  },
+  "needle_offset": 32,
+  "sevenzip_test_bad_archive": {
+    "rc": 2,
+    "stdout": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive for archives:\r\n1 file, 386 bytes (1 KiB)\r\n\r\nTesting archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-review-scripts\\_work\\sevenz-crc\\crc-invalid.7z\r\n--\r\nPath = C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-review-scripts\\_work\\sevenz-crc\\crc-invalid.7z\r\nType = 7z\r\nPhysical Size = 386\r\nHeaders Size = 130\r\nMethod = Copy\r\nSolid = -\r\nBlocks = 1\r\n\r\n\r\nSub items Errors: 1\r\n\r\nArchives with Errors: 1\r\n\r\nSub items Errors: 1\r\n",
+    "stderr": "ERROR: CRC Failed : important.txt\r\n"
+  },
+  "ctzip_extract": {
+    "rc": 4,
+    "stdout": "",
+    "stderr": "ctzip: 格式错误: argoseal: invalid format: 7z 条目 important.txt CRC32 校验失败：归档数据损坏、被篡改，或为加密归档但未提供密码\n",
+    "committed": false,
+    "staging": []
+  }
+}

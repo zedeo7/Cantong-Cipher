@@ -1,0 +1,376 @@
+{
+  "schema": "ctzip-interop-fixtures-verify/1",
+  "checked_at_utc": "2026-12-25T18:56:31.562344+00:00",
+  "host_python": "3.9.1 (tags/v3.9.1:1e5d33e, Dec  7 2020, 17:08:21) [MSC v.1927 64 bit (AMD64)]",
+  "host_platform": "Windows-10-10.0.19041-SP0",
+  "all_checks_passed": true,
+  "total_checks": 71,
+  "failed_checks": [],
+  "checks": [
+    {
+      "name": "payload manifest is public-only and passwords are public fixture keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "payload tree matches manifest before archive checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture exists: plain_pax.tar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_pax.tar has ustar magic at 257",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_pax.tar: stdlib tar member set/modes/sha256 match payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_pax.tar: 7z extraction matches payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture exists: plain_deflate.zip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_deflate.zip: independent ZIP classification 'none' matches expected 'none'",
+      "ok": true,
+      "detail": "got 'none'"
+    },
+    {
+      "name": "plain_deflate.zip: exact ZIP member set (files + dirs) and declared sizes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_deflate.zip: stdlib zipfile content/mode checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture exists: plain_lzma2.7z",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_lzma2.7z: 7z magic at offset 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_lzma2.7z: 7z lists without password",
+      "ok": true,
+      "detail": "exit=0 'h\\r\\nSize = 30\\r\\nPacked Size = \\r\\nModified = 2026-01-01 08:00:00\\r\\nAttributes = A\\r\\nCRC = 3726851B\\r\\nEncrypted = -\\r\\nMethod = LZMA2:12\\r\\nBlock = 0\\r\\n\\r\\nPath = tools\\\\run.sh\\r\\nSize = 29\\r\\nPacked Size = \\r\\nModified = 2026-01-01 08:00:00\\r\\nAttributes = A\\r\\nCRC = 3AF1EA48\\r\\nEncrypted = -\\r\\nMethod = LZMA2:12\\r\\nBlock = 0\\r\\n\\r\\n'"
+    },
+    {
+      "name": "plain_lzma2.7z: listing method shows LZMA2",
+      "ok": true,
+      "detail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive for archives:\r\n1 file, 992 bytes (1 KiB)\r\n\r\nListing archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\plain_lzma2.7z\r\n\r\n-"
+    },
+    {
+      "name": "plain_lzma2.7z: 7z extraction matches payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture exists: bcj_lzma2.7z",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bcj_lzma2.7z: 7z magic at offset 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bcj_lzma2.7z: 7z lists without password",
+      "ok": true,
+      "detail": "exit=0 '= 30\\r\\nPacked Size = \\r\\nModified = 2026-01-01 08:00:00\\r\\nAttributes = A\\r\\nCRC = 3726851B\\r\\nEncrypted = -\\r\\nMethod = BCJ LZMA2:12\\r\\nBlock = 0\\r\\n\\r\\nPath = tools\\\\run.sh\\r\\nSize = 29\\r\\nPacked Size = \\r\\nModified = 2026-01-01 08:00:00\\r\\nAttributes = A\\r\\nCRC = 3AF1EA48\\r\\nEncrypted = -\\r\\nMethod = BCJ LZMA2:12\\r\\nBlock = 0\\r\\n\\r\\n'"
+    },
+    {
+      "name": "bcj_lzma2.7z: listing method shows BCJ + LZMA2",
+      "ok": true,
+      "detail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive for archives:\r\n1 file, 1067 bytes (2 KiB)\r\n\r\nListing archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\bcj_lzma2.7z\r\n\r\n--"
+    },
+    {
+      "name": "bcj_lzma2.7z: 7z extraction matches payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture exists: aes256_lzma2_data_only.7z",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_lzma2_data_only.7z: 7z magic at offset 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_lzma2_data_only.7z: 7z lists names WITHOUT password (data-only encryption)",
+      "ok": true,
+      "detail": "exit=0 'ed Size = \\r\\nModified = 2026-01-01 08:00:00\\r\\nAttributes = A\\r\\nCRC = 3726851B\\r\\nEncrypted = +\\r\\nMethod = LZMA2:12 7zAES:19\\r\\nBlock = 0\\r\\n\\r\\nPath = tools\\\\run.sh\\r\\nSize = 29\\r\\nPacked Size = \\r\\nModified = 2026-01-01 08:00:00\\r\\nAttributes = A\\r\\nCRC = 3AF1EA48\\r\\nEncrypted = +\\r\\nMethod = LZMA2:12 7zAES:19\\r\\nBlock = 0\\r\\n\\r\\n'"
+    },
+    {
+      "name": "aes256_lzma2_data_only.7z: data-only 7z still exposes a plaintext filename",
+      "ok": true,
+      "detail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive for archives:\r\n1 file, 1023 bytes (1 KiB)\r\n\r\nListing archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_data_"
+    },
+    {
+      "name": "aes256_lzma2_data_only.7z: 7z lists WITH key and shows LZMA2 + 7zAES",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "aes256_lzma2_data_only.7z: 7z extracts data-only encrypted archive with key; payload matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_lzma2_data_only.7z: 7z rejects extraction without password",
+      "ok": true,
+      "detail": "unexpected exit 0: ess\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_data_only.7z\r\nType = 7z\r\nPhysical Size = 1023\r\nHeaders Size = 415\r\nMethod = LZMA2:12 7zAES\r\nSolid = +\r\nBlocks = 1\r\n\r\n\r\nEnter password (will not be echoed):\r\n\r\nArchives with Errors: 1\r\n\r\n\r\n\r\nBreak signaled\r\n"
+    },
+    {
+      "name": "aes256_lzma2_data_only.7z: 7z rejects wrong password on data-only archive",
+      "ok": true,
+      "detail": "unexpected exit 0: \\leaf.txt\r\nERROR: Data Error in encrypted file. Wrong password? : README.txt\r\nERROR: Data Error in encrypted file. Wrong password? : tools\\not_executable.sh\r\nERROR: Data Error in encrypted file. Wrong password? : tools\\run.sh\r\n\r\nSub items Errors: 8\r\n\r\nArchives with Errors: 1\r\n\r\nSub items Errors: 8\r\n"
+    },
+    {
+      "name": "fixture exists: aes256_lzma2_header_encrypted.7z",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_lzma2_header_encrypted.7z: 7z magic at offset 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_lzma2_header_encrypted.7z: 7z listing WITHOUT password fails (header/names encrypted)",
+      "ok": true,
+      "detail": "unexpected exit=0, output='\\r\\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\\r\\n\\r\\nScanning the drive for archives:\\r\\n1 file, 1055 bytes (2 KiB)\\r\\n\\r\\nListing archive: C:\\\\Users\\\\Administrator\\\\Documents\\\\deepseek-harness\\\\default-workspace\\\\�����\\\\cantong-cipher\\\\design\\\\ctzip-interop-fixtures\\\\samples\\\\aes256_lzma2_heade'"
+    },
+    {
+      "name": "aes256_lzma2_header_encrypted.7z: 7z lists WITH fixture key and shows 7zAES",
+      "ok": true,
+      "detail": "exit=0 '\\r\\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\\r\\n\\r\\nScanning the drive for archives:\\r\\n1 file, 1055 bytes (2 KiB)\\r\\n\\r\\nListing archive: C:\\\\Users\\\\Administrator\\\\Documents\\\\deepseek-harness\\\\default-workspace\\\\�����\\\\cantong-cipher\\\\design\\\\ctzip-interop-fixtures\\\\samples\\\\aes256_lzma2_heade'"
+    },
+    {
+      "name": "aes256_lzma2_header_encrypted.7z: listing method shows LZMA2 + 7zAES",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_lzma2_header_encrypted.7z: 7z extracts encrypted archive with key; payload matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_lzma2_header_encrypted.7z: 7z rejects wrong password",
+      "ok": true,
+      "detail": "unexpected exit 0: encrypted.7z\r\nERROR: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_header_encrypted.7z\r\nCannot open encrypted archive. Wrong password?\r\n\r\n\r\nCan't open as archive: 1\r\nFiles: 0\r\nSize:       0\r\nCompressed: 0\r\n"
+    },
+    {
+      "name": "fixture exists: aes256_ae2_7zip.zip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_ae2_7zip.zip: independent ZIP classification 'aes256_ae2' matches expected 'aes256_ae2'",
+      "ok": true,
+      "detail": "got 'aes256_ae2'"
+    },
+    {
+      "name": "aes256_ae2_7zip.zip: exact ZIP member set (files + dirs) and declared sizes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_ae2_7zip.zip: stdlib pure-Python WinZip AES reads aes256_ae2, 9 files match SHA-256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_ae2_7zip.zip: pure-Python AES reader rejects wrong password",
+      "ok": true,
+      "detail": "password verification failed for 'code/demo_x86.bin'"
+    },
+    {
+      "name": "aes256_ae2_7zip.zip: 7z extracts AES ZIP and matches payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_ae2_7zip.zip: 7z rejects wrong password for AES ZIP",
+      "ok": true,
+      "detail": "unexpected exit 0: -byte.txt\r\nERROR: Wrong password : docs\\˵��.txt\r\nERROR: Wrong password : nested\\level1\\level2\\leaf.txt\r\nERROR: Wrong password : README.txt\r\nERROR: Wrong password : tools\\not_executable.sh\r\nERROR: Wrong password : tools\\run.sh\r\n\r\nSub items Errors: 9\r\n\r\nArchives with Errors: 1\r\n\r\nSub items Errors: 9\r\n"
+    },
+    {
+      "name": "fixture exists: zipcrypto_legacy_7zip.zip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zipcrypto_legacy_7zip.zip: independent ZIP classification 'zipcrypto_legacy' matches expected 'zipcrypto_legacy'",
+      "ok": true,
+      "detail": "got 'zipcrypto_legacy'"
+    },
+    {
+      "name": "zipcrypto_legacy_7zip.zip: exact ZIP member set (files + dirs) and declared sizes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zipcrypto_legacy_7zip.zip: AES-only reader refuses ZipCrypto even with bridge key",
+      "ok": true,
+      "detail": "ZIP is zipcrypto_legacy, not WinZip AES"
+    },
+    {
+      "name": "zipcrypto_legacy_7zip.zip: 7z extracts legacy ZipCrypto only with its own legacy password",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zipcrypto_legacy_7zip.zip: 7z rejects bridge key on ZipCrypto fixture",
+      "ok": true,
+      "detail": "unexpected exit 0: -byte.txt\r\nERROR: Wrong password : docs\\˵��.txt\r\nERROR: Wrong password : nested\\level1\\level2\\leaf.txt\r\nERROR: Wrong password : README.txt\r\nERROR: Wrong password : tools\\not_executable.sh\r\nERROR: Wrong password : tools\\run.sh\r\n\r\nSub items Errors: 9\r\n\r\nArchives with Errors: 1\r\n\r\nSub items Errors: 9\r\n"
+    },
+    {
+      "name": "zipcrypto_legacy_7zip.zip: 7z rejects wrong password on ZipCrypto fixture",
+      "ok": true,
+      "detail": "unexpected exit 0: -byte.txt\r\nERROR: Wrong password : docs\\˵��.txt\r\nERROR: Wrong password : nested\\level1\\level2\\leaf.txt\r\nERROR: Wrong password : README.txt\r\nERROR: Wrong password : tools\\not_executable.sh\r\nERROR: Wrong password : tools\\run.sh\r\n\r\nSub items Errors: 9\r\n\r\nArchives with Errors: 1\r\n\r\nSub items Errors: 9\r\n"
+    },
+    {
+      "name": "fixture exists: plain_rar5.rar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_rar5.rar: RAR5 magic at offset 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_rar5.rar: 7z lists without password",
+      "ok": true,
+      "detail": "exit=0 'Created = \\r\\nAccessed = \\r\\nAttributes = D\\r\\nAlternate Stream = -\\r\\nEncrypted = -\\r\\nSolid = -\\r\\nSplit Before = -\\r\\nSplit After = -\\r\\nCRC = 00000000\\r\\nHost OS = Windows\\r\\nMethod = m0\\r\\nCharacteristics = Dir CRC Time:M\\r\\nSymbolic Link = \\r\\nHard Link = \\r\\nCopy Link = \\r\\nVolume Index = \\r\\nChecksum = \\r\\nNT Security = \\r\\n\\r\\n'"
+    },
+    {
+      "name": "plain_rar5.rar: 7z extraction matches payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plain_rar5.rar: UnRAR extraction matches payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture exists: aes256_rar5_header_encrypted.rar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_rar5_header_encrypted.rar: RAR5 magic at offset 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_rar5_header_encrypted.rar: 7z listing WITHOUT password fails (header/names encrypted)",
+      "ok": true,
+      "detail": "unexpected exit=0, output='\\r\\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\\r\\n\\r\\nScanning the drive for archives:\\r\\n1 file, 2734 bytes (3 KiB)\\r\\n\\r\\nListing archive: C:\\\\Users\\\\Administrator\\\\Documents\\\\deepseek-harness\\\\default-workspace\\\\�����\\\\cantong-cipher\\\\design\\\\ctzip-interop-fixtures\\\\samples\\\\aes256_rar5_header'"
+    },
+    {
+      "name": "aes256_rar5_header_encrypted.rar: 7z lists WITH fixture key",
+      "ok": true,
+      "detail": "exit=0 '\\r\\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\\r\\n\\r\\nScanning the drive for archives:\\r\\n1 file, 2734 bytes (3 KiB)\\r\\n\\r\\nListing archive: C:\\\\Users\\\\Administrator\\\\Documents\\\\deepseek-harness\\\\default-workspace\\\\�����\\\\cantong-cipher\\\\design\\\\ctzip-interop-fixtures\\\\samples\\\\aes256_rar5_header'"
+    },
+    {
+      "name": "aes256_rar5_header_encrypted.rar: 7z extracts encrypted archive with key; payload matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_rar5_header_encrypted.rar: 7z rejects wrong password",
+      "ok": true,
+      "detail": "unexpected exit 0: ncrypted.rar\r\nERROR: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_rar5_header_encrypted.rar\r\nCannot open encrypted archive. Wrong password?\r\n\r\n\r\nCan't open as archive: 1\r\nFiles: 0\r\nSize:       0\r\nCompressed: 0\r\n"
+    },
+    {
+      "name": "aes256_rar5_header_encrypted.rar: UnRAR extraction with key matches payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_rar5_header_encrypted.rar: UnRAR rejects wrong password",
+      "ok": true,
+      "detail": "unexpected exit 0; output='\\r\\nUNRAR 6.00 x64 �������      ��Ȩ���� (c) 1993-2020 Alexander Roshal\\r\\n\\r\\nC:\\\\Users\\\\Administrator\\\\Documents\\\\deepseek-harness\\\\default-workspace\\\\�����\\\\cantong-cipher\\\\design\\\\ctzip-interop-fixtures\\\\samples\\\\aes256_rar5_header_encrypted.rar ���������\\r\\nȫ������: 1\\r\\n'"
+    },
+    {
+      "name": "fixture exists: aes256_winrar.zip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_winrar.zip: Info-ZIP Unicode Path extra 0x7075 CRC+UTF-8 resolved for 1 entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_winrar.zip: independent ZIP classification 'aes256_ae_mixed' matches expected 'aes256_ae'",
+      "ok": true,
+      "detail": "got 'aes256_ae_mixed'"
+    },
+    {
+      "name": "aes256_winrar.zip: exact ZIP member set (files + dirs) and declared sizes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_winrar.zip: stdlib pure-Python WinZip AES reads aes256_ae_mixed, 9 files match SHA-256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_winrar.zip: pure-Python AES reader rejects wrong password",
+      "ok": true,
+      "detail": "password verification failed for 'README.txt'"
+    },
+    {
+      "name": "aes256_winrar.zip: 7z extracts AES ZIP and matches payload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aes256_winrar.zip: 7z rejects wrong password for AES ZIP",
+      "ok": true,
+      "detail": "unexpected exit 0: OR: Wrong password : docs\\notes\\zero-byte.txt\r\nERROR: Wrong password : docs\\˵��.txt\r\nERROR: Wrong password : nested\\level1\\level2\\leaf.txt\r\nERROR: Wrong password : tools\\not_executable.sh\r\nERROR: Wrong password : tools\\run.sh\r\n\r\nSub items Errors: 9\r\n\r\nArchives with Errors: 1\r\n\r\nSub items Errors: 9\r\n"
+    },
+    {
+      "name": "pyzipper optional probe",
+      "ok": true,
+      "detail": "availability recorded in report (not a pass/fail fixture check)"
+    }
+  ],
+  "pyzipper": {
+    "available": false,
+    "reason": "import failed: ModuleNotFoundError: No module named 'pyzipper'"
+  },
+  "limits": [
+    "No CTZIP code was invoked; this checks fixtures, not a CTZIP implementation.",
+    "7z/RAR encrypted payloads were verified only by the external 7z.exe/UnRAR.exe CLIs, not by a stdlib parser.",
+    "The pure-Python AES reader in this script is an independent verification helper, not audited production code.",
+    "No WinRAR GUI interaction, no WinRAR >= 7.13 release matrix, no UOS host test was done."
+  ]
+}

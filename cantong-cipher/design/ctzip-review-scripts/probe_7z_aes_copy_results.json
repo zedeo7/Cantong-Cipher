@@ -1,0 +1,29 @@
+{
+  "create_rc": 0,
+  "create_tail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive:\r\n1 file, 260 bytes (1 KiB)\r\n\r\nCreating archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-review-scripts\\_work\\sevenz-aes-copy\\aes-copy.7z\r\n\r\nAdd new data to archive: 1 file, 260 bytes (1 KiB)\r\n\r\n\r\nFiles read from disk: 1\r\nArchive size: 418 bytes (1 KiB)\r\nEverything is Ok\r\n",
+  "create_err": "",
+  "ctzip_correct": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": "",
+    "committed": true,
+    "staging": [],
+    "equal_to_source": true,
+    "got_hex_prefix": "5055424c49432d5245564945572d4145532d434f50592d504c41494e544558542d000102030405060708090a0b0c0d0e"
+  },
+  "7z_test_correct": {
+    "rc": 0,
+    "stderr": ""
+  },
+  "ctzip_wrong": {
+    "rc": 3,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: 7z 条目 important.txt CRC32 校验失败：已提供密码，但口令错误或数据已被篡改\n",
+    "committed": false,
+    "staging": []
+  },
+  "7z_test_wrong": {
+    "rc": 2,
+    "stderr": "ERROR: CRC Failed in encrypted file. Wrong password? : important.txt\r\n"
+  }
+}

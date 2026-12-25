@@ -1,0 +1,33 @@
+CTZIP interop fixtures — pyzipper / network probe (2026-12-26, Asia/Shanghai host)
+
+Result: pyzipper is NOT AVAILABLE on this host. It was neither used to read nor to write AE-2.
+No claim about pyzipper read/write behaviour is made in CTZIP-INTEROP-NOTES.md.
+
+Commands attempted (all inside the workspace; no approval/sandbox bypass):
+  1. python -m pip install --disable-pip-version-check --no-warn-script-location
+       --target cantong-cipher/design/ctzip-interop-fixtures/_pydeps pyzipper==0.3.6
+     pip 20.3.3, Python 3.9.1 (F:\Python\Python39\python.exe)
+     Result: could not fetch https://pypi.org/simple/pyzipper/ :
+       HTTPSConnectionPool(host='pypi.org', port=443): Max retries exceeded ...
+       SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol'))
+       ERROR: Could not find a version that satisfies the requirement pyzipper==0.3.6
+  2. Invoke-WebRequest https://www.7-zip.org/  -> 基础连接已经关闭: 接收时发生错误
+     Invoke-WebRequest https://pypi.org/pypi/pyzipper/json -> same TLS failure
+     Invoke-WebRequest http://pypi.org/pypi/pyzipper/json -> HTTP 403
+  3. curl.exe -L https://pypi.org/pypi/pyzipper/json -> curl (35) schannel:
+       AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS
+     curl.exe -L https://www.7-zip.org/a/7zr.exe -> same schannel failure (0 bytes)
+  4. Searched pip cache, C:\Users\Administrator (pip cache list / wheel search) for pyzipper:
+       nothing found.
+  5. Alternate Python F:\Anaconda3\python.exe 3.8.5:
+       cryptography=True, Crypto=False, Cryptodome=False, pyzipper=False, py7zr=False, rarfile=False
+
+Consequences:
+  * No official 7zr/7zz was downloaded.  The already installed 7-Zip 21.07 x64 at
+    C:\Program Files\7-Zip\7z.exe was used instead (console 7z.exe, not the GUI).
+  * Independent WinZip AES verification used verify_fixtures.py's stdlib-only reader
+    (PBKDF2-HMAC-SHA1, pure-Python AES-CTR, HMAC-SHA1-80) plus the 7z 21.07 CLI.
+    It is a verification helper, not audited production code.
+  * If network or a wheel cache becomes available later:
+      python -m pip install --target cantong-cipher/design/ctzip-interop-fixtures/_pydeps pyzipper==0.3.6
+    then rerun verify_fixtures.py (it has an optional pyzipper read + write round-trip probe).

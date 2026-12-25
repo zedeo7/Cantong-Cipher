@@ -1,0 +1,48 @@
+{
+  "python": "3.9.1 (tags/v3.9.1:1e5d33e, Dec  7 2020, 17:08:21) [MSC v.1927 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19041-SP0",
+  "tools": {
+    "7zip": {
+      "path": "C:\\Program Files\\7-Zip\\7z.exe",
+      "exists": true,
+      "sha256": "ed24ed04b5d4a20b3f50fc088a455195c756d7b5315d1965e8c569472b43d939",
+      "bytes": 535040,
+      "version_output_head": [
+        "7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26",
+        "Usage: 7z <command> [<switches>...] <archive_name> [<file_names>...] [@listfile]",
+        "<Commands>"
+      ]
+    },
+    "rar": {
+      "path": "C:\\Program Files\\WinRAR\\Rar.exe",
+      "exists": true,
+      "sha256": "3cbe0f595c83ebdca1366ef10e2df4bf0e70d7a9425aff17a8a0c9f92c85025a",
+      "bytes": 618032,
+      "version_output_head": [
+        "RAR 6.00 x64   版权所有 (c) 1993-2020 Alexander Roshal   1 十二月 2020",
+        "试用版             输入“rar -?”获得帮助",
+        "用法:     rar <command> -<switch 1> -<switch N> <archive> <files...>"
+      ]
+    },
+    "winrar": {
+      "path": "C:\\Program Files\\WinRAR\\WinRAR.exe",
+      "exists": true,
+      "sha256": "091a6d48b04ba8321f374da3828f8b5e9aebc1832af659f7dc64f05a125d263b",
+      "bytes": 2598448,
+      "windows_product_version": "6.0.0",
+      "windows_file_version": "6.0.0"
+    },
+    "unrar": {
+      "path": "C:\\Program Files\\WinRAR\\UnRAR.exe",
+      "exists": true,
+      "sha256": "bcbcfd0855a812cfa82485d8d90d1d4bfa11e4698bdbde37c0e5781486cef518",
+      "bytes": 407088,
+      "version_output_head": [
+        "UNRAR 6.00 x64 免费软件      版权所有 (c) 1993-2020 Alexander Roshal",
+        "用法:     unrar <command> -<switch 1> -<switch N> <archive> <files...>",
+        "<@listfiles...> <path_to_extract\\>"
+      ]
+    }
+  },
+  "notes": "7-Zip 21.07 x64; WinRAR/Rar/UnRAR 6.00 x64 installed on host; versions read from tool output and PE version info."
+}

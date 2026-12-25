@@ -1,0 +1,104 @@
+{
+  "export": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": "",
+    "files": [
+      "review.portable.ctkey",
+      "review.portable.zip"
+    ]
+  },
+  "reveal": {
+    "rc": 0,
+    "stderr": "",
+    "shape_ok": true
+  },
+  "key_not_plaintext_in_outputs": {
+    "ascii_zip": true,
+    "binary_zip": true,
+    "ascii_ctkey": true,
+    "binary_ctkey": true
+  },
+  "verify_default_no_key": {
+    "rc": 0,
+    "stdout": "CTK1 OK: A2-S authenticated; portable ZIP local/central/EOCD layout valid and encrypted members match manifest (18 entries: 9 files, 9 dirs, 2315 file bytes)\n",
+    "stderr": "",
+    "contains_key": false
+  },
+  "verify_summary_no_key": {
+    "rc": 0,
+    "stdout": "CTK1 capsule: authenticated\ncontainer=portable-zip (WinZip AES-256 AE-2)\nexport_id=80bc62a8cf6c0721f9118bdb7fd612d8\ncreated_unix=1798225762\nexpires_unix=0\nentries=18 files=9 dirs=9 file_bytes=2315\nportable_zip=layout + manifest verified\nbridge_key=HIDDEN (use --reveal explicitly; no sender authentication; expiry/time metadata are hints only)\n",
+    "stderr": "",
+    "contains_key": false
+  },
+  "target": {
+    "name": "README.txt",
+    "method": 99,
+    "flags": "0x809",
+    "compressed": 185,
+    "uncompressed": 150,
+    "header_offset": 0,
+    "local_name_len": 10,
+    "local_extra_len": 11
+  },
+  "hmac_tag_flip_verify": {
+    "rc": 3,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: ZIP 条目 README.txt：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）\n"
+  },
+  "hmac_tag_flip_extract": {
+    "rc": 3,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: ZIP 条目 README.txt：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）\n",
+    "out_exists": false,
+    "staging": []
+  },
+  "ciphertext_flip_extract": {
+    "rc": 3,
+    "out_exists": false,
+    "stderr": "ctzip: 认证失败: ZIP 条目 README.txt：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）\n"
+  },
+  "local_name_mismatch_verify": {
+    "rc": 4,
+    "stdout": "",
+    "stderr": "ctzip: 格式错误: argoseal: invalid format: 便携 ZIP 本地头 #0 名称与中央目录不一致\n",
+    "central": "README.txt",
+    "local": "EVILXX.txt"
+  },
+  "local_name_mismatch_7z_list": {
+    "rc": 0,
+    "stderr": "",
+    "central_name_visible": true,
+    "local_name_visible": false
+  },
+  "local_name_mismatch_7z_extract": {
+    "rc": 0,
+    "stderr": "",
+    "files": [
+      "README.txt",
+      "code\\demo_x86.bin",
+      "data\\pattern.bin",
+      "docs\\notes\\hello world.txt",
+      "docs\\notes\\zero-byte.txt",
+      "docs\\说明.txt",
+      "nested\\level1\\level2\\leaf.txt",
+      "tools\\not_executable.sh",
+      "tools\\run.sh"
+    ]
+  },
+  "trailing_bytes_verify": {
+    "rc": 4,
+    "stdout": "",
+    "stderr": "ctzip: 格式错误: argoseal: invalid format: 便携 ZIP EOCD 后存在尾随数据，或注释长度与文件结尾不符\n"
+  },
+  "trailing_bytes_7z_test": {
+    "rc": 0,
+    "stderr": ""
+  },
+  "second_export": {
+    "export_rc": 0,
+    "reveal_rc": 0,
+    "distinct_key": true,
+    "reveal_shape_ok": true
+  }
+}

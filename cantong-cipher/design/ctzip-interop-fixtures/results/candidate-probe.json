@@ -1,0 +1,861 @@
+{
+  "schema": "ctzip-candidate-probe/1",
+  "checked_at_utc": "2026-12-25T19:09:43.173963+00:00",
+  "note": "PUBLIC synthetic fixtures and throw-away vault passphrase only",
+  "binary": {
+    "path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+    "sha256": "fb83493b2f9c366c12ad35e0953d951b835278d38a36fefb89100268b89cd994",
+    "size": 8110080,
+    "mtime": "2026-12-26T03:08:14.711937",
+    "version_output": "ctzip 0.1.0-p0",
+    "argoseal_path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\argoseal\\dist\\argoseal.exe",
+    "argoseal_sha256": "40f698e9121b28d9ca3c21c6c07397f0927282a3838660e68850fc79a710835a"
+  },
+  "setup": [
+    {
+      "label": "vault-init",
+      "tool": "argoseal.exe",
+      "argv": [
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\argoseal\\dist\\argoseal.exe",
+        "vault-init",
+        "-o",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\fixture-vault.avlt",
+        "--profile",
+        "fast",
+        "--passphrase-file",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\vault-passphrase.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "vault-pub",
+      "tool": "argoseal.exe",
+      "argv": [
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\argoseal\\dist\\argoseal.exe",
+        "vault-pub",
+        "-i",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\fixture-vault.avlt",
+        "-o",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\fixture-recipient.json",
+        "--passphrase-file",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\vault-passphrase.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "extract": [
+    {
+      "fixture": "samples/plain_pax.tar",
+      "expected_encryption": "none",
+      "result": {
+        "label": "extract plain_pax.tar",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\plain_pax.tar",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\plain_pax.tar"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/plain_deflate.zip",
+      "expected_encryption": "none",
+      "result": {
+        "label": "extract plain_deflate.zip",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\plain_deflate.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\plain_deflate.zip"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/plain_lzma2.7z",
+      "expected_encryption": "none",
+      "result": {
+        "label": "extract plain_lzma2.7z",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\plain_lzma2.7z",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\plain_lzma2.7z"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/bcj_lzma2.7z",
+      "expected_encryption": "none",
+      "result": {
+        "label": "extract bcj_lzma2.7z",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\bcj_lzma2.7z",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\bcj_lzma2.7z"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_lzma2_data_only.7z",
+      "expected_encryption": "aes256_data_only",
+      "result": {
+        "label": "extract aes256_lzma2_data_only.7z",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_data_only.7z",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\aes256_lzma2_data_only.7z",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\bridge-key.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_lzma2_data_only.7z",
+      "variant": "no_password",
+      "result": {
+        "label": "extract aes256_lzma2_data_only.7z no_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_data_only.7z",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_lzma2_data_only.7z.no_password"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: 7z 口令错误、缺失或加密数据无法认证：归档已加密，需要 --password-file\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_lzma2_data_only.7z",
+      "variant": "wrong_password",
+      "result": {
+        "label": "extract aes256_lzma2_data_only.7z wrong_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_data_only.7z",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_lzma2_data_only.7z.wrong_password",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\wrong-key.txt"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: 7z 口令错误、缺失或加密数据无法认证：已提供密码，但口令错误或数据已被篡改\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_lzma2_header_encrypted.7z",
+      "expected_encryption": "aes256_header_encrypted",
+      "result": {
+        "label": "extract aes256_lzma2_header_encrypted.7z",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_header_encrypted.7z",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\aes256_lzma2_header_encrypted.7z",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\bridge-key.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_lzma2_header_encrypted.7z",
+      "variant": "no_password",
+      "result": {
+        "label": "extract aes256_lzma2_header_encrypted.7z no_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_header_encrypted.7z",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_lzma2_header_encrypted.7z.no_password"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: 7z 口令错误、缺失或加密数据无法认证：归档已加密，需要 --password-file\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_lzma2_header_encrypted.7z",
+      "variant": "wrong_password",
+      "result": {
+        "label": "extract aes256_lzma2_header_encrypted.7z wrong_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_lzma2_header_encrypted.7z",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_lzma2_header_encrypted.7z.wrong_password",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\wrong-key.txt"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: 7z 口令错误、缺失或加密数据无法认证：已提供密码，但口令错误或数据已被篡改\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_ae2_7zip.zip",
+      "expected_encryption": "aes256_ae2",
+      "result": {
+        "label": "extract aes256_ae2_7zip.zip",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_ae2_7zip.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\aes256_ae2_7zip.zip",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\bridge-key.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_ae2_7zip.zip",
+      "variant": "no_password",
+      "result": {
+        "label": "extract aes256_ae2_7zip.zip no_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_ae2_7zip.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_ae2_7zip.zip.no_password"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: ZIP 条目 code/demo_x86.bin 使用 WinZip AES 加密；归档已加密，需要 --password-file\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_ae2_7zip.zip",
+      "variant": "wrong_password",
+      "result": {
+        "label": "extract aes256_ae2_7zip.zip wrong_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_ae2_7zip.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_ae2_7zip.zip.wrong_password",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\wrong-key.txt"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: ZIP 条目 code/demo_x86.bin：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/zipcrypto_legacy_7zip.zip",
+      "expected_encryption": "zipcrypto_legacy",
+      "result": {
+        "label": "extract zipcrypto_legacy_7zip.zip",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\zipcrypto_legacy_7zip.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\zipcrypto_legacy_7zip.zip",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\bridge-key.txt"
+        ],
+        "exit_code": 4,
+        "stdout": "",
+        "stderr": "ctzip: 格式错误: argoseal: unsupported format or algorithm: ZIP 条目 code/demo_x86.bin 使用 ZipCrypto/传统加密；P0 不支持，拒绝静默处理\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/zipcrypto_legacy_7zip.zip",
+      "variant": "legacy_password",
+      "result": {
+        "label": "extract zipcrypto_legacy_7zip.zip legacy password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\zipcrypto_legacy_7zip.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\zipcrypto_legacy_7zip.zip.legacy_password",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\legacy-key.txt"
+        ],
+        "exit_code": 4,
+        "stdout": "",
+        "stderr": "ctzip: 格式错误: argoseal: unsupported format or algorithm: ZIP 条目 code/demo_x86.bin 使用 ZipCrypto/传统加密；P0 不支持，拒绝静默处理\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/plain_rar5.rar",
+      "expected_encryption": "none",
+      "result": {
+        "label": "extract plain_rar5.rar",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\plain_rar5.rar",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\plain_rar5.rar"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_rar5_header_encrypted.rar",
+      "expected_encryption": "rar5_aes256_header_encrypted",
+      "result": {
+        "label": "extract aes256_rar5_header_encrypted.rar",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_rar5_header_encrypted.rar",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\aes256_rar5_header_encrypted.rar",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\bridge-key.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_rar5_header_encrypted.rar",
+      "variant": "no_password",
+      "result": {
+        "label": "extract aes256_rar5_header_encrypted.rar no_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_rar5_header_encrypted.rar",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_rar5_header_encrypted.rar.no_password"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: RAR 已加密；归档已加密，需要 --password-file（也可能由错误的归档头/口令导致）\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_rar5_header_encrypted.rar",
+      "variant": "wrong_password",
+      "result": {
+        "label": "extract aes256_rar5_header_encrypted.rar wrong_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_rar5_header_encrypted.rar",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_rar5_header_encrypted.rar.wrong_password",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\wrong-key.txt"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: RAR 口令错误：已提供密码，但口令错误或数据已被篡改\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_winrar.zip",
+      "expected_encryption": "aes256_ae",
+      "result": {
+        "label": "extract aes256_winrar.zip",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_winrar.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract\\aes256_winrar.zip",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\bridge-key.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "output_exists": true,
+      "expected_accept": true,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_winrar.zip",
+      "variant": "no_password",
+      "result": {
+        "label": "extract aes256_winrar.zip no_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_winrar.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_winrar.zip.no_password"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: ZIP 条目 README.txt 使用 WinZip AES 加密；归档已加密，需要 --password-file\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    },
+    {
+      "fixture": "samples/aes256_winrar.zip",
+      "variant": "wrong_password",
+      "result": {
+        "label": "extract aes256_winrar.zip wrong_password",
+        "tool": "ctzip-windows-amd64.exe",
+        "argv": [
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+          "extract",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples\\aes256_winrar.zip",
+          "-o",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\extract-neg\\aes256_winrar.zip.wrong_password",
+          "--password-file",
+          "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\wrong-key.txt"
+        ],
+        "exit_code": 3,
+        "stdout": "",
+        "stderr": "ctzip: 认证失败: ZIP 条目 README.txt：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）\n"
+      },
+      "output_exists": false,
+      "expected_accept": false,
+      "problems": [],
+      "pass": true
+    }
+  ],
+  "export": {
+    "result": {
+      "label": "export-portable dir",
+      "tool": "ctzip-windows-amd64.exe",
+      "argv": [
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+        "export-portable",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\payload",
+        "-o",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.zip",
+        "--to",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\fixture-recipient.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "output_zip": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.zip",
+    "output_ctkey": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.ctkey",
+    "zip_exists": true,
+    "ctkey_exists": true,
+    "zip_sha256": "9719f28aa18a6f7900fd89a8617c2732d776e0ccb31c6aef7bc07a2c166f2c6d",
+    "zip_size": 3477,
+    "ctkey_sha256": "4ebd3c70f469aba1635b676270d3d7c72f2d92caf58e0d6d4578d8387fdda5d5",
+    "ctkey_size": 2603
+  },
+  "key_unlock": {
+    "verify_only": {
+      "label": "key-unlock --verify-only",
+      "tool": "ctzip-windows-amd64.exe",
+      "argv": [
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+        "key-unlock",
+        "-i",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.ctkey",
+        "--vault",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\fixture-vault.avlt",
+        "--passphrase-file",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\vault-passphrase.txt",
+        "--portable",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.zip",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "stdout": "CTK1 OK: A2-S authenticated; portable ZIP local/central/EOCD layout valid and encrypted members match manifest (18 entries: 9 files, 9 dirs, 2315 file bytes)\n",
+      "stderr": ""
+    },
+    "summary": {
+      "label": "key-unlock summary",
+      "tool": "ctzip-windows-amd64.exe",
+      "argv": [
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+        "key-unlock",
+        "-i",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.ctkey",
+        "--vault",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\fixture-vault.avlt",
+        "--passphrase-file",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\vault-passphrase.txt",
+        "--portable",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.zip"
+      ],
+      "exit_code": 0,
+      "stdout": "CTK1 capsule: authenticated\ncontainer=portable-zip (WinZip AES-256 AE-2)\nexport_id=e979784c76a0283e96a257b71bb9b0c6\ncreated_unix=1798225784\nexpires_unix=0\nentries=18 files=9 dirs=9 file_bytes=2315\nportable_zip=layout + manifest verified\nbridge_key=HIDDEN (use --reveal explicitly; no sender authentication; expiry/time metadata are hints only)\n",
+      "stderr": ""
+    },
+    "reveal": {
+      "label": "key-unlock --reveal",
+      "tool": "ctzip-windows-amd64.exe",
+      "argv": [
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\bin\\ctzip-windows-amd64.exe",
+        "key-unlock",
+        "-i",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.ctkey",
+        "--vault",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\fixture-vault.avlt",
+        "--passphrase-file",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\vault-passphrase.txt",
+        "--portable",
+        "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.zip",
+        "--reveal"
+      ],
+      "exit_code": 0,
+      "stdout": "28524bd94d866a76045e59c38374b5e5790d337a78f690df0ae4c9e36e0efb30\n",
+      "stderr": ""
+    },
+    "revealed_key_candidate_count": 1,
+    "revealed_key": "28524bd94d866a76045e59c38374b5e5790d337a78f690df0ae4c9e36e0efb30",
+    "revealed_key_is_64_lower_hex": true,
+    "fresh_not_fixture_key": true,
+    "not_equal_to_vault_pass": true,
+    "summary_hides_key": true,
+    "verify_only_hides_key": true,
+    "key_not_in_zip_bytes": true,
+    "key_not_in_ctkey_bytes": true
+  },
+  "independent_verify": {
+    "zip_structure": {
+      "classification": "aes256_ae2",
+      "regular_members": 9,
+      "directory_members": 9,
+      "all_regular_are_aes256_ae2": true,
+      "all_regular_encrypted": true,
+      "unicode_path_extra_entries": 0,
+      "members": [
+        {
+          "name": "README.txt",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 185,
+          "file_size": 150
+        },
+        {
+          "name": "code/demo_x86.bin",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 66,
+          "file_size": 832
+        },
+        {
+          "name": "data/pattern.bin",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 324,
+          "file_size": 1024
+        },
+        {
+          "name": "docs/notes/hello world.txt",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 90,
+          "file_size": 55
+        },
+        {
+          "name": "docs/notes/zero-byte.txt",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 30,
+          "file_size": 0
+        },
+        {
+          "name": "docs/说明.txt",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 225,
+          "file_size": 190
+        },
+        {
+          "name": "nested/level1/level2/leaf.txt",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 40,
+          "file_size": 5
+        },
+        {
+          "name": "tools/not_executable.sh",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 65,
+          "file_size": 30
+        },
+        {
+          "name": "tools/run.sh",
+          "kind": "aes256_ae2",
+          "method": 99,
+          "flags": 2057,
+          "crc_field": 0,
+          "aes_extra": {
+            "vendor_version": 2,
+            "vendor_id": "AE",
+            "strength": 3,
+            "actual_method": 8
+          },
+          "compress_size": 64,
+          "file_size": 29
+        }
+      ]
+    },
+    "stdlib_aes_decrypt": {
+      "overall": "aes256_ae2",
+      "file_count": 9,
+      "all_sha256_match": true,
+      "all_ae2_aes256": true,
+      "problems": []
+    },
+    "stdlib_wrong_key_rejected": true,
+    "stdlib_sha256": {
+      "README.txt": "3e8fe954e12711a7a064de434d8b1103aa27a703671dc30047b4bead72e5a9c8",
+      "code/demo_x86.bin": "78b1e4628473164133b9b43203722dce1434f74a2f6af39f5ddcc55b674ac37e",
+      "data/pattern.bin": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9",
+      "docs/notes/hello world.txt": "b7a768d6a64194fd7e80d98fb8f69fed2b6bcd1df92b0d6e2f54c7fc27738f7a",
+      "docs/notes/zero-byte.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "docs/说明.txt": "4697602fae594c723832a3cb486ddb4609ed0a887e26f4dc194fc9d243a33e16",
+      "nested/level1/level2/leaf.txt": "26d0bac9f0c7a35b2f3322a0f4ad4517265f56b2c0f4b2ed7cb5cbd30c5868e2",
+      "tools/not_executable.sh": "0fa0ced1c8f73bcda38c1ff95570e3250316b937fa9d1c07ca6a9d30d00b737e",
+      "tools/run.sh": "198b12071c767eed65185a347cf29f09fcff3aa97becabc0138b12b503dc1266"
+    },
+    "7z_extract": {
+      "exit_code": 0,
+      "problems": [],
+      "stdout_tail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive for archives:\r\n1 file, 3477 bytes (4 KiB)\r\n\r\nExtracting archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.zip\r\n--\r\nPath = C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\_work\\candidate\\export\\ctzip-fixture.portable.zip\r\nType = zip\r\nPhysical Size = 3477\r\n\r\nEverything is Ok\r\n\r\nFolders: 9\r\nFiles: 9\r\nSize:       2315\r\nCompressed: 3477\r\n"
+    },
+    "7z_wrong_key_rejected": true,
+    "7z_test_exit": 0,
+    "ctzip_extract_own_portable": {
+      "exit_code": 0,
+      "problems": [],
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  },
+  "tamper_checks": [
+    {
+      "name": "key-unlock --verify-only rejects a 1-bit AES ciphertext tamper in README.txt",
+      "exit_code": 3,
+      "stdout": "",
+      "stderr": "ctzip: 认证失败: ZIP 条目 README.txt：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）\n",
+      "pass": true
+    },
+    {
+      "name": "ctzip extract rejects the tampered AES ZIP (AE-2 HMAC) and leaves no output dir",
+      "exit_code": 3,
+      "stdout": "",
+      "stderr": "ctzip: 认证失败: ZIP 条目 README.txt：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）\n",
+      "output_exists": false,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "This probes ctzip 0.1.0-p0 Windows amd64 as built at probe time; it is not a security audit.",
+    "pyzipper was unavailable (no network); independence for AES ZIP uses stdlib pure-Python reader + 7z 21.07 CLI.",
+    "No WinRAR GUI test, no WinRAR >= 7.13 target matrix, no UOS host test."
+  ],
+  "all_extract_checks_passed": true,
+  "export_ok": true,
+  "post_binary_sha256": "fb83493b2f9c366c12ad35e0953d951b835278d38a36fefb89100268b89cd994",
+  "binary_unchanged_during_probe": true
+}

@@ -1,0 +1,68 @@
+{
+  "commands": [
+    {
+      "label": "7z plain LZMA2",
+      "tool": "7z.exe",
+      "argv_count": 14,
+      "exit_code": 0,
+      "output_tail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive:\r\n9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\nCreating archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples/plain_lzma2.7z\r\n\r\nAdd new data to archive: 9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\n\r\nFiles read from disk: 8\r\nArchive size: 992 bytes (1 KiB)\r\nEverything is Ok\r\n"
+    },
+    {
+      "label": "7z BCJ + LZMA2",
+      "tool": "7z.exe",
+      "argv_count": 15,
+      "exit_code": 0,
+      "output_tail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive:\r\n9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\nCreating archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples/bcj_lzma2.7z\r\n\r\nAdd new data to archive: 9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\n\r\nFiles read from disk: 8\r\nArchive size: 1067 bytes (2 KiB)\r\nEverything is Ok\r\n"
+    },
+    {
+      "label": "7z AES-256 data only (header visible)",
+      "tool": "7z.exe",
+      "argv_count": 16,
+      "exit_code": 0,
+      "output_tail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive:\r\n9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\nCreating archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples/aes256_lzma2_data_only.7z\r\n\r\nAdd new data to archive: 9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\n\r\nFiles read from disk: 8\r\nArchive size: 1023 bytes (1 KiB)\r\nEverything is Ok\r\n"
+    },
+    {
+      "label": "7z AES-256 with encrypted header",
+      "tool": "7z.exe",
+      "argv_count": 16,
+      "exit_code": 0,
+      "output_tail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive:\r\n9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\nCreating archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples/aes256_lzma2_header_encrypted.7z\r\n\r\nAdd new data to archive: 9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\n\r\nFiles read from disk: 8\r\nArchive size: 1055 bytes (2 KiB)\r\nEverything is Ok\r\n"
+    },
+    {
+      "label": "7z AES-256 ZIP",
+      "tool": "7z.exe",
+      "argv_count": 17,
+      "exit_code": 0,
+      "output_tail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive:\r\n9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\nCreating archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples/aes256_ae2_7zip.zip\r\n\r\nAdd new data to archive: 9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\n\r\nFiles read from disk: 9\r\nArchive size: 3771 bytes (4 KiB)\r\nEverything is Ok\r\n"
+    },
+    {
+      "label": "7z legacy ZipCrypto ZIP",
+      "tool": "7z.exe",
+      "argv_count": 17,
+      "exit_code": 0,
+      "output_tail": "\r\n7-Zip 21.07 (x64) : Copyright (c) 1999-2021 Igor Pavlov : 2021-12-26\r\n\r\nScanning the drive:\r\n9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\nCreating archive: C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\�����\\cantong-cipher\\design\\ctzip-interop-fixtures\\samples/zipcrypto_legacy_7zip.zip\r\n\r\nAdd new data to archive: 9 folders, 9 files, 2315 bytes (3 KiB)\r\n\r\n\r\nFiles read from disk: 9\r\nArchive size: 3429 bytes (4 KiB)\r\nEverything is Ok\r\n"
+    },
+    {
+      "label": "RAR5 plain",
+      "tool": "Rar.exe",
+      "argv_count": 14,
+      "exit_code": 0,
+      "output_tail": ""
+    },
+    {
+      "label": "RAR5 AES-256 with encrypted names",
+      "tool": "Rar.exe",
+      "argv_count": 16,
+      "exit_code": 0,
+      "output_tail": ""
+    },
+    {
+      "label": "WinRAR AES-256 ZIP (optional cross-writer)",
+      "tool": "WinRAR.exe",
+      "argv_count": 14,
+      "exit_code": 0,
+      "output_tail": ""
+    }
+  ],
+  "note": "argv omitted because fixture passwords are public but still secrets-shaped; exit_code and output_tail retained"
+}

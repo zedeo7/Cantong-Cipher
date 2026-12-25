@@ -1,0 +1,261 @@
+{
+  "schema": "ctzip-interop-fixtures/1",
+  "public_only": true,
+  "warning": "PUBLIC throw-away fixture passwords. Never reuse for real data.",
+  "passwords": {
+    "bridge_key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "zipcrypto_legacy": "ctzip-fixture-ZipCrypto-legacy-not-for-bridges",
+    "wrong_password_for_negative_tests": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "payload": {
+    "root": "payload",
+    "files": [
+      {
+        "path": "README.txt",
+        "size": 150,
+        "sha256": "3e8fe954e12711a7a064de434d8b1103aa27a703671dc30047b4bead72e5a9c8",
+        "mode": "0644"
+      },
+      {
+        "path": "code/demo_x86.bin",
+        "size": 832,
+        "sha256": "78b1e4628473164133b9b43203722dce1434f74a2f6af39f5ddcc55b674ac37e",
+        "mode": "0644"
+      },
+      {
+        "path": "data/pattern.bin",
+        "size": 1024,
+        "sha256": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9",
+        "mode": "0644"
+      },
+      {
+        "path": "docs/notes/hello world.txt",
+        "size": 55,
+        "sha256": "b7a768d6a64194fd7e80d98fb8f69fed2b6bcd1df92b0d6e2f54c7fc27738f7a",
+        "mode": "0644"
+      },
+      {
+        "path": "docs/notes/zero-byte.txt",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "0644"
+      },
+      {
+        "path": "docs/说明.txt",
+        "size": 190,
+        "sha256": "4697602fae594c723832a3cb486ddb4609ed0a887e26f4dc194fc9d243a33e16",
+        "mode": "0644"
+      },
+      {
+        "path": "nested/level1/level2/leaf.txt",
+        "size": 5,
+        "sha256": "26d0bac9f0c7a35b2f3322a0f4ad4517265f56b2c0f4b2ed7cb5cbd30c5868e2",
+        "mode": "0644"
+      },
+      {
+        "path": "tools/not_executable.sh",
+        "size": 30,
+        "sha256": "0fa0ced1c8f73bcda38c1ff95570e3250316b937fa9d1c07ca6a9d30d00b737e",
+        "mode": "0644"
+      },
+      {
+        "path": "tools/run.sh",
+        "size": 29,
+        "sha256": "198b12071c767eed65185a347cf29f09fcff3aa97becabc0138b12b503dc1266",
+        "mode": "0755"
+      }
+    ],
+    "dirs": [
+      "code",
+      "data",
+      "docs",
+      "docs/notes",
+      "empty-dir",
+      "nested",
+      "nested/level1",
+      "nested/level1/level2",
+      "tools"
+    ],
+    "total_file_bytes": 2315
+  },
+  "fixtures": [
+    {
+      "file": "samples/plain_pax.tar",
+      "format": "tar",
+      "encryption": "none",
+      "password_kind": null,
+      "extra": {
+        "container": "uncompressed tar (POSIX PAX; Unicode uses PAX path records)",
+        "expected_tool": "Python tarfile + 7z",
+        "notes": "8 files, 10 dirs incl. empty-dir; run.sh mode 0755"
+      }
+    },
+    {
+      "file": "samples/plain_deflate.zip",
+      "format": "zip",
+      "encryption": "none",
+      "password_kind": null,
+      "extra": {
+        "container": "ZIP Deflate, Unicode flag, explicit directories",
+        "expected_tool": "Python zipfile + 7z",
+        "notes": "empty-dir explicit; Unix external_attr preserves run.sh 0755"
+      }
+    },
+    {
+      "file": "samples/plain_lzma2.7z",
+      "format": "7z",
+      "encryption": "none",
+      "password_kind": null,
+      "extra": {
+        "container": "7z, LZMA2",
+        "expected_tool": "7z 21.07",
+        "notes": "plain LZMA2; directory records"
+      }
+    },
+    {
+      "file": "samples/bcj_lzma2.7z",
+      "format": "7z",
+      "encryption": "none",
+      "password_kind": null,
+      "extra": {
+        "container": "7z, BCJ + LZMA2",
+        "expected_tool": "7z 21.07",
+        "notes": "BCJ x86 filter over synthetic code/demo_x86.bin"
+      }
+    },
+    {
+      "file": "samples/aes256_lzma2_data_only.7z",
+      "format": "7z",
+      "encryption": "aes256_data_only",
+      "password_kind": "bridge_key",
+      "extra": {
+        "container": "7z, LZMA2 + AES-256, -mhe=off",
+        "expected_tool": "7z 21.07",
+        "notes": "names remain visible; data encrypted; no header encryption"
+      }
+    },
+    {
+      "file": "samples/aes256_lzma2_header_encrypted.7z",
+      "format": "7z",
+      "encryption": "aes256_header_encrypted",
+      "password_kind": "bridge_key",
+      "extra": {
+        "container": "7z, LZMA2 + AES-256, -mhe=on",
+        "expected_tool": "7z 21.07",
+        "notes": "header and names encrypted; candidate fallback profile"
+      }
+    },
+    {
+      "file": "samples/aes256_ae2_7zip.zip",
+      "format": "zip",
+      "encryption": "aes256_ae2",
+      "password_kind": "bridge_key",
+      "extra": {
+        "container": "ZIP Deflate + WinZip AES-256",
+        "expected_tool": "7z 21.07 + pure-Python AE reader",
+        "notes": "main portable-bridge positive fixture"
+      }
+    },
+    {
+      "file": "samples/zipcrypto_legacy_7zip.zip",
+      "format": "zip",
+      "encryption": "zipcrypto_legacy",
+      "password_kind": "zipcrypto",
+      "extra": {
+        "container": "ZIP Deflate + legacy ZipCrypto",
+        "expected_tool": "7z 21.07 only",
+        "notes": "negative: MUST NOT classify as AES; legacy password different from bridge key"
+      }
+    },
+    {
+      "file": "samples/plain_rar5.rar",
+      "format": "rar",
+      "encryption": "none",
+      "password_kind": null,
+      "extra": {
+        "container": "RAR5",
+        "expected_tool": "7z 21.07 + UnRAR 6.00",
+        "notes": "RAR is read-only fixture; no RAR export recommendation"
+      }
+    },
+    {
+      "file": "samples/aes256_rar5_header_encrypted.rar",
+      "format": "rar",
+      "encryption": "rar5_aes256_header_encrypted",
+      "password_kind": "bridge_key",
+      "extra": {
+        "container": "RAR5 AES-256 + encrypted names",
+        "expected_tool": "7z 21.07 + UnRAR 6.00",
+        "notes": "optional encrypted RAR password fixture (not a portable bridge candidate)"
+      }
+    },
+    {
+      "file": "samples/aes256_winrar.zip",
+      "format": "zip",
+      "encryption": "aes256_ae",
+      "password_kind": "bridge_key",
+      "extra": {
+        "container": "ZIP + WinZip AES-256 created by WinRAR 6.00 CLI",
+        "expected_tool": "7z 21.07 + pure-Python AE reader",
+        "notes": "WinRAR may emit a mix of AE-1 and AE-2 per member; verifier accepts both"
+      }
+    }
+  ],
+  "archive_hashes": [
+    {
+      "path": "samples/aes256_ae2_7zip.zip",
+      "size": 3771,
+      "sha256": "ff48bc19ca84f4b656b55455b5104ad7df9429101b481b2879eabaaeb16e4b3e"
+    },
+    {
+      "path": "samples/aes256_lzma2_data_only.7z",
+      "size": 1023,
+      "sha256": "8252020b3c5153cf038028ad5d2c3ca5b882c86bbd26ff5cbffdb1b54e40dcf4"
+    },
+    {
+      "path": "samples/aes256_lzma2_header_encrypted.7z",
+      "size": 1055,
+      "sha256": "f0b05f172f4d79ab3c551535a19fe67dbb567d809cc0eb0a9229627c0b68e3bd"
+    },
+    {
+      "path": "samples/aes256_rar5_header_encrypted.rar",
+      "size": 2734,
+      "sha256": "8d47369a3b629359ca901d4b2fd39bab9390394de9a524e7c2c677a579727942"
+    },
+    {
+      "path": "samples/aes256_winrar.zip",
+      "size": 3936,
+      "sha256": "4bdadd66f039597d0a916209f668ce096a259bc32062a3ad6c2012d5214a738a"
+    },
+    {
+      "path": "samples/bcj_lzma2.7z",
+      "size": 1067,
+      "sha256": "96d44ec70253381123e3e50c3222919f32030786bd128e9dec7335dfebbba07c"
+    },
+    {
+      "path": "samples/plain_deflate.zip",
+      "size": 2673,
+      "sha256": "06b36aeb81b9c662ed7b3bfe0f1d1bb9828f6479071ce32cf87eba15519ee9ed"
+    },
+    {
+      "path": "samples/plain_lzma2.7z",
+      "size": 992,
+      "sha256": "5efb4192a491b8831ea3a5a87402c7c1d60fe5300524321539b9109d52507eef"
+    },
+    {
+      "path": "samples/plain_pax.tar",
+      "size": 20480,
+      "sha256": "fc3ff23b3545cfa43b3411d1e6241fe053d9f04223c61aa30d23bbc68210c25b"
+    },
+    {
+      "path": "samples/plain_rar5.rar",
+      "size": 1629,
+      "sha256": "c724d4d46943fe372dcc729e2448ff806278f9c2a090bc4b8ed8d102381a5034"
+    },
+    {
+      "path": "samples/zipcrypto_legacy_7zip.zip",
+      "size": 3429,
+      "sha256": "6b83e95d6f9413b0226d88534b51ac0e654234285566d7b1dedcc6b7feccc973"
+    }
+  ]
+}

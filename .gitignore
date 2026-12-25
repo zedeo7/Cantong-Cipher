@@ -3,6 +3,7 @@ _go-toolchain/
 _gopath-a2/
 _gomodcache-a2/
 _gocache-a2/
+**/_work/
 **/_pydeps/
 **/_piptmp/
 **/__pycache__/

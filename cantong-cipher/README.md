@@ -28,13 +28,15 @@ cantong unpack -i docs.ctar -o DIR.restored --vault me.avlt --passphrase-file pa
 - 实测（Windows/amd64，重复源码语料 570 文件、9,133,302 B）：`cantong` 默认 705,454 B，旧 `a2pack --compress auto/zstd` 2,874,763 B、DEFLATE 3,382,523 B；对未重复源码树约比旧 `a2pack auto` 小 2.8%（单次采样）。数字证据可复核性被独立复核列为 Low（缺固定基准脚本/原始记录），不是产品性能承诺；限制和 UOS 矩阵见 [PROTOTYPE.md](PROTOTYPE.md) 与 [原型复核](PROTOTYPE-REVIEW.md)。
 - 已知限制：无 `vault-init/vault-pub`、不支持单文件/管道/随机访问/多卷；Linux 产物仅交叉编译，未在真实 UOS/Linux 运行；尚未外部审计。后续 v4 草案（原始 LZMA2 块、BCJ 可选、逻辑内容流、加密 manifest）见 [设计报告](design/CANTONG-7Z-DESIGN.md)，**不是已实现格式**。
 
-## CTZIP 设计草案（2026-12-26 后续；**尚未实现**）
+## CTZIP P0：可运行的实验原型（2026-12-26 后续）
 
-- [CTZIP 总体架构决策](design/CTZIP-DESIGN.md) · [压缩升级与安全边界](design/CTZIP-COMPRESSION.md) · [WinRAR/后端可行性](design/CTZIP-FEASIBILITY.md)
-- **硬结论**：WinRAR 不识别 ARGSEAL3/A2-S，也没有自定义解密插件。若要求 WinRAR 直接解出原文，最后防线必然是 WinRAR 支持的标准容器（如 AES-256 ZIP）；X-Wing/Vault/XChaCha 只能保护桥接口令，**不能同时保持为原文的最后防线**。
-- 推荐双轨：默认原生 `.ctar` 保持 Cantong-S 高安全；只有显式 `ctzip export-portable` 生成独立降级副本 **`name.portable.zip`**（WinZip AES-256 AE-2）+ **`name.portable.ctkey`**（A2-S 封装的 256-bit Bridge Key 胶囊）。WinRAR 用户用 CTZIP/Vault 解锁胶囊，把口令输入 WinRAR。7z AES 仅作为文件名隐匿优先时的显式后备 `.portable.7z`，不自动切换，也不称强完整性。
-- 不解默认 `.ctar`：不采用 `.portable.ctar` 或 `.ctar.zip` 混淆安全模型；跨格式解压 `.zip/.tar/.7z/.rar` 是未来 `ctzip extract`（内置/可选后端，7z/rar 纯 Go 读取或外部后端仍需审计），**不是当前 `cantong` 功能**。压缩不增加密码学安全位数，CRIME/BREACH 类长度侧信道仍在。
-- **当前只完成设计，尚无 `ctzip` 代码/便携桥实现**；P0 实现前需用户确认“便携桥是独立的、较低 assurance 的兼容副本”这一安全模型变化。不能声称 WinRAR 可直接解 `.ctar` 且仍保留 A2-S 安全。
+- 设计：[CTZIP 总体架构决策](design/CTZIP-DESIGN.md) · [压缩升级与安全边界](design/CTZIP-COMPRESSION.md) · [WinRAR/后端可行性](design/CTZIP-FEASIBILITY.md)
+- 实现与证据：[CTZIP P0 实现记录](CTZIP-P0-IMPLEMENTATION.md) · [独立复核](CTZIP-REVIEW.md) · [外部格式互操作夹具/结果](design/CTZIP-INTEROP-NOTES.md)
+- **硬结论**：WinRAR 不识别 ARGSEAL3/A2-S，也没有自定义解密插件。若要求 WinRAR 直接解出原文，最后防线必然是标准 AES 容器；X-Wing/Vault/XChaCha 只能保护桥接口令，**不能同时保持为原文的最后防线**。
+- **双轨实现**：默认原生 `.ctar` 保持 Cantong-S（suite 4 + CTP1/LZMA2 solid）；只有显式 `ctzip export-portable` 生成独立降级副本 **`name.portable.zip`**（WinZip AES-256 AE-2）+ **`name.portable.ctkey`**（A2-S 封装的 256-bit Bridge Key + manifest 胶囊）。`ctzip key-unlock --reveal` 显示 64 位 hex 口令供 WinRAR 输入；默认/`--verify-only` 不显示。`.portable.7z` 的 7z AES 仅设计后备，P0 未实现。
+- **P0 命令**：`ctzip pack/unpack`（原生 `.ctar`，与旧 cantong 兼容）、`ctzip extract`（原生 `.ctar` 必须走 A2-S；结构化识别 tar/zip/7z/RAR4/5，含 WinZip AES ZIP AE-1/AE-2、加密 7z、加密 RAR；明确拒绝 ZipCrypto/混合加密明文 ZIP）、`export-portable`、`key-unlock`。`inspect` 未实现；`ctzip` 源码 `argoseal/cmd/ctzip`，共享核心 `argoseal/internal/cantong`；预编译二进制在 [bin/](bin/)（5 个 ctzip 目标 + 旧 cantong 目标）。
+- **测试/互操作**：`go test -mod=vendor ./...`、`go vet` 通过；独立夹具探针 **22/22**（含 WinRAR 6.00 CLI 生成的 AES ZIP、WinRAR/7z 加密头 7z/RAR5、BCJ 7z、ZipCrypto 拒绝），独立 7-Zip 21.07 可解我们导出的 `.portable.zip`，pyzipper 未测；**未用 WinRAR 打开我们生成的便携 ZIP，未做 WinRAR GUI/7.13+、UOS/Linux 真机或外部审计**。
+- **独立复核最终状态**：0 Blocker / 0 High；H-1（7z 不校 CRC/错口令可提交）、M-1（混合加密/明文 ZIP 注入）、L-1/L-2 已修复并复跑。仍保留 2 个 Medium：M-2 7z 字典/KDF/内存无硬上限；M-3 AES ZIP 认证前整段密文缓冲（`--max-output` 只限明文/输出）。因此仅作为**内部实验原型**，不能称生产/已审计/不受信归档安全沙箱；WinRAR 兼容条款请以 `CTZIP-REVIEW.md` 和 `CTZIP-P0-IMPLEMENTATION.md` 为准。
 
 ## 当前结论（一句话版）
 
