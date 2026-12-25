@@ -35,6 +35,16 @@ cantong unpack -i docs.ctar -o DIR.restored --vault me.avlt --passphrase-file pa
 
 On the 570-file / 9.13 MB repeated-source test corpus, `cantong` level 5 produced 705,454 B vs `a2pack --compress auto/zstd` 2,874,763 B and `deflate` 3,382,523 B; on a 1.52 MB non-repeated source tree it was 2.8% smaller than `a2pack auto` (single-run observations, not a benchmark guarantee). T64-2/Cantong-X is deliberately **not** used in this stable compression path. UOS notes: pure-Go amd64/arm64 are the primary targets; loong64 needs ABI 2.0/kernel 5.19+ (older ABI 1.0 UOS needs a different toolchain/real-machine test); mips64le is a secondary port; sw64 is not a Go architecture. No real UOS/Linux execution has been done yet.
 
+### CTZIP design (architecture only; not implemented)
+
+The next-generation design is in `cantong-cipher/design/CTZIP-DESIGN.md`, with [compression/security boundaries](cantong-cipher/design/CTZIP-COMPRESSION.md) and [WinRAR/backend feasibility](cantong-cipher/design/CTZIP-FEASIBILITY.md).
+
+**WinRAR cannot read ARGSEAL3/A2-S and has no custom decryption plugin.** The only honest way for WinRAR to directly recover plaintext is a **separate portable copy** in a standard encrypted format. The recommended two-track design:
+
+- default native `.ctar` stays A2-S + CTP1/LZMA2 solid (X-Wing/Vault/XChaCha20-Poly1305 remain the last line of defence);
+- explicit `ctzip export-portable` creates `name.portable.zip` (WinZip AES-256 AE-2) plus `name.portable.ctkey` (a 256-bit random Bridge Key wrapped with A2-S to recipients). The recipient unlocks the capsule with CTZIP/Vault and enters the revealed key into WinRAR. 7z AES is only an explicit filename-confidentiality fallback, not the default or “stronger integrity”. AES ZIP has an 80-bit per-file authentication tag, plaintext names and a different threat model; **it is not equivalent to A2-S**.
+- `ctzip extract` is intended to add explicit cross-format extraction (tar/zip built-in; 7z/rar/encrypted ZIP via vetted libraries or optional audited backends), but **no CTZIP code, portable bridge, or cross-format extractor has been implemented yet**. User confirmation of this bridge security trade-off is required before P0 implementation.
+
 ### Cantong-S (stable plane; suite 4)
 
 - A local **Vault** unlocks an X-Wing identity seed once with Argon2id; the seed is wrapped with XChaCha20-Poly1305.
