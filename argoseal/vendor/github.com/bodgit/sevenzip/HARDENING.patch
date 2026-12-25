@@ -1,0 +1,313 @@
+diff --git b/hardening.go b/hardening.go
+new file mode 100644
+index 0000000..a25a952
+--- /dev/null
++++ b/hardening.go
+@@ -0,0 +1,35 @@
++// Local hardening additions for CTZIP's fork of github.com/bodgit/sevenzip
++// v1.6.5. See HARDENING.patch and HARDENING.md next to this file.
++package sevenzip
++
++import (
++	"github.com/bodgit/sevenzip/internal/dictcap"
++	lzma1 "github.com/bodgit/sevenzip/internal/lzma"
++	lzma2 "github.com/bodgit/sevenzip/internal/lzma2"
++)
++
++// MaxDictionarySize is the fixed maximum LZMA/LZMA2 dictionary (64 MiB) that
++// this fork allows from archive coder properties. It applies to the LZMA1
++// (classic .lzma) and LZMA2 decoders registered by this package.
++const MaxDictionarySize = dictcap.MaxDictionarySize
++
++// ErrDictionaryTooLarge is wrapped by decoder errors when LZMA/LZMA2 coder
++// properties declare a dictionary above MaxDictionarySize. Callers can test
++// for it with errors.Is, including through a *ReadError returned by
++// File.Open or NewReaderWithPassword.
++var ErrDictionaryTooLarge = dictcap.ErrDictionaryTooLarge
++
++// LZMA2DictionarySize decodes the dictionary size from one-byte LZMA2 coder
++// properties. It returns ErrDictionaryTooLarge when the declared dictionary
++// exceeds MaxDictionarySize.
++func LZMA2DictionarySize(properties []byte) (uint64, error) {
++	return lzma2.DictionarySize(properties)
++}
++
++// LZMADictionarySize decodes the dictionary size from the five-byte classic
++// LZMA coder properties (one property byte followed by a little-endian
++// uint32). It returns ErrDictionaryTooLarge when the declared dictionary
++// exceeds MaxDictionarySize.
++func LZMADictionarySize(properties []byte) (uint64, error) {
++	return lzma1.DictionarySize(properties)
++}
+diff --git b/internal/dictcap/dictcap.go b/internal/dictcap/dictcap.go
+new file mode 100644
+index 0000000..87402e5
+--- /dev/null
++++ b/internal/dictcap/dictcap.go
+@@ -0,0 +1,17 @@
++// Package dictcap defines the dictionary-size cap added by CTZIP's local
++// hardening fork of github.com/bodgit/sevenzip v1.6.5.
++package dictcap
++
++import "errors"
++
++// MaxDictionarySize is the largest LZMA/LZMA2 dictionary, in bytes, that this
++// fork will let the ulikunitz/xz decoders allocate from 7z coder properties.
++// It bounds the dictionary allocation only; it is not a total memory or CPU
++// budget for a 7z archive.
++const MaxDictionarySize = 64 << 20
++
++// ErrDictionaryTooLarge reports that archive coder properties declare a
++// dictionary above MaxDictionarySize. Such a dictionary is rejected rather
++// than silently shrunk: decoding with a smaller dictionary than the encoder
++// used would produce incorrect data while appearing to succeed.
++var ErrDictionaryTooLarge = errors.New("sevenzip: dictionary exceeds 64 MiB hardening limit")
+diff --git b/internal/lzma/hardening_test.go b/internal/lzma/hardening_test.go
+new file mode 100644
+index 0000000..a2cb719
+--- /dev/null
++++ b/internal/lzma/hardening_test.go
+@@ -0,0 +1,61 @@
++package lzma
++
++import (
++	"encoding/binary"
++	"errors"
++	"io"
++	"testing"
++
++	"github.com/bodgit/sevenzip/internal/dictcap"
++)
++
++func lzmaProperties(dict uint32) []byte {
++	p := []byte{0x5d, 0, 0, 0, 0}
++	binary.LittleEndian.PutUint32(p[1:5], dict)
++	return p
++}
++
++func TestDictionarySizeLimit(t *testing.T) {
++	cases := []struct {
++		dict uint32
++		over bool
++	}{
++		{64 << 20, false},
++		{64<<20 + 1, true},
++		{0xffffffff, true},
++	}
++	for _, tc := range cases {
++		got, err := DictionarySize(lzmaProperties(tc.dict))
++		if got != uint64(tc.dict) {
++			t.Errorf("DictionarySize(%#x) = %d, want %d", tc.dict, got, tc.dict)
++		}
++		if tc.over {
++			if !errors.Is(err, dictcap.ErrDictionaryTooLarge) {
++				t.Errorf("DictionarySize(%#x) error = %v, want ErrDictionaryTooLarge", tc.dict, err)
++			}
++		} else if err != nil {
++			t.Errorf("DictionarySize(%#x) unexpected error: %v", tc.dict, err)
++		}
++	}
++	if _, err := DictionarySize([]byte{0x5d, 0, 0, 0}); err == nil || errors.Is(err, dictcap.ErrDictionaryTooLarge) {
++		t.Errorf("short properties: error = %v, want a non-limit format error", err)
++	}
++}
++
++// NewReader must reject an over-limit dictionary from its properties before
++// ulikunitz/xz ReaderConfig.NewReader reads the stream header or allocates a
++// dictionary.
++func TestNewReaderRejectsOversizedDictionary(t *testing.T) {
++	rc, err := NewReader(lzmaProperties(64<<20+1), 0, []io.ReadCloser{io.NopCloser(&emptyReader{})})
++	if rc != nil {
++		_ = rc.Close()
++		t.Fatal("NewReader returned a reader for an over-limit dictionary")
++	}
++	if !errors.Is(err, dictcap.ErrDictionaryTooLarge) {
++		t.Errorf("NewReader error = %v, want ErrDictionaryTooLarge", err)
++	}
++}
++
++type emptyReader struct{}
++
++func (*emptyReader) Read([]byte) (int, error) { return 0, io.EOF }
+diff --git a/internal/lzma/reader.go b/internal/lzma/reader.go
+index b8d277c..1a5e01f 100644
+--- a/internal/lzma/reader.go
++++ b/internal/lzma/reader.go
+@@ -8,6 +8,7 @@ import (
+ 	"fmt"
+ 	"io"
+ 
++	"github.com/bodgit/sevenzip/internal/dictcap"
+ 	"github.com/ulikunitz/xz/lzma"
+ )
+ 
+@@ -48,16 +49,41 @@ func (rc *readCloser) Read(p []byte) (int, error) {
+ 	return n, err
+ }
+ 
++// DictionarySize returns the dictionary size declared by the classic LZMA
++// coder properties in p (one property byte followed by a little-endian
++// uint32). It returns dictcap.ErrDictionaryTooLarge when the declared
++// dictionary exceeds dictcap.MaxDictionarySize.
++func DictionarySize(p []byte) (uint64, error) {
++	if len(p) < 5 {
++		return 0, fmt.Errorf("lzma: properties too short: %d bytes", len(p))
++	}
++
++	size := uint64(binary.LittleEndian.Uint32(p[1:5]))
++	if size > dictcap.MaxDictionarySize {
++		return size, fmt.Errorf("%w: lzma properties declare %d bytes (limit %d)", dictcap.ErrDictionaryTooLarge, size, dictcap.MaxDictionarySize)
++	}
++
++	return size, nil
++}
++
+ // NewReader returns a new LZMA io.ReadCloser.
+ func NewReader(p []byte, s uint64, readers []io.ReadCloser) (io.ReadCloser, error) {
+ 	if len(readers) != 1 {
+ 		return nil, errNeedOneReader
+ 	}
+ 
++	if _, err := DictionarySize(p); err != nil {
++		return nil, err
++	}
++
+ 	h := bytes.NewBuffer(p)
+ 	_ = binary.Write(h, binary.LittleEndian, s)
+ 
+-	lr, err := lzma.NewReader(multiReader(h, readers[0]))
++	// ReaderConfig.DictCap is an upper bound in ulikunitz/xz: NewReader
++	// rejects a stream whose encoded dictionary size exceeds it (see
++	// lzma.ErrDictSize) and otherwise decodes with the size declared by the
++	// stream, so this never silently shrinks the dictionary.
++	lr, err := (lzma.ReaderConfig{DictCap: dictcap.MaxDictionarySize}).NewReader(multiReader(h, readers[0]))
+ 	if err != nil {
+ 		return nil, fmt.Errorf("lzma: error creating reader: %w", err)
+ 	}
+diff --git b/internal/lzma2/hardening_test.go b/internal/lzma2/hardening_test.go
+new file mode 100644
+index 0000000..f7221bb
+--- /dev/null
++++ b/internal/lzma2/hardening_test.go
+@@ -0,0 +1,59 @@
++package lzma2
++
++import (
++	"errors"
++	"io"
++	"testing"
++
++	"github.com/bodgit/sevenzip/internal/dictcap"
++)
++
++func TestDictionarySizeLimit(t *testing.T) {
++	cases := []struct {
++		properties byte
++		size       uint64
++		over       bool
++	}{
++		{0, 4 << 10, false}, // smallest LZMA2 dictionary
++		{28, 64 << 20, false},
++		{29, 96 << 20, true},
++		{40, 4 << 30, true},
++	}
++	for _, tc := range cases {
++		got, err := DictionarySize([]byte{tc.properties})
++		if got != tc.size {
++			t.Errorf("DictionarySize(%d) = %d, want %d", tc.properties, got, tc.size)
++		}
++		if tc.over {
++			if !errors.Is(err, dictcap.ErrDictionaryTooLarge) {
++				t.Errorf("DictionarySize(%d) error = %v, want ErrDictionaryTooLarge", tc.properties, err)
++			}
++		} else if err != nil {
++			t.Errorf("DictionarySize(%d) unexpected error: %v", tc.properties, err)
++		}
++	}
++	for _, properties := range [][]byte{nil, {}, {0, 0}, {41}} {
++		if _, err := DictionarySize(properties); err == nil || errors.Is(err, dictcap.ErrDictionaryTooLarge) {
++			t.Errorf("DictionarySize(%v) error = %v, want a non-limit format error", properties, err)
++		}
++	}
++}
++
++// NewReader must reject an over-limit dictionary from its properties before
++// calling ulikunitz/xz Reader2Config.NewReader2, which would allocate DictCap.
++func TestNewReaderRejectsOversizedDictionary(t *testing.T) {
++	for _, properties := range [][]byte{{29}, {40}} {
++		rc, err := NewReader(properties, 0, []io.ReadCloser{io.NopCloser(&emptyReader{})})
++		if rc != nil {
++			_ = rc.Close()
++			t.Fatalf("NewReader(%v) returned a reader, want nil", properties)
++		}
++		if !errors.Is(err, dictcap.ErrDictionaryTooLarge) {
++			t.Errorf("NewReader(%v) error = %v, want ErrDictionaryTooLarge", properties, err)
++		}
++	}
++}
++
++type emptyReader struct{}
++
++func (*emptyReader) Read([]byte) (int, error) { return 0, io.EOF }
+diff --git a/internal/lzma2/reader.go b/internal/lzma2/reader.go
+index 59cca7b..92aa611 100644
+--- a/internal/lzma2/reader.go
++++ b/internal/lzma2/reader.go
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"io"
+ 
++	"github.com/bodgit/sevenzip/internal/dictcap"
+ 	"github.com/ulikunitz/xz/lzma"
+ )
+ 
+@@ -48,22 +49,42 @@ func (rc *readCloser) Read(p []byte) (int, error) {
+ 	return n, err
+ }
+ 
++// DictionarySize decodes the dictionary size from one-byte LZMA2 coder
++// properties using the same formula as NewReader. It returns
++// dictcap.ErrDictionaryTooLarge when the declared dictionary exceeds
++// dictcap.MaxDictionarySize instead of letting the decoder allocate it.
++func DictionarySize(p []byte) (uint64, error) {
++	if len(p) != 1 {
++		return 0, errInsufficientProperties
++	}
++
++	if p[0] > 40 {
++		return 0, errInvalidProperties
++	}
++
++	// This gem came from Lzma2Dec.c. Do the arithmetic in uint64 so values
++	// above 2 GiB are still compared correctly on 32-bit platforms.
++	size := (uint64(2) | (uint64(p[0]) & 1)) << (p[0]/2 + 11)
++	if size > dictcap.MaxDictionarySize {
++		return size, fmt.Errorf("%w: lzma2 properties byte %d declare %d bytes (limit %d)", dictcap.ErrDictionaryTooLarge, p[0], size, dictcap.MaxDictionarySize)
++	}
++
++	return size, nil
++}
++
+ // NewReader returns a new LZMA2 io.ReadCloser.
+ func NewReader(p []byte, _ uint64, readers []io.ReadCloser) (io.ReadCloser, error) {
+ 	if len(readers) != 1 {
+ 		return nil, errNeedOneReader
+ 	}
+ 
+-	if len(p) != 1 {
+-		return nil, errInsufficientProperties
+-	}
+-
+-	if p[0] > 40 {
+-		return nil, errInvalidProperties
++	size, err := DictionarySize(p)
++	if err != nil {
++		return nil, err
+ 	}
+ 
+ 	config := lzma.Reader2Config{
+-		DictCap: (2 | (int(p[0]) & 1)) << (p[0]/2 + 11), // This gem came from Lzma2Dec.c
++		DictCap: int(size),
+ 	}
+ 
+ 	if err := config.Verify(); err != nil {

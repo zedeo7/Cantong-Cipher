@@ -15,7 +15,7 @@ import (
 	"argoseal/internal/cantong"
 )
 
-const ctzipVersion = "0.3.0-desktop"
+const ctzipVersion = "0.4.0-native"
 
 const (
 	exitOK       = 0

@@ -1,348 +1,416 @@
-# CTZIP Windows 桌面版：单文件 `CTZIP.exe`（`0.3.0-desktop`）
+# CTZIP Windows 原生桌面版（`CTZIP.exe`，版本 `0.4.0-native`）
 
-> 日期：2026-12-26。状态：**内部/实验性 Windows 桌面发行版**；不是 WebView2 原生嵌入，没有外部安全审计，
-> 没有安装器、代码签名或自动更新。`.ctar` 仍是 Cantong-S（A2-S）高安全原生格式；`.portable.zip` 仍只是
-> 兼容 WinRAR 的显式降级副本。GUI 原有安全模型见 [GUI.md](GUI.md)，本文件只记录桌面封装及其它本轮改动。
+> 日期：2026-12-26。状态：**内部/实验性 Windows 原生桌面发行版**。界面是 Walk/Win32 原生控件，不是浏览器、
+> 不是 WebView2，也没有 HTTP 服务。未经外部安全审计，未签名，无安装器。`.ctar` 仍是 Cantong-S（A2-S）
+> 高安全原生格式；`.portable.zip` 仍只是兼容 WinRAR 的显式降级副本。浏览器版 `ctzip gui` 的位置/安全模型见
+> [GUI.md](GUI.md)，本文件记录原生桌面版以及它取代的 0.3.0 浏览器壳修复。
 
 ## 0. 交付摘要
 
 | 项目 | 结果 |
 |---|---|
-| 桌面程序 | `CTZIP.exe`，Windows x64 GUI-subsystem，**双击直接进入图形界面**，无控制台窗口 |
-| 版本 | `0.3.0-desktop`（`ctzip --version`、`/api/state.version`、页脚版本） |
-| 形态 | 同一个 Go 进程内嵌全部 CTZIP 后端 + 回环 HTTP 服务；用系统 Edge/Chrome 的 `--app` 应用窗口显示界面；**不是 WebView2、不是 CEF、不启动外部 `ctzip.exe` 子进程** |
-| 前端桌面标记 | 会话 URL 为 `http://127.0.0.1:PORT/?desktop=1#token=…`；页脚在桌面模式显示“关闭窗口即退出”，`ctzip gui` 浏览器模式仍显示“按 Ctrl+C” |
-| 语言 | `--lang zh\|en`；页面内 `中文 \| English` 切换保留 |
-| 发行包 | `release/CTZIP-0.3.0-windows-x64.zip`：`CTZIP.exe`、`cli/ctzip.exe`、`QUICKSTART.txt`、`LICENSE`、`SHA256SUMS.txt` |
-| 图标/资源 | 新绘 6 档 ICO + manifest（PerMonitorV2、asInvoker）；资源已嵌入 `CTZIP.exe` 及 Windows CLI |
-| CLI/Linux | `ctzip.exe` CLI 行为不变；4 个 Linux 目标已重建；UOS/Linux 继续使用 `ctzip gui`（浏览器模式） |
-| 测试 | 无 tag 全套测试、无 tag vet、桌面 tag 的 `./cmd/ctzip` 全套测试、tag vet、`node --check` 均 exit 0 |
-| 未完成/限制 | 本沙箱中 Edge/Chrome 实开窗口均很快自行崩溃，无法完成持续存活窗口的完整 GUI 验收；无安装器/自动更新/托盘/文件关联/单实例；未签名；未外部审计 |
+| 桌面程序 | `CTZIP.exe`，Windows x64 GUI-subsystem，**双击打开 Win32 原生窗口**；不启动 Edge/Chrome、WebView2 或任何子进程 |
+| 版本 | `0.4.0-native`（`ctzip --version`、`/api/state.version`、原生页脚） |
+| 原生框架 | `github.com/lxn/walk`（`v0.0.0-20210112085537-c389da54e794`）+ `github.com/lxn/win` + `gopkg.in/Knetic/govaluate.v3 v3.0.0`（间接）；纯 Go，**CGO_ENABLED=0** |
+| 运行方式 | 单个 `CTZIP.exe` 进程；四个原生 Tab；直接调用 `run(args, &stdout, &stderr)`；**无 HTTP 监听、无浏览器、无 `%TEMP%` 临时浏览器 profile** |
+| 界面截图 | 下方两张：由最终原生构建真实启动后用 Win32 `PrintWindow` 捕获的本进程窗口，不是 mockup |
+| 图标/资源 | 复用原创新绘 ICO；manifest 增加 Common Controls v6 依赖 + DPI/asInvoker；`rsrc_windows_amd64.syso` 已重生成 |
+| 发行包 | `release/CTZIP-0.4.0-windows-x64.zip`：`CTZIP.exe`、`cli/ctzip.exe`、`QUICKSTART.txt`、`LICENSE`、`SHA256SUMS.txt` |
+| 旧 0.3.0 | 其临时 profile 报错根因是 `%TEMP%` 不可写；该浏览器壳已整体移除，`release/CTZIP-0.3.0-windows-x64.zip` 已从工作树删除 |
+| 测试 | 无 tag 全仓测试/vet、带 `ctzip_desktop` tag 的 `./cmd/ctzip` 测试/vet 均 exit 0；真实窗口已启动、切语言、切 Tab、关闭验证 |
+| 未完成/限制 | 无安装器/代码签名/自动更新/托盘/文件关联/单实例/语言持久化；未外部审计；UOS/Linux 仍无原生桌面 exe |
 
-## 1. 启动、窗口与关闭
+## 1. 实际渲染截图
 
-### 1.1 用户入口
+**中文（默认）**
 
-- 双击 `CTZIP.exe`（不带参数）：`lang=zh`、`listen=127.0.0.1:0`，直接启动桌面窗口。
-- 可选：`--lang zh|en`、`--listen 127.0.0.1:PORT`（也支持 `[::1]:PORT`、`localhost:PORT`）。`--listen` 复用
-  `normalizeGUIListen`，非回环地址、非法端口、前导零端口一律拒绝；出错用 `MessageBoxW` 报错并以退出码 2 结束，
-  不创建监听、不打开浏览器。
-- `--help` / `--version` 在桌面构建中用只读信息对话框显示（无控制台）。
-- 桌面入口不接受位置参数、未知选项、`--no-open`（CLI `ctzip gui` 专属）；这类用法弹出错误框，退出码 2。
-- 命令行 CLI 仍是 `ctzip.exe`（Windows 发行包内为 `cli\ctzip.exe`），行为与旧版一致；`ctzip gui` 的浏览器模式及
-  `--no-open` 完整保留。
+![CTZIP 原生桌面版中文首屏](screenshots/native-zh.png)
 
-### 1.2 单进程结构
+**English**
 
-1. `desktop_windows.go::runDesktop` 调用 `newGUIServer(opts.lang)` 生成进程内会话令牌，`net.Listen("tcp", listen)` 只绑定
-   已校验的回环地址。
-2. 设置 `srv.port`，会话 URL 由 `desktopSessionURL` 构造为 `http://host:port/?desktop=1#token=<43字符>`；CLI 的
-   `srv.sessionURL` 未改，仍是 `/#token=…`。
-3. 启动与 `cmdGUI` 相同配置的 `http.Server`（同一 `srv.handler()`：CSP、nosniff、frame DENY、Origin/Host/Sec-Fetch-Site
-   检查、`X-CTZIP-Token`、CSP 与 **no-store** 等由 `gui.go` 原样提供；`ReadHeaderTimeout=5s`、`ReadTimeout=15s`、
-   `IdleTimeout=120s`、`MaxHeaderBytes=64KiB`、`ErrorLog` 指向内存 `guiLogSink`）。
-4. 启动 Edge/Chrome 应用窗口；不经过 shell，`exec.Command(exe, args...)` 的 argv 数组直接传递。
-5. 等待该浏览器进程退出；窗口关闭、浏览器主进程退出后，调用 `http.Server.Shutdown`（最多 3 秒，超时则 `Close`），
-   清理临时浏览器 profile，进程退出。
+![CTZIP native desktop English first screen](screenshots/native-en.png)
 
-桌面进程没有常规 stdout/stderr UX；不把令牌写日志、文件、cookie 或 localStorage。页面脚本仍只从
-URL fragment 读 token，读后 `history.replaceState` 去掉 fragment 并保留 `?desktop=1`；刷新后 token 丢失，需关闭
-窗口后重新双击 `CTZIP.exe`（与 CLI 浏览器模式刷新需重新取 URL 的限制一致）。
+两张图均来自最终 `CTZIP.exe`（SHA-256 `ae2d6ab3…d151`）真实启动后的窗口截图。由于本会话的 CUA
+`getScreenshot()` 对该窗口持续报 `WINDOW_CHANGED`，改用对本进程自身 HWND 的 `PrintWindow` 捕获；UI 操作与
+可访问性检查则通过 CUA 完成。详见 §8.3。
 
-### 1.3 Edge/Chrome 发现和窗口参数
+## 2. 为什么改回原生界面，以及旧问题的处理
 
-- 优先尝试 Microsoft Edge，其次 Google Chrome。
-- 注册表：`HKCU`、`HKLM` 的 `Software\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe` / `chrome.exe`，
-  每个根依次检查 64 位视图、32 位视图和默认视图的默认值；空路径或不存在则跳过。实现使用 Go 标准库
-  `syscall.RegOpenKeyEx/RegQueryValueEx`，**没有新增 `golang.org/x/sys/windows/registry` vendor 包**。
-- 回退路径：`%ProgramFiles(x86)%`、`%ProgramFiles%`、`%ProgramW6432%`、`%LOCALAPPDATA%` 下的
-  `Microsoft\Edge\Application\msedge.exe` / `Google\Chrome\Application\chrome.exe`；最后 `exec.LookPath`。
-- 启动参数（`desktopBrowserAppArgs`）：
+- 用户实测 0.3.0 双击时弹出“无法创建桌面模式临时浏览器配置目录 … `%TEMP%\ctzip-desktop-…`: Access is denied”。
+  该报错来自旧浏览器壳对 `%TEMP%` 的依赖。新要求是**不依赖浏览器，做原生 GUI**。
+- 本轮删除了旧桌面壳及测试：`desktop.go`、`desktop_windows.go`、`desktop_test.go`、`desktop_windows_test.go`。
+  不再保留生成两个 `main` 的旧 `ctzip_desktop` 浏览器入口，也不再有 `--listen`、Edge/Chrome 发现、`--app`、
+  临时 profile、Job Object、HTTP 服务或浏览器 fallback 的桌面路径。
+- 新的 `ctzip_desktop` 入口仅由 `native_windows.go` 提供；`main_cli.go` 的 `//go:build !ctzip_desktop`
+  CLI 入口、`ctzip gui` 的浏览器模式及 `gui.go`/HTML 资源保持给 CLI、Linux/UOS 可选使用，未改业务语义。
+- 原生进程不创建临时目录、不写 `%TEMP%`；归档操作内部 staging 沿用 `run()` 已有的输出目录 staging 规则。
 
-  ```text
-  --app=<sessionURL>
-  --user-data-dir=<每次启动新建的临时目录，前缀 ctzip-desktop->
-  --window-size=1320,960
-  --no-first-run
-  --no-default-browser-check
-  --disable-background-mode
-  --disable-background-networking
-  --disable-component-update
-  --disable-sync
-  --disable-default-apps
-  ```
+## 3. 原生架构
 
-  使用独立临时 profile，避免附着到用户已有浏览器进程/配置；没有禁用浏览器的安全更新。
-- 浏览器进程启动后尽力分配一个 `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` 的 Job Object（`golang.org/x/sys/windows`）。
-  浏览器主进程退出后关闭 job，清理可能残存的 renderer/GPU 子进程。若分配失败仍继续运行，不把桌面启动变成失败。
+```text
+CTZIP.exe (Windows GUI subsystem, one process)
+  ├─ Walk/Win32 Common Controls v6: MainWindow + 4 TabPages + native dialogs
+  ├─ native_windows.go: widgets, bindings, busy/result/key lifecycle
+  ├─ native_logic.go: form -> argv, result mapping, key state (pure, tested)
+  ├─ native_i18n.go: full zh/en dictionaries (pure, tested)
+  └─ run(args, &stdout, &stderr)  (existing in-process CTZIP entry point)
+```
 
-### 1.4 失败回退与生命周期边界
+- **无浏览器/无 WebView2**：四个 Tab 是 Win32 TabControl 的页面；LineEdit/TextEdit/ComboBox/ProgressBar 由
+  Walk 包装的原生 common controls 创建。没有 HTML 渲染器、没有内置 HTTP 服务、没有回环端口。
+- **同进程后端**：每个操作只在 Go goroutine 中调用 `run(args, &stdout, &stderr)`，捕获 stdout/stderr 与退出码；
+  不启动 `ctzip.exe` 或任何其他程序。原生 `.ctar`、显式跨格式 extract、Portable Bridge、`key-unlock` 的原有
+  密码学/格式/策略逻辑没有改动。
+- **线程模型**：按钮回调、错误 `MsgBox`、文件对话框、key 确认、控件更新都在 Walk 的 UI 线程执行；耗时 `run`
+  在 goroutine 中运行，完成后通过 `mw.Synchronize(...)` 回到 UI 线程更新状态、结果框、进度条和按钮。
+- **串行化**：`busy` 状态在 UI 线程维护。操作开始后立即禁用除语言按钮、`清空 / 隐藏`（Key 标签）外的所有
+  浏览/清空/操作按钮，进度条进入 marquee 模式；再次触发会被拒绝并显示“已有操作正在运行”。操作结束
+  （成功或失败）后恢复按钮。
+- **关闭保护**：操作进行中点击窗口关闭会被 `Closing()` 事件取消，并弹出“操作进行中；请等待完成后再关闭”
+  的原生 MessageBox；操作完成后关闭窗口即退出。普通关闭没有确认框。
+- **错误退出码**：`run()` 的 `2`（用法/校验）、`3`（认证）、`4`（格式）、`5`（I/O）、`6`（策略）、`7`（限额）、
+  `8`（内部）原样用于状态前缀与结果框；不把错误吞成成功，也不改变 CLI 退出码映射。
 
-- **找不到 Edge/Chrome、`Start` 失败、或 `--app` 进程启动后 10 秒内以非零状态退出**：调用
-  `rundll32.exe url.dll,FileProtocolHandler <sessionURL>` 用系统默认浏览器打开发起会话；弹出
-  `MessageBoxW` 中英提示，说明 CTZIP 正在运行、打开的是默认浏览器、**按“确定”结束 CTZIP 并关闭服务**。
-  对话框期间回环服务保持运行；确定后服务关闭、临时 profile 清理、进程退出。
-- 如果系统默认浏览器也启动不了：弹出错误框，关闭服务后以 I/O/内部错误码退出。
-- 浏览器主进程正常退出（通常为关闭应用窗口）：释放服务、清理 profile、退出码 0。
-- 服务在浏览器仍打开时异常结束：杀死浏览器进程（并依赖 job 清理子进程）、清理 profile、弹错误框后非零退出。
-  如果服务 `Shutdown` 5 秒内没有结束，会强制 `Close`。
-- **已知边界**：生命周期以启动的浏览器主进程 `Wait` 为准，没有轮询窗口句柄。若某个浏览器在窗口关闭后主进程仍不退出
-  （例如异常扩展/后台驻留），CTZIP 也会保持到该进程退出；`--disable-background-mode`、独立 profile 和 job 用于降低
-  此风险，但不构成所有 Edge/Chrome 版本的强制保证。**本沙箱未能实测“持续存活窗口关闭后不驻留”的普通桌面场景**，见 §5.3。
-- 关闭窗口即结束；若此时有长操作正在运行，`http.Server.Shutdown` 最多等 3 秒然后强制关闭/退出。GUI 没有取消正在执行
-  操作的 API，也不保证 3 秒内能优雅完成；需要等待操作完成后再关闭窗口。
-- 没有单实例锁：重复双击会各自创建服务、窗口和临时 profile。
+## 4. 四个原生工作区与字段映射
 
-## 2. 桌面模式 UI 文案与安全不变量
+主窗口约 1040×820（DPI 缩放后物理像素约 1040×867，最小 900×700），居中、可调整大小。顶部标题与
+`中文 | English` 按钮；中间为四个 Tab；底部依次为状态 Label、进度条、只读结果框、两条安全声明和版本行。
 
-- 仅改 `argoseal/cmd/ctzip/gui_assets/app.js`：
-  - 启动时检测 `URLSearchParams(location.search).get('desktop') === '1'`，记录 `state.desktop` 并给 `<html>` 加
-    `data-desktop="1"`；
-  - `applyLang()` 在普通 `data-i18n` 更新后，对带 `data-i18n="footer.proto"` 的页脚段落选用新键
-    `footer.protoDesktop`。
-- `footer.proto` 原键/原文案保留给 `ctzip gui` 浏览器模式（仍为“关闭服务请在此终端按 Ctrl+C。” /
-  “press Ctrl+C in the terminal to stop it.”），原有测试断言未删改；新增：
+### 4.1 安全归档 / Secure archive
 
-  | 语言 | `footer.protoDesktop` |
-  |---|---|
-  | 中文 | 实验原型：未经外部安全审计，未在 UOS 真机上完成测试。界面仅通过本机回环地址提供服务，关闭窗口即退出。 |
-  | English | Experimental prototype: not externally security-audited and not tested on real UOS hardware. The UI is served on the loopback interface only; close this window to exit. |
+| 控件 | 映射 |
+|---|---|
+| 源文件夹 LineEdit + 原生浏览目录 | `pack ... -- INPUT_DIR` |
+| 收件人公钥多行 TextEdit（每行一个路径） | 逐行去空白/空行后，每个路径一个 `--to=<path>` |
+| “添加公钥文件…”按钮 | 原生多选 `ShowOpenMultiple`；选中的路径追加到多行文本框（不覆盖已输入内容） |
+| 输出 `.ctar` LineEdit + 原生保存对话框 | `--output=<path>`；保存对话框自动补 `.ctar`；CLI 再校验输出不得已存在 |
+| 压缩配置 ComboBox（fast / balanced / max） | `--profile=fast|balanced|max`；默认 **balanced**，显示本地化级别说明 |
+| 创建 / 清空 | 创建走以上参数；清空重置四个字段并把压缩配置恢复为 balanced |
 
-- 新增键在 zh/en 字典各一处；没有新增 inline script/style/事件处理器，CSP 常量不变；HTML 仍通过唯一
-  `<script src="/app.js">` 加载脚本。`?desktop=1` 对 `/`、`/index.html` 静态路由没有影响（`serveStatic` 按
-  `r.URL.Path` 匹配），且不会授权 API：`/api/*` 仍只从 `X-CTZIP-Token` 请求头取令牌。`node --check app.js` 通过。
-- 未改 `gui.go`、`gui_assets/index.html`、`gui_assets/app.css`、归档/加密/CLI 子命令实现或 A2 格式。
+### 4.2 打开与解压 / Open & Extract
 
-## 3. 图标与 Windows 资源
+| 控件 | 映射 |
+|---|---|
+| 归档文件 + 打开对话框 | `extract --input=<archive>`；过滤器覆盖 `.ctar/.zip/.tar/.7z/.rar` |
+| 新的输出文件夹 + 浏览目录 | `--output=<newdir>`。浏览时选择父目录后自动填入不存在的 `ctzip-output` / `ctzip-output-N`，用户可编辑 |
+| Vault 文件、Vault 口令文件 + 打开对话框 | `--vault=<file>`、`--passphrase-file=<file>` |
+| 归档密码文件（可选） | `--password-file=<file>` |
+| 最大解压量（可选） | `--max-output=<value>`（空则省略，沿用 CLI 默认） |
+| 打开并解压 / 清空 | 调用 `extract`；清空重置全部字段并清除 Key 引用 |
+
+UI 侧校验：归档与输出目录必填；归档名以 `.ctar`（不区分大小写）结尾时必须同时填写 Vault 与 Vault 口令文件；
+任何情况下填写了 Vault 却没有口令文件也会报错。ZIP/TAR/7z/RAR 的识别、AES/密码、不覆盖、不递归等仍由
+现有 `extract` 后端执行；界面文字说明这些边界。
+
+### 4.3 WinRAR 便携导出 / WinRAR bridge
+
+顶部只读说明框给出显眼警告：WinZip AES-256 AE-2（每文件 80-bit 认证标签）、文件名/结构可见、持有
+Bridge Key 即可解密、无发送者认证；`.portable.zip` 不是与 `.ctar` 同等安全的存档。
+
+| 控件 | 映射 |
+|---|---|
+| 输入类型 ComboBox | 文件夹 → portable ZIP，或已认证 `.ctar` → portable ZIP |
+| 源文件夹 / 输入 `.ctar` 文件（对应行切换显示） | 目录模式放在 `--` 后；`.ctar` 模式 `--input=<ctar>` |
+| 收件人公钥多行 + “添加公钥文件…” | 两种模式都使用 `--to=<path>`，至少一个（见下） |
+| Vault / Vault 口令文件（仅 `.ctar` 模式显示、启用） | `--vault=<file>`、`--passphrase-file=<file>`，均必填 |
+| 输出 `.portable.zip` + 保存对话框 | `--output=<path>`；保存对话框自动补 `.portable.zip`（若已有 `.zip` 则保留） |
+| 导出便携 ZIP / 清空 | 调用 `export-portable`；成功后状态同时显示 ZIP 和自动推导的同名 `.ctkey` 路径 |
+
+说明：**现有 CLI 的 `export-portable` 在 `.ctar` 输入模式下也要求至少一个 `--to` 公钥**（`loadBridgeRecipients`
+语义未改），所以原生界面在两种输入模式下都要求收件人公钥。这与旧 GUI 的校验一致；`.ctar` 模式另外必须填
+Vault 与口令文件。切换目录模式时隐藏的 Vault 字段不会进入 argv（测试覆盖）。
+
+### 4.4 Bridge Key / 兼容口令
+
+| 控件 | 映射 |
+|---|---|
+| `.ctkey` + 打开对话框 | `key-unlock --input=<ctkey>` |
+| 可选 `.portable.zip` + 打开对话框 | `--portable=<zip>`（只读核对胶囊与 ZIP 成员） |
+| Vault、Vault 口令文件 | `--vault=<file>`、`--passphrase-file=<file>`，均必填 |
+| “仅验证” / “显示口令…” | 分别加 `--verify-only` / `--reveal`；两者互斥 |
+| 只读 Key LineEdit + “复制” | 仅 reveal 成功且通过状态检查时写入；复制用 `walk.Clipboard().SetText` |
+| “清空 / 隐藏” | 清空四个路径输入、清空只读 Key 栏并递增 key epoch |
+
+`清空 / 隐藏` 始终可用（即使操作进行中），便于立即移除屏幕上的 Key；它不会中断正在运行的后端操作。
+
+## 5. 双语、状态与原生文件对话框
+
+- 字典位于 `native_i18n.go`：`nativeStrings("zh")` / `nativeStrings("en")` 各有相同的 90+ 个键；未 tag
+  测试会逐键检查两边集合一致、非空，并核对 `.ctar`/`.portable.zip` 安全声明与关键按钮文案。
+- 启动时默认中文；`CTZIP.exe --lang en` 可指定英文初值（不持久化，不写 `%APPDATA%`/INI；不保存任何字段或 Key）。
+- 语言按钮在 UI 线程调用 `applyLanguage`：更新窗口标题、四个 Tab 标题、所有 Label/Button 文案、两个 ComboBox
+  的可见选项、说明/警告框、页脚版本行和当前状态前缀；保留输入框值、压缩配置/输入类型选择和当前 Tab。
+  对于 Tab 标题中的 `&`（英文 “Open & Extract”），显示时转义为 `&&`，避免 Win32 把它当助记符吞掉。
+- 状态机 `nativeStatus` 支持 ready / working / cleared / success / failure / infoKey / detail；结果状态记录本次
+  输出路径、自动推导 `.ctkey` 路径与 CLI 诊断；切换语言时重新渲染同一条状态的本地化前缀，不丢结果。
+- 成功时状态为“完成 · 退出码 0”/“Done · exit code 0”，进度条到 100；失败为“失败 · 退出码 N”，并在只读结果框
+  显示 stderr 诊断（无诊断时本地化提示）。`nativeBuildResult` 不改写 CLI 退出码。
+- 原生文件对话框调用 Walk 的 `ShowOpen` / `ShowOpenMultiple` / `ShowSave` / `ShowBrowseFolder`，全部以主窗口为
+  owner 在 UI 线程显示。过滤器与标题按当前语言生成；取消对话框不修改字段。对话框错误用状态条 + `MsgBox` 报告。
+
+## 6. Bridge Key 生命周期与复制
+
+`nativeKeyState` 保存 `value` 和一个单调递增的 `epoch`：
+
+1. 任何 `verify` 或 `reveal` 开始前先 `clearKey()`：清空只读栏、清空内存引用并递增 epoch。
+2. `reveal` 请求在真正开始前弹出原生 Yes/No MessageBox（默认按钮为 No）；选择 No 则只显示“密钥已隐藏”，
+   不调用后端。
+3. 操作开始时捕获当前 epoch。完成回调回到 UI 线程后，`Accept(epoch, key, reveal, onKeyTab)` 必须同时满足：
+   reveal 操作、仍在 Bridge Key Tab、epoch 未变、stdout 是严格的一个 64 位小写 hex key。任何一项不满足都
+   不显示、不保存 Key；若因切 Tab/编辑/清空造成 epoch 变化，状态显示“密钥结果已丢弃”。
+4. 合法 reveal 成功时只把 key 写入只读 LineEdit 和 `keyState.value`；结果框只含安全 stderr 或空。验证模式、
+   失败、格式异常的 reveal stdout 永不进入结果框/状态/标题。复制使用 `walk.Clipboard().SetText`，随后提示
+   剪贴板由 OS/其他应用共享且不会自动清空。
+5. 切换任意 Tab、在 `.ctkey`/配套 ZIP/Vault/口令字段中编辑、再次验证/显示、`清空 / 隐藏`、当前标签清空表单
+   都会 `clearKey()`。Key 不写日志、不写文件、不发网络请求、不写窗口标题。
+6. 已知边界：Go/JS 式字符串不能在 GC 前可靠擦除；上述是应用层清引用/DOM 栏位清空的最佳努力，不保证进程内存
+   转储或页面/剪贴板以外的残留。原生界面没有剪贴板自动清空。
+
+## 7. 图标、Manifest 与资源
 
 | 文件（相对 `argoseal/cmd/ctzip`） | 说明 | 字节 | SHA-256 |
 |---|---|---:|---|
-| `assets/ctzip.ico` | 原创图标，16/32/48/64/128/256 六个尺寸 | 31,102 | `0b7236466fdbd699f0fc58f6b9511e8deeea299e33dbffbc189bff01197b22ee` |
-| `assets/ctzip.manifest` | asInvoker、PerMonitorV2/DPI awareness、longPathAware、Windows 10 兼容 GUID | 1,187 | `de5d5709b3a2fe075cf187514469b496c926b7e9f1fb12c8ee5695a3a1567c6c` |
-| `assets/generate_icon.py` | Pillow 绘制脚本，无第三方版权图形；深青 `#0e7490` 圆角底、白色开口 C 与递减压缩条 | — | — |
-| `rsrc_windows_amd64.syso` | 由 `rsrc` 生成的 COFF 资源对象；仅 Windows/amd64 自动链接 | 32,938 | `dce17119eb472a8e821f3f957fffbdd076ba7886ef33bef12e5600f6d93ecae3` |
+| `assets/ctzip.ico` | 复用原创图标，16/32/48/64/128/256 六档；深青 `#0e7490` + 白色开口 C/压缩条 | 31,102 | `0b7236466fdbd699f0fc58f6b9511e8deeea299e33dbffbc189bff01197b22ee` |
+| `assets/generate_icon.py` | Pillow 源脚本；本轮未改图标内容 | — | — |
+| `assets/ctzip.manifest` | 0.4.0.0；**新增 Microsoft.Windows.Common-Controls 6.0.0.0 依赖**；保留 asInvoker、PerMonitorV2/DPI、longPathAware | 1,438 | `c474f274f30bd5d178d48f5f47ed2face4ff423fc7ea6a960f29c028ec3124d3` |
+| `rsrc_windows_amd64.syso` | 用 rsrc v0.10.2 重新生成，仅 Windows/amd64 自动链接 | 33,186 | `f4676e990a1c105ed1d4c696b51a486a117b001240a1b76ea6b1f8c78af406ae` |
 
-生成命令（在 `argoseal/`，使用工作区工具链和缓存）：
+manifest 关键新增：
+
+```xml
+<dependency>
+  <dependentAssembly>
+    <assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls"
+      version="6.0.0.0" processorArchitecture="*"
+      publicKeyToken="6595b64144ccf1df" language="*"/>
+  </dependentAssembly>
+</dependency>
+```
+
+这是 Walk 获得现代主题原生控件所需的依赖；没有要求管理员（仍 `asInvoker`）。生成命令：
 
 ```powershell
-python cmd\ctzip\assets\generate_icon.py
 ..\_go-toolchain\go\bin\go.exe run github.com/akavel/rsrc@v0.10.2 `
   -ico cmd\ctzip\assets\ctzip.ico -manifest cmd\ctzip\assets\ctzip.manifest `
   -arch amd64 -o cmd\ctzip\rsrc_windows_amd64.syso
 ```
 
-- `github.com/akavel/rsrc` 是**构建期工具**，没有加入 `go.mod`/`go.sum`/`vendor`；构建桌面/Windows CLI 时通过
-  `.syso` 自动链接资源。Linux 构建不会包含该 PE 对象。
-- 实测 `[System.Drawing.Icon]::ExtractAssociatedIcon` 从最终 `CTZIP.exe` 提取到 32×32 图标，外观与生成的图标一致；
-  最终 exe 二进制字符串包含 `PerMonitorV2`、`longPathAware`、`asInvoker`。Windows CLI 也带同一图标/manifest。
-- manifest/图标不会改变控制台子系统的判断；`CTZIP.exe` 的子系统由 `-H=windowsgui` 决定，见 §5.2。
+`rsrc` 仅构建期使用，没有加入 `go.mod`。`CTZIP.exe` 设置窗口图标时尝试 `walk.NewIconFromResourceId(1)`；
+即使系统资源 ID 不匹配，exe 的 Explorer 图标/资源仍由 `.syso` 嵌入。最终 exe 的 Subsystem 验证见 §8.2。
 
-## 4. 版本、构建与发行物
+## 8. 版本、构建与依赖
 
-### 4.1 版本和源码改动范围
+### 8.1 版本与源码范围
 
-- `main.go`：`ctzipVersion` 从 `0.2.0-gui` 改为 `0.3.0-desktop`；移除 `func main()` 与不再使用的 `os` import；其它业务代码未动。
-- 新增 `main_cli.go`（`//go:build !ctzip_desktop`）：保留 `func main(){ os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }`。
-- 新增 `desktop.go`（平台无关纯逻辑：参数解析、桌面 URL、浏览器 argv、退出码/错误提示文案）。
-- 新增 `desktop_windows.go`（`windows && ctzip_desktop`：GUI 入口、MessageBox、浏览器发现、进程/job/回退/服务生命周期）。
-- 新增 `desktop_test.go`（无 tag 也运行）与 `desktop_windows_test.go`（`windows && ctzip_desktop`，含实际回环 HTTP 服务的生命周期测试）。
-- 新增 `assets/ctzip.ico`、`assets/ctzip.manifest`、`assets/generate_icon.py`、`rsrc_windows_amd64.syso`。
-- 修改 `gui_assets/app.js`（桌面页脚/检测，见 §2）。
-- 新增本文件、`release/CTZIP-0.3.0-windows-x64.zip`；重建 `bin/CTZIP.exe`、`bin/ctzip-windows-amd64.exe`、
-  4 个 `bin/ctzip-linux-*`、`bin/SHA256SUMS-ctzip.txt`。
-- **未改** `README.md`、`ROADMAP.md`、`GUI.md`、任何 design 文档、A2/加密/归档/CLI 业务语义、旧 `cantong-*` 二进制或
-  `SHA256SUMS-cantong.txt`；未改 `go.mod`/`go.sum`/`vendor`。旧 `cantong-*` 重新核对 `SHA256SUMS-cantong.txt`：0 个不一致。
+- `main.go`：`ctzipVersion = "0.4.0-native"`（上一轮已拆出的 `main_cli.go` 未改入口逻辑）。CLI 业务代码未改。
+- 删除旧桌面浏览器壳的 4 个文件（见 §2）。
+- 新增：`native_windows.go`（`windows && ctzip_desktop`，Walk UI + main）、`native_logic.go`（纯参数/结果/Key 逻辑）、
+  `native_i18n.go`（完整 zh/en 字典）、`native_logic_test.go`（无 tag 测试 + tagged 包）。
+- `gui.go`、`gui_assets/index.html`、`gui_assets/app.css`、`gui_assets/app.js` 本轮未改；`ctzip gui` 及 Linux/UOS
+  浏览器模式仍在。`README.md`、`ROADMAP.md`、任何 design/review 文档未改，旧 `cantong-*` 与
+  `SHA256SUMS-cantong.txt` 未改（重新核对 0 个哈希不一致）。
+- `go.mod`/`go.sum`/`vendor`：新增 Walk 直接依赖 `github.com/lxn/walk v0.0.0-20210112085537-c389da54e794`、
+  `github.com/lxn/win v0.0.0-20210218163916-a377121e959e`，间接 `gopkg.in/Knetic/govaluate.v3 v3.0.0`；执行过
+  `go mod tidy` 与 `go mod vendor` 并成功。Go 版本仍 1.25.0（工具链 1.27.5），`golang.org/x/sys v0.40.0` 未升级。
 
-### 4.2 构建命令与工具链
+### 8.2 构建与验证
 
-环境：Windows/amd64，Go `1.27.5`（工作区 `_go-toolchain\go\bin\go.exe`），`CGO_ENABLED=0`、`GOFLAGS=-mod=vendor` 等效的
-`-mod=vendor`，`GOPATH=..\_gopath-desktop`、`GOMODCACHE=..\_gomodcache-desktop`、`GOCACHE=..\_gocache-desktop`，
-`GOPROXY=https://proxy.golang.org,direct`、`GOSUMDB=sum.golang.org`，测试/构建时 `TEMP/TMP` 指向工作区 `.tmp\ctzip-desktop`。
+环境：Windows/amd64，Go `1.27.5`（`_go-toolchain\go\bin\go.exe`），`CGO_ENABLED=0`，`-mod=vendor`，
+`GOPATH=..\_gopath-desktop`、`GOMODCACHE=..\_gomodcache-desktop`、`GOCACHE=..\_gocache-desktop`，
+`GOPROXY=https://proxy.golang.org,direct`、`GOSUMDB=sum.golang.org`，`TEMP/TMP=.tmp\ctzip-desktop`。
 
 在 `argoseal/`：
 
 ```powershell
-# 桌面 GUI-subsystem 单文件（全部后端在同一个 exe 内）
+# 原生 Windows GUI subsystem，单文件
 ..\_go-toolchain\go\bin\go.exe build -mod=vendor -trimpath -tags ctzip_desktop `
   -ldflags "-H=windowsgui -s -w" -o ..\cantong-cipher\bin\CTZIP.exe .\cmd\ctzip
 
-# Windows CLI（console-subsystem，仍名为 ctzip-windows-amd64.exe）
+# Windows console CLI（仍为 ctzip-windows-amd64.exe）
 ..\_go-toolchain\go\bin\go.exe build -mod=vendor -trimpath -ldflags "-s -w" `
   -o ..\cantong-cipher\bin\ctzip-windows-amd64.exe .\cmd\ctzip
 
-# 4 个 Linux 目标（不带 ctzip_desktop tag；在 PowerShell 中分别设置 GOOS/GOARCH）
-# GOOS=linux GOARCH=amd64|arm64|loong64|mips64le
+# Linux 4 个目标不带 ctzip_desktop tag，分别 GOOS=linux GOARCH=amd64|arm64|loong64|mips64le
 ```
 
-不加 tag 构建/`go test` 时使用 `main_cli.go`，桌面入口文件不编译；带 `ctzip_desktop` tag 且 GOOS=windows 时使用
-`desktop_windows.go` 的 `main()`，`main_cli.go` 被排除。
+PE 验证（读 DOS `e_lfanew` → PE signature → COFF machine → optional header magic/subsystem）：
 
-### 4.3 最终二进制
+```text
+bin/CTZIP.exe:                machine=0x8664 (AMD64), optional_magic=0x20b (PE32+), Subsystem=2 (WINDOWS_GUI)
+bin/ctzip-windows-amd64.exe:   machine=0x8664, PE32+, Subsystem=3 (WINDOWS_CUI)
+```
+
+`CTZIP.exe` 是真正的 Windows GUI-subsystem，双击不弹控制台；CLI Windows 仍是 console。构建后实际运行
+`bin/ctzip-windows-amd64.exe --version` 与解压出的 `cli\ctzip.exe --version` 均为 `ctzip 0.4.0-native`。
+
+### 8.3 最终二进制
 
 | 文件（`cantong-cipher/bin/`） | 字节 | SHA-256 |
 |---|---:|---|
-| `CTZIP.exe` | 10,550,784 | `2ff4defe2c17c0237eec3f8c01784e43eeae8cd449189590a876d0e6d980303d` |
-| `ctzip-windows-amd64.exe` | 10,500,608 | `3f5bf95ff2b114f7f4aedc9de7838891de107ea25c34105df4382c8edf4ea2c8` |
-| `ctzip-linux-amd64` | 10,125,472 | `0659e97a77e0fa906a0c95c8e44bfb22c4ec4b16f6d72535114452e1dd96ce8b` |
-| `ctzip-linux-arm64` | 9,371,808 | `753c093840800e4bdb2f14355eb530f2cd75ca607b4436d5d911c2c0ca4844eb` |
-| `ctzip-linux-loong64` | 9,896,096 | `941f09983d909208bb5bf67504dd65288269f61f8099980c74f79bfc85f7e6f8` |
-| `ctzip-linux-mips64le` | 11,206,816 | `85ab95df8d5c53c37b11792e18c23ff53f675dc43303dfcf337d6ba36db726a4` |
+| `CTZIP.exe` | 14,915,072 | `ae2d6ab3ecfe147f9e330183ed665282701da2c2662e2da6c966035b4c05d151` |
+| `ctzip-windows-amd64.exe` | 10,500,608 | `5c5a9f2d1fdbb7aff939cb76b9bd73558329d9c351f74f75eda19b72e7d72697` |
+| `ctzip-linux-amd64` | 10,125,472 | `f8b3d3d448127a949dcc906ab1e68087d74bd45aeb737c0da23388170c4f6e50` |
+| `ctzip-linux-arm64` | 9,371,808 | `fa592426960a5d4520ef1b5272f9e9b3d466be6d3f480b726e3bed39bbc9d05c` |
+| `ctzip-linux-loong64` | 9,896,096 | `9c10724ad7b94965a0c545969aa6c31ca98c14282350cfaad148d5ca02c450c5` |
+| `ctzip-linux-mips64le` | 11,206,816 | `281460f096ad97201a17ae3da8d8a451b2fd159e2ef5e6a7036ed8f5ea4a6dd5` |
 
-`bin/SHA256SUMS-ctzip.txt` 已更新为以上 6 行（含 `CTZIP.exe`，大小写按实际文件名）；`ctzip-windows-amd64.exe --version`
-输出 `ctzip 0.3.0-desktop`。Linux 4 个目标只交叉编译+哈希，未在 Linux/UOS 真机运行。
+`bin/SHA256SUMS-ctzip.txt` 已更新为以上 6 行（`CTZIP.exe` + 5 个 `ctzip-*`）；`SHA256SUMS-cantong.txt` 与旧
+`cantong-*` 不变。Linux 目标仅交叉编译并计算哈希，未在 Linux/UOS 真机运行。
 
-### 4.4 Windows 发行 ZIP
+**可复现性修正（独立复核 L-1）**：复核发现发布后仅改过 `main_cli.go` 的注释，导致旧 Windows CLI 哈希
+`e807841c…66fa` 与最终源码重建结果不一致（只差 `.note.go.buildid` 40 字节）；桌面 `CTZIP.exe` 因带 tag 不编译
+`main_cli.go`，重建哈希一致。本轮用当前最终源码重新构建了**全部 5 个无 tag CLI 目标**（CGO_ENABLED=0、
+`-mod=vendor -trimpath -ldflags "-s -w"`，同一 Go 1.27.5 工具链），上表为重建后哈希，`SHA256SUMS-ctzip.txt`
+及发行 ZIP 已同步；`CTZIP.exe` 重建前后仍为 `ae2d6ab3…d151`，未变化。
 
-`release/CTZIP-0.3.0-windows-x64.zip`：8,714,612 字节，SHA-256
-`4d50c1e7fc8f3976a9166cccbf1d71c58a2aab94c41d796d9e2d52a3ef384367`。
+### 8.4 Windows 发行 ZIP
+
+`release/CTZIP-0.4.0-windows-x64.zip`：**10,063,379 字节**，SHA-256
+**`cda843a1816b5ec067b090cbaa5f86f23dda409f729c41b5b9bd91f35ab31707`**。
 
 ```text
-CTZIP.exe           # GUI-subsystem 桌面单文件，解压后直接双击
-cli\ctzip.exe       # CLI（内容 = bin\ctzip-windows-amd64.exe），命令行使用
-QUICKSTART.txt      # 中英快捷说明、安全模型、SmartScreen 提示
-LICENSE             # Apache-2.0，原文取自工作区 CantongCipher-repo\LICENSE
-SHA256SUMS.txt      # 包内 4 个其它成员各自的 SHA-256
+CTZIP.exe           # 原生 GUI，解压后双击
+cli\ctzip.exe       # 控制台 CLI，内容等于 bin\ctzip-windows-amd64.exe
+QUICKSTART.txt      # 0.4.0 原生版中英说明、安全模型、未签名提示
+LICENSE             # Apache-2.0（取自工作区 CantongCipher-repo\LICENSE）
+SHA256SUMS.txt      # 包内其它 4 个成员的 SHA-256
 ```
 
-**布局说明**：Windows 文件名大小写不敏感，`CTZIP.exe` 与 `ctzip.exe` 不能同目录共存（staging 时曾发生覆盖，已修正）。
-因此最终布局经 lead 确认：GUI 在 ZIP 根目录，CLI 放在 `cli\ctzip.exe`，保留 CLI 程序名且不冲突。
+布局仍按 lead 确认的方式（根目录 GUI、`cli\ctzip.exe`）避免 Windows 大小写不敏感导致两个 exe 相互覆盖。
+包内容解压到 `.tmp\ctzip-native\extract-test` 后核对：
 
-- 解压包内校验：`CTZIP.exe`（2ff4…303d）、`cli/ctzip.exe`（3f5b…a2c8）、`QUICKSTART.txt`（04f1…7ff7）、
-  `LICENSE`（cfc7…d30）四项均与 `SHA256SUMS.txt` 一致；`zipfile.testzip()` 无坏成员。
-- 解压后实际运行 `cli\ctzip.exe --version` → `ctzip 0.3.0-desktop`，exit 0。
-- 包内 `CTZIP.exe` 与 `cli\ctzip.exe` 哈希不同；extracted `CTZIP.exe` PE subsystem=2，`cli\ctzip.exe` subsystem=3。
-- ZIP 内没有密钥、临时 profile、源码缓存或日志。
+| 成员 | 字节 | SHA-256 | 内层校验 |
+|---|---:|---|---|
+| `CTZIP.exe` | 14,915,072 | `ae2d6ab3…d151` | 一致；Subsystem=2 |
+| `cli/ctzip.exe` | 10,500,608 | `5c5a9f2d…2697` | 一致；Subsystem=3 |
+| `QUICKSTART.txt` | 5,321 | `6f4526ef6a12681d22b9dd0a68190ab790665a582801bb7c70b13a335a76507d` | 一致 |
+| `LICENSE` | 11,358 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` | 一致 |
+| `SHA256SUMS.txt` | 311 | `b8b1e39c4586fff38ff19921dcb0bf90918ef56bb9580f7c71b035c7f48b90bc` | — |
 
-## 5. 测试与实测证据
+ZIP 内没有密钥、profile、构建缓存或日志；旧的 0.3.0 ZIP 已从 `release/` 移除（仅保留 0.4.0 发行包）。
 
-### 5.1 自动化测试
+## 9. 测试与真实运行证据
 
-最终命令（工作区工具链，`TEMP/TMP=.tmp\ctzip-desktop`）及结果：
+### 9.1 自动化测试（最终结果）
 
 | 命令 | 结果 |
 |---|---|
-| `go test -mod=vendor -count=1 ./...` | **exit 0**：`argoseal` 15.019s、`cmd/argoseal` 3.589s、`cmd/ctzip` 4.741s、`internal/cantong` 10.667s、`internal/privatefs` 0.023s；无测试包正常显示 `[no test files]` |
-| `go vet -mod=vendor ./...` | **exit 0**，无诊断 |
-| `go test -mod=vendor -tags ctzip_desktop -count=1 ./cmd/ctzip` | **exit 0**（3.774s；带 tag 的全部 `cmd/ctzip` 测试，含既有 P0/GUI 测试） |
+| `go test -mod=vendor -count=1 ./...` | **exit 0**：`argoseal` 14.947s、`cmd/argoseal` 3.631s、`cmd/ctzip` 5.027s、`internal/cantong` 10.713s、`internal/privatefs` 0.023s；其余无测试包正常 |
+| `go vet -mod=vendor ./...` | **exit 0** |
+| `go test -mod=vendor -tags ctzip_desktop -count=1 ./cmd/ctzip` | **exit 0**（4.068s；带 tag 的全部 `cmd/ctzip` 测试） |
 | `go vet -mod=vendor -tags ctzip_desktop ./cmd/ctzip` | **exit 0** |
-| `node --check cmd\ctzip\gui_assets\app.js` | **exit 0** |
-| 桌面新增测试 verbose（带 tag，`-run 'TestDesktop\|TestParseDesktop\|TestFindDesktop'`） | **12 个顶层测试全部 PASS**（含 10 个子测试）；最新一轮 0.053s |
+| `go test -mod=vendor -tags ctzip_desktop -run 'TestNative\|TestParseNative' -v ./cmd/ctzip` | **exit 0**：本轮 10 个新顶层测试 + 原有 `TestNativePackUnpackExtractCompatibility` 均 PASS |
+| `go mod tidy` / `go mod vendor` | **exit 0**，Walk/win/govaluate 已入 vendor；随后所有构建和测试均带 `-mod=vendor` 通过 |
 
-新增 12 个顶层测试：
+本轮新增的 10 个原生测试（前 9 个无 tag 也运行；`native_logic_test.go`）：
 
-1. `TestParseDesktopArgs`：默认值、`--lang`/`--listen`、`--help`/`--version`、非法语言/位置参数/未知 `--no-open`。
-2. `TestDesktopListenRejectsNonLoopback`：`0.0.0.0`、局域网 IP、`[::]`、普通域名、越界端口均拒绝。
-3. `TestDesktopSessionURLAndStaticQuery`：桌面 URL 保留 fragment token；CLI URL 未变；`/?desktop=1` 返回嵌入页且 CSP 不变；
-   query 里的 token 不能授权 API（401）。
-4. `TestDesktopBrowserAppArgs`：`--app`、独立 profile、窗口尺寸和所有禁用后台/同步/更新等的参数；不包含禁用安全隔离的项。
-5. `TestDesktopModeCopyIsLocalizedAndCLIKeepsCtrlC`：桌面中英页脚键存在、普通模式 Ctrl+C 保留、前端检测逻辑存在。
-6. `TestDesktopVersionAndUsage`：版本常量和帮助文案。
-7. `TestDesktopUIRunsAppWindowAndExitsWithBrowser`：伪浏览器启动后保持运行；窗口关闭前不关服务；退出后服务关闭、profile 删除；
-   未走 fallback。
-8. `TestDesktopUIFallsBackToDefaultBrowser`：找不到浏览器、`--app` Start 失败两分支都依次走默认浏览器、双语提示、关服务、清理。
-9. `TestDesktopUIHandlesServerFailureByKillingBrowser`：回环服务提前失败时 Kill 浏览器、返回错误并清理。
-10. `TestDesktopUIErrorsCleanUpWithoutOrphaning`：profile 创建失败、默认浏览器失败、浏览器启动后立即非零退出（转为 fallback）。
-11. `TestDesktopRealServerLifecycleWithFakeBrowser`：**真实** `newGUIServer` + `net.Listen` + `http.Server`，伪浏览器退出前能取到
-    `/?desktop=1` 页面及带 `X-CTZIP-Token` 的 `/api/state`（version/lang 正确），退出后 HTTP 不再响应、profile 删除。
-12. `TestFindDesktopBrowserWithInjectedEnvironment`：注入注册表/环境/文件存在/LookPath 依赖，覆盖注册表优先、常见 Edge/Chrome 路径、
-    LookPath、全都失败。
+1. `TestNativeDictionariesCompleteAndBilingual`：中英字典键集合完全一致、90+ 键非空、关键安全/按钮/Confirm 文案存在，语言切换确实改变文案。
+2. `TestParseNativeArgs`：默认 zh；`--lang en/zh`；`--help`/`--version`；非法语言、旧 `--listen`、位置参数、未知选项均拒绝；用法文本。
+3. `TestNativePackArgs`：收件人按行去空白/空行、`--to`/`--output`/`--profile`、`--` 后源目录；fast/balanced/max/默认映射；必填/扩展名/数量上限错误键。
+4. `TestNativeExtractArgs`：原生 `.ctar` 的 Vault+口令必填、第三方 ZIP 不要求 Vault、可选密码文件与 max-output、`.CTAR` 大小写、字段映射。
+5. `TestNativeBridgeArgs`：目录模式不泄露隐藏 Vault 字段；`.ctar` 模式 `--input`/`--vault`/`--passphrase-file`；两种模式都要求 `--to`；输出 `.zip` 和必填错误。
+6. `TestNativeUnlockArgs`：verify-only 与 reveal 互斥、`--portable`、必填字段。
+7. `TestNativeBuildResultKeyHandling`：合法 reveal 的 key 只在专用 `Key` 字段、绝不在 Output/Message；verify 无 key；大小写/长度/前后缀异常 stdout 一律拒绝且不回显；失败/无诊断的退出码与错误键。
+8. `TestNativeKeyStateClearing`：非 Key Tab 不接收 key；`Clear()` 清值并递增 epoch；切换/编辑造成的 epoch 变化丢弃挂起 reveal；verify-only 不保存 key。
+9. `TestNativeEnsureExtensions`：`.ctar`、`.portable.zip` 自动补全（含大小写）与 Tab 标题 `&` 转义。
+10. `TestNativeWorkflowEndToEnd`：把原生按钮生成的 argv 送入真实 `run()`：pack → extract 并核对恢复内容 → 目录模式 export-portable 并确认 `.ctkey` → 仅验证（`CTK1 OK`、无 key）→ reveal（合法 64 hex，Output/Message 不含 key）。
 
-这些测试不启动真实 Edge/Chrome 窗口；GUI 真实渲染/交互不在“12 个 PASS”的声明范围内。
+未 tag 的普通全仓测试也编译并运行了 `native_logic.go`、`native_i18n.go` 的测试，证明新增依赖/逻辑没有改变 CLI 行为；
+`ctzip --version` 现为 `0.4.0-native`。
 
-### 5.2 PE 子系统与资源验证
+### 9.2 PE、图标与 ZIP 验证
 
-用 Python 读取 PE 可选头的 Subsystem 字段：
+- `CTZIP.exe` `Subsystem=2`、`machine=0x8664`、PE32+；Windows CLI `Subsystem=3`（见 §8.2）。
+- 资源对象/图标/manifest 哈希见 §7；ZIP 解压后 `CTZIP.exe` 与 `cli\ctzip.exe` 哈希分别等于对应的 `bin` 文件，
+  且彼此不同；内层 4 个 SHA-256 全部核对通过。
+- `zipfile.testzip()` 无坏成员；ZIP 成员名使用 `cli/ctzip.exe`，在 Windows 解压为 `cli\ctzip.exe`。
 
-```text
-CTZIP.exe: machine=0x8664 (AMD64), optional_magic=0x20b (PE32+), Subsystem=2 (IMAGE_SUBSYSTEM_WINDOWS_GUI)
-ctzip-windows-amd64.exe: Subsystem=3 (IMAGE_SUBSYSTEM_WINDOWS_CUI)
-```
+### 9.3 真实窗口运行（最终构建）
 
-即最终桌面程序是 **true Windows GUI subsystem**，双击/资源管理器启动不会弹控制台窗口；CLI Windows 仍是 console。
-提取的 exe 图标 32×32 与源图标一致，manifest 字符串存在（见 §3）。
+使用 CUA 的 `cua.getApp(<绝对路径>)` 启动最终 `bin\CTZIP.exe`（非测试替身），实际观察到：
 
-### 5.3 真实浏览器窗口探测（本沙箱限制）
+1. `cua.getWindows()` 返回 `appName: CTZIP`、标题 `CTZIP — 本地加密归档`、窗口 bounds 1026×860（窗口矩形约
+   1040×867，位于桌面居中位置）；CUA 可访问性树可见 Win32 控件：`TabWidget`、四个 `TabItem`、`Edit`、
+   `Document`、`ComboBox`、`PushButton`、`ProgressBar`、标题栏控制按钮。窗口截图见 §1。
+2. 通过 CUA 调用 `English` 按钮（`Invoke`）后，窗口标题变为 `CTZIP — Local encrypted archives`，四个 Tab
+   变为 `Secure archive` / `Open & Extract` / `WinRAR bridge` / `Bridge Key / passphrase`，字段标签、说明框、
+   按钮、状态 “Ready.”、压缩配置选项及底部声明均切换为英文；输入字段值保留（第一次测试时输入的路径仍在）。
+3. 通过 CUA 的 `SelectionItem.Select` 切换过四个 Tab；在 WinRAR bridge 页把输入类型切到
+   “Authenticated .ctar → portable ZIP” 后，UIA 实际出现 `Input .ctar file:`、`Vault file:`、
+   `Vault passphrase file:` 三行，目录输入行隐藏；切回目录模式后隐藏行不占位。Bridge Key 页实际显示只读 Key 栏
+   （空）、“Verify only”、“Reveal key…”、“Copy（禁用）”、“Clear / hide”。
+4. 点击标题栏的关闭按钮（CUA `Invoke`）后窗口列表清空，进程正常退出（无错误对话框、无遗留 `CTZIP` 进程）。
+   上述启动/切语言/关闭最终构建实际做了两轮（锁定前和最终 close-guard 构建）；切四个 Tab 与 bridge 模式在
+   少 closing guard 的同一 UI 构建上实测，最终构建重新启动、切英文、截图并关闭。
+5. 运行期间没有启动 Edge/Chrome 或打开本地 HTTP 端口，也没有创建 `ctzip-desktop-*` 临时 profile 目录；
+   原生 UI 完全由 `CTZIP.exe` 自身进程内的 Walk 控件构成。可用性树中未出现浏览器/网页控件。
 
-本机存在：
+证据边界：
 
-- Edge：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`
-- Chrome：`C:\Program Files\Google\Chrome\Application\chrome.exe`
+- **CUA `getScreenshot()` 对两个构建均持续返回 `WINDOW_CHANGED`**（窗口矩形与可访问性树 bounds 有边框/DPI 差），
+  所以截图由 Python ctypes `PrintWindow` 直接捕获本进程的 HWND 到 PNG，再以 `read_image` 检查；不是全屏截图，
+  也没有读取其他应用的窗口。截图显示正常中文/英文布局、原生控件与字体。
+- 本轮没有用真实鼠标在窗口内填写全部表单并点击 Create/Extract；CUA 的窗口定向 `click`/`paste` 对多行
+  TextEdit 未能落入文本（焦点未进入子 Edit），遵循 CUA 限制未改用系统级合成输入。因此真实窗口主要验证了
+  启动、绘制、双语实时切换、Tab 切换、bridge 模式切换与关闭；按钮回调所依赖的字段 → argv → `run()` → 结果/状态
+  路径由 `TestNativeWorkflowEndToEnd`（真实后端、进程内）和结果/Key 状态单元测试覆盖，不冒充完整人工点击验收。
+- 文件对话框（打开/保存/多选/选择文件夹）、`MsgBox` 确认/错误框、Key reveal 对话框、复制到剪贴板、操作中关闭
+  保护未在真实窗口逐项点击；它们使用 Walk 标准原生控件，代码路径已编译，Key/结果逻辑由单元测试覆盖。完整人工
+  验收仍建议由 lead/用户在一台普通 Windows 桌面完成。
+- 未检测到旧 0.3.0 错误弹窗（旧 exe 已替换，旧发行 ZIP 已删除）；旧目录 `.tmp\ctzip-desktop` 中仅保留测试日志。
 
-先做对照：**不经过 CTZIP、不分配 job**，直接用同一组 `--app`/`--user-data-dir` 参数启动浏览器，并指向本地 HTTP 测试页：
+## 10. 已知限制与未完成项
 
-| 对照 | 结果 |
-|---|---|
-| Edge 直启（同一组应用参数 + 本地测试 URL + 唯一临时 profile） | 约 **2.04 秒**后自行退出，`exit status 0x80000003`（STATUS_BREAKPOINT） |
-| Chrome 直启（同上） | 约 **46 毫秒**后自行退出，`exit status 0xffff7001` |
+1. **无安装器/签名/自动更新/开始菜单或快捷方式**：`CTZIP.exe` 是便携单文件；未做 Authenticode 签名，
+   SmartScreen/杀软可能显示“未知发布者”或拦截，需用户从可信来源获取并核对哈希。没有卸载器、托盘、单实例锁、
+   文件关联/右键菜单、拖放到 exe、崩溃上报。
+2. **操作中不可取消/无真实进度**：只显示 marquee 进度条和“处理中…”；关闭窗口在 busy 时被阻止，用户需等待
+   `run()` 完成（时长由后端和 --max-output 等决定）。没有取消 API；不改现有后端语义。
+3. **字段在 busy 时可编辑**：按钮已禁用且本次操作使用开始时构造的 argv，所以不会改变正在运行的操作；但 UI
+   不锁输入框。文件对话框按钮也禁用，避免在操作中叠加模态对话框。语言按钮仍可切换；切换 Tab/编辑 Key 字段
+   会使进行中的 reveal 结果被丢弃。
+4. **语言不持久化**：每次启动默认中文或按 `--lang en`；不写 INI/注册表/APPDATA，不保存路径或 Key。页面里
+   当前输入在本次进程关闭后不保留。
+5. **原生控件/系统主题依赖**：Walk 版本较旧（2021）；UI 使用 Common Controls v6 与系统 DPI/字体，外观随
+   Windows 主题变化。当前只构建 Windows/amd64，未做 32 位/arm64 Windows 或高对比度/键盘全流程人工验收。
+6. **UOS/Linux 无桌面 exe**：`ctzip gui` 浏览器模式仍在 CLI 中；4 个 Linux 二进制只交叉编译，未真机验证。
+   `README.md`/`ROADMAP.md`/旧 GUI 文档版本注记由 lead 单独整合，本轮未改。
+7. **安全边界不变**：不是沙箱；本机同用户恶意程序、屏幕捕获、键盘记录、浏览器/剪贴板共享仍不在防护范围。
+   原生 UI 不新增密码学；遗留 Medium 资源上限和 Portable Bridge 的降级限制同 GUI/CTZIP 文档。未外部审计。
+8. **Key 内存擦除**：Go 字符串/GC 不做可靠零化；`clearKey()` 与 `nativeKeyState` 只保证界面引用被清除、
+   挂起 reveal 不会重新出现。`nativeBuildResult` 的局部 stdout 字符串在 GC 前仍可能存在于堆中；未声称内存
+   取证级清除。Key 不写日志/文件/网络，复制后剪贴板由 OS/其他应用共享且不会自动清空。
+9. **错误文本**：后端 stderr 诊断原文主要为中文（与 CLI 一致）；状态前缀/按钮/框标题本地化，结果详情保留
+   原文。输入路径可能出现在诊断中，但 Key/口令不应出现（reveal 成功只出 key 到只读栏，失败不回显 stdout）。
 
-因此本执行环境无法让 Edge/Chrome 的 GUI 进程持续存活，即使绕过 CTZIP 和 job object 也一样；这与之前 GUI 回合记录的无头
-Chrome 启动失败/权限限制一致。它是**本沙箱的运行限制**，不是对普通 Windows 桌面环境的结论，也不证明启动器在所有真实桌面
-上必然正常。
+## 11. 本轮文件清单
 
-在该限制下实际运行 `CTZIP.exe`（本轮桌面构建）仍观察到：
+新增：
 
-1. `CTZIP.exe` 启动了 `msedge.exe`，创建唯一 `ctzip-desktop-*` 临时 profile，并在回环上监听（进程 `127.0.0.1:6397`）。
-2. 出现该 Edge profile 的主窗口句柄（PowerShell `MainWindowHandle` 非零，窗口标题当时为 `127.0.0.1_/`，即页面尚未完成加载）。
-3. 对该窗口调用 `CloseMainWindow()` 返回 `true`；随后 CTZIP 进程退出（退出码 5，原因是 Edge 同时以 `0x80000003` 快速退出，
-   被启动器的“早期非零退出”分支识别），该 profile 的浏览器进程数变为 0，回环监听消失，profile 目录被删除。
-4. 后续一轮窗口观察中，Edge 退出后 CTZIP 弹出 `#32770` 标题 `CTZIP` 的错误对话框，正文以
-   `CTZIP 无法启动 / CTZIP could not start:` 开头并含 `exit status 0x80000003`；用 WM_CLOSE 关闭后 CTZIP 退出 5，
-   profile 清理。此后仅把“启动后 10 秒内非零退出”改为走 fallback 并重建最终 exe；该分支由带 tag 的测试覆盖。
-5. `CTZIP.exe --version` 实测弹出标题为 `CTZIP` 的 `#32770` MessageBox；发送 WM_CLOSE 后进程 exit 0，验证
-   windowsgui 进程内 `MessageBoxW` 路径可用（不是控制台输出）。
+- `argoseal/cmd/ctzip/native_windows.go`
+- `argoseal/cmd/ctzip/native_logic.go`
+- `argoseal/cmd/ctzip/native_i18n.go`
+- `argoseal/cmd/ctzip/native_logic_test.go`
+- `cantong-cipher/screenshots/native-zh.png`
+- `cantong-cipher/screenshots/native-en.png`
+- `cantong-cipher/release/CTZIP-0.4.0-windows-x64.zip`
 
-**未完成/未声称**：Edge/Chrome 在本沙箱持续存活时的页面完成加载、桌面页脚“关闭窗口即退出”的实际中文/英文渲染、按钮/浏览模态
-交互、截图、加载完成后关闭窗口的完整人工验收，以及 fallback 时系统默认浏览器实际成功显示的实测。当前证据是“窗口/进程/服务
-生命周期探测 + 真实回环 HTTP 服务测试 + 输入注入式伪浏览器测试”，不是普通 Windows 桌面上的完整 GUI 验收。UOS/Linux 的
-`ctzip gui` 浏览器模式未在真机运行，本轮未改其代码。
+修改：
 
-## 6. 安全模型、签名与限制
+- `argoseal/cmd/ctzip/main.go`（版本 0.4.0-native；其余业务不变）
+- `argoseal/cmd/ctzip/main_cli.go`（仅注释指向 native_windows.go）
+- `argoseal/cmd/ctzip/assets/ctzip.manifest`（Common Controls v6 + 0.4.0.0）
+- `argoseal/cmd/ctzip/rsrc_windows_amd64.syso`（用新 manifest 重生成）
+- `argoseal/go.mod`、`argoseal/go.sum`、`argoseal/vendor/`（Walk/win/govaluate 及 `modules.txt`）
+- `cantong-cipher/DESKTOP.md`（重写为原生版）
+- `cantong-cipher/bin/CTZIP.exe`、`ctzip-windows-amd64.exe`、4 个 `ctzip-linux-*`、`SHA256SUMS-ctzip.txt`
 
-- **未签名**：`CTZIP.exe`、`ctzip.exe` 和 ZIP 均未做 Authenticode 代码签名。Windows SmartScreen / 杀软可能显示“未知发布者”
-  或拦截，需用户自行决定是否信任；请从可信来源获取并用 `SHA256SUMS-ctzip.txt` / 包内 `SHA256SUMS.txt` 核对。签名和
-  时间戳不属于本轮工作。
-- **不是沙箱/不是已审计**：桌面封装未新增密码学/归档逻辑，但 CTZIP 仍是实验性代码；便携 ZIP 是降级副本，见 GUI.md 和
-  design 文档。本文件不声称外部安全审计、生产就绪或抗恶意归档资源耗尽。
-- **token 在浏览器命令行**：`--app=http://…/?desktop=1#token=…` 会出现在 Edge/Chrome 进程的 argv 中，同用户进程可读取；
-  默认浏览器回退时也会进入 `rundll32` argv。这是旧 GUI 已知的 Low 暴露面，未在本轮消除。CTZIP 本身不把 token 写日志/文件。
-- **临时浏览器 profile**：每次启动用新的 `ctzip-desktop-*` 目录作为 Chromium `--user-data-dir`，退出后尽力删除；Chromium
-  在运行期间仍可能把 URL/页面状态写入该临时 profile（包括带 token 的初始 URL 的内部历史/会话结构），所以它不是内存保密
-  边界。删除是 best-effort（失败最多重试 5 次，每次 100ms），若文件仍被锁可能残留。
-- **依赖系统浏览器**：无 WebView2/CEF 嵌入，无内置浏览器；不同 Edge/Chrome 版本对 `--app`/后台参数的实现可能不同。
-  浏览器安全更新依赖系统浏览器，CTZIP 禁用的是后台联网/组件更新/同步/默认应用/首次运行，不是安全更新。
-- **无这些功能**：安装器、开始菜单/桌面快捷方式、自动更新、托盘、系统文件关联、拖放到 exe、单实例、代码签名、崩溃上报、
-  自动保存登录/会话、原生文件选择对话框。UOS/Linux/macOS 没有桌面 exe；UOS 继续用 `ctzip gui` 或未来另做原生壳。
-- **后续可选方向**：WebView2（Windows）或 GTK/WebKit（UOS）原生嵌入以获得真正自绘窗口/系统文件对话框；安装器与签名；
-  窗口/进程双监控以处理后台驻留浏览器；单实例；托盘；更细的关闭时任务取消/确认。以上均未在本轮实现。
+删除：
 
-## 7. 本轮文件清单
+- `argoseal/cmd/ctzip/desktop.go`、`desktop_windows.go`、`desktop_test.go`、`desktop_windows_test.go`
+  （0.3.0 浏览器壳；没有旧 `ctzip_desktop` main 残留）
+- `cantong-cipher/release/CTZIP-0.3.0-windows-x64.zip`（避免误下载；历史见 git/lead 记录）
 
-新增（源）：
-
-- `argoseal/cmd/ctzip/main_cli.go`
-- `argoseal/cmd/ctzip/desktop.go`
-- `argoseal/cmd/ctzip/desktop_windows.go`
-- `argoseal/cmd/ctzip/desktop_test.go`
-- `argoseal/cmd/ctzip/desktop_windows_test.go`
-- `argoseal/cmd/ctzip/assets/ctzip.ico`
-- `argoseal/cmd/ctzip/assets/ctzip.manifest`
-- `argoseal/cmd/ctzip/assets/generate_icon.py`
-- `argoseal/cmd/ctzip/rsrc_windows_amd64.syso`
-- `cantong-cipher/DESKTOP.md`
-- `cantong-cipher/release/CTZIP-0.3.0-windows-x64.zip`
-
-修改（源）：
-
-- `argoseal/cmd/ctzip/main.go`（版本常量、移除 `main()`/`os` import）
-- `argoseal/cmd/ctzip/gui_assets/app.js`（桌面模式检测和页脚键）
-
-重建/更新（产物）：
-
-- `cantong-cipher/bin/CTZIP.exe`
-- `cantong-cipher/bin/ctzip-windows-amd64.exe`
-- `cantong-cipher/bin/ctzip-linux-{amd64,arm64,loong64,mips64le}`
-- `cantong-cipher/bin/SHA256SUMS-ctzip.txt`
-
-未改：`README.md`、`ROADMAP.md`、`GUI.md`、design/审查文档、`ctzip` 的归档/加密/CLI 业务代码、`gui.go`、
-`gui_assets/index.html`、`gui_assets/app.css`、`go.mod`/`go.sum`/`vendor`、旧 `cantong-*` 二进制与
-`SHA256SUMS-cantong.txt`。测试日志/临时探针脚本仅在工作区 `.tmp\ctzip-desktop\`，不属于发行物。
+未改：`README.md`、`ROADMAP.md`、`GUI.md`、旧 review/design 文档、`gui_assets/*`、`gui.go`、归档/加密/CLI
+业务代码、旧 `cantong-*` 与 `SHA256SUMS-cantong.txt`、图标源内容。测试日志/构建脚本位于工作区
+`.tmp\ctzip-native\` 与 `.tmp\ctzip-desktop\`，不是发行物。

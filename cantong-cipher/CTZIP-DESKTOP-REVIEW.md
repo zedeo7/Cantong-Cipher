@@ -1,7 +1,7 @@
 # CTZIP Windows 桌面版（P2）独立复核报告
 
 > 复核日期：2026-12-26（Asia/Shanghai）。复核者：`ctzip-verify`，未参与实现；**不是外部安全审计**。
-> 对象：[DESKTOP.md](DESKTOP.md)、`argoseal/cmd/ctzip` 桌面入口/资源/测试、**`CTZIP.exe` SHA-256 `2ff4defe2c17c0237eec3f8c01784e43eeae8cd449189590a876d0e6d980303d`**、Windows CLI `ctzip-windows-amd64.exe` SHA-256 `3f5bf95ff2b114f7f4aedc9de7838891de107ea25c34105df4382c8edf4ea2c8`、[发行 ZIP](release/CTZIP-0.3.0-windows-x64.zip) SHA-256 `4d50c1e7fc8f3976a9166cccbf1d71c58a2aab94c41d796d9e2d52a3ef384367`。根目录无 `.git`，结论绑定该源码快照/二进制。
+> 对象：[DESKTOP.md](DESKTOP.md)、`argoseal/cmd/ctzip` 桌面入口/资源/测试、**`CTZIP.exe` SHA-256 `2ff4defe2c17c0237eec3f8c01784e43eeae8cd449189590a876d0e6d980303d`**、Windows CLI `ctzip-windows-amd64.exe` SHA-256 `3f5bf95ff2b114f7f4aedc9de7838891de107ea25c34105df4382c8edf4ea2c8`、[发行 ZIP（历史 tag `ctzip-0.3.0-desktop`，已被原生 0.4.0 取代并从 main 移除）](https://github.com/zedeo7/Cantong-Cipher/blob/ctzip-0.3.0-desktop/cantong-cipher/release/CTZIP-0.3.0-windows-x64.zip) SHA-256 `4d50c1e7fc8f3976a9166cccbf1d71c58a2aab94c41d796d9e2d52a3ef384367`。根目录无 `.git`，结论绑定该源码快照/二进制；**本报告仅针对已废弃的 Edge/Chrome 浏览器壳，当前原生版见 `CTZIP-NATIVE-REVIEW.md`**。
 > 仅写本报告与 [ctzip-desktop-review-scripts](design/ctzip-desktop-review-scripts/) 下的探针/日志/自有构建；未改代码、文档、旧报告、fixtures、发行包或缓存。没有启动真实 Edge/Chrome/CTZIP GUI 窗口（遵循环境限制），也未改注册表。
 
 ## 0. 结论
