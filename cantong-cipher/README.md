@@ -35,8 +35,16 @@ cantong unpack -i docs.ctar -o DIR.restored --vault me.avlt --passphrase-file pa
 - **硬结论**：WinRAR 不识别 ARGSEAL3/A2-S，也没有自定义解密插件。若要求 WinRAR 直接解出原文，最后防线必然是标准 AES 容器；X-Wing/Vault/XChaCha 只能保护桥接口令，**不能同时保持为原文的最后防线**。
 - **双轨实现**：默认原生 `.ctar` 保持 Cantong-S（suite 4 + CTP1/LZMA2 solid）；只有显式 `ctzip export-portable` 生成独立降级副本 **`name.portable.zip`**（WinZip AES-256 AE-2）+ **`name.portable.ctkey`**（A2-S 封装的 256-bit Bridge Key + manifest 胶囊）。`ctzip key-unlock --reveal` 显示 64 位 hex 口令供 WinRAR 输入；默认/`--verify-only` 不显示。`.portable.7z` 的 7z AES 仅设计后备，P0 未实现。
 - **P0 命令**：`ctzip pack/unpack`（原生 `.ctar`，与旧 cantong 兼容）、`ctzip extract`（原生 `.ctar` 必须走 A2-S；结构化识别 tar/zip/7z/RAR4/5，含 WinZip AES ZIP AE-1/AE-2、加密 7z、加密 RAR；明确拒绝 ZipCrypto/混合加密明文 ZIP）、`export-portable`、`key-unlock`。`inspect` 未实现；`ctzip` 源码 `argoseal/cmd/ctzip`，共享核心 `argoseal/internal/cantong`；预编译二进制在 [bin/](bin/)（5 个 ctzip 目标 + 旧 cantong 目标）。
-- **测试/互操作**：`go test -mod=vendor ./...`、`go vet` 通过；独立夹具探针 **22/22**（含 WinRAR 6.00 CLI 生成的 AES ZIP、WinRAR/7z 加密头 7z/RAR5、BCJ 7z、ZipCrypto 拒绝），独立 7-Zip 21.07 可解我们导出的 `.portable.zip`，pyzipper 未测；**未用 WinRAR 打开我们生成的便携 ZIP，未做 WinRAR GUI/7.13+、UOS/Linux 真机或外部审计**。
+- **测试/互操作**：`go test -mod=vendor ./...`、`go vet` 通过；独立夹具探针 **22/22**（含 WinRAR 6.00 CLI 生成的 AES ZIP、WinRAR/7z 加密头 7z/RAR5、BCJ 7z、ZipCrypto 拒绝），独立 7-Zip 21.07 可解我们导出的 `.portable.zip`，pyzipper 未测；**本机 WinRAR 6.00 CLI 已实测打开 CTZIP 导出的 `.portable.zip`：`t`/`x` exit 0，9 文件/9 目录/2315 B，全部 SHA-256 一致**（见 [WinRAR CLI 验证](design/CTZIP-WINRAR-CLI-VALIDATION.md)）；**未做 WinRAR GUI/7.13+、UOS/Linux 真机或外部审计**。
 - **独立复核最终状态**：0 Blocker / 0 High；H-1（7z 不校 CRC/错口令可提交）、M-1（混合加密/明文 ZIP 注入）、L-1/L-2 已修复并复跑。仍保留 2 个 Medium：M-2 7z 字典/KDF/内存无硬上限；M-3 AES ZIP 认证前整段密文缓冲（`--max-output` 只限明文/输出）。因此仅作为**内部实验原型**，不能称生产/已审计/不受信归档安全沙箱；WinRAR 兼容条款请以 `CTZIP-REVIEW.md` 和 `CTZIP-P0-IMPLEMENTATION.md` 为准。
+
+## CTZIP P1：双语图形界面与资源加固（2026-12-26 后续）
+
+- **启动**：`ctzip gui`（默认只绑定 `127.0.0.1:0` 并尝试打开默认浏览器；`--listen 127.0.0.1:PORT`、`--no-open`、`--lang zh|en` 可选）。这是内嵌纯 Go 的**本地浏览器图形界面**，不是原生窗口/系统文件对话框；无 Qt/WebView/第三方 GUI 依赖。窗口在浏览器里，内核/资源完全来自本地二进制。
+- **界面**：4 个工作区——安全归档（目录 + 多收件人公钥 + quick/balanced/max → `.ctar`）、打开与解压（`.ctar` 用 Vault/口令；第三方 `.zip/.tar/.7z/.rar` 可选密码文件）、WinRAR 便携导出（目录或已认证 `.ctar` → `.portable.zip` + `.ctkey`）、Bridge Key（验证或显式 reveal）；**中文 | English** 实时切换、默认中文、记住语言偏好，表单状态不因切换丢失；内置路径浏览模态框；警告/状态/错误文案双语。
+- **安全设计**：仅回环监听 + Host/Origin/Sec-Fetch 校验；每会话 32B CSPRNG token（`X-CTZIP-Token`、常量时间比较，URL fragment 传递且 JS `history.replaceState` 清掉）；精确 CSP（无内联/无 eval/无外部资源）；请求体 128 KiB 上限与 JSON 字段严格校验；action 白名单（pack/extract/export_portable/unlock）及单操作互斥；无 shell；浏览路径拒绝 `..`/控制字符/相对路径/符号链接；默认/verify-only 不返回 key，只有显式 Reveal 且前端二次确认后才在受保护字段显示 64-hex；不清进 localStorage/console/URL；密钥 DOM 在切换/隐藏/编辑/`pagehide` 时清空。GUI 强制要求 Vault `passphrase_file` 以避免 HTTP 请求卡在终端口令提示。
+- **资源加固（部分缓解）**：7z 本地 fork 对 LZMA1/LZMA2 字典各加 **64 MiB/coder 硬上限**（超过 exit 7；AES KDF exponent 上游已有 24 上限）；AES ZIP 对单个成员声明压缩大小加 **256 MiB 上限**（超过 exit 7，不提交）。真实测试 `LZMA2:96m`/`LZMA:66m` 拒绝、64 MiB 边界通过、AES ZIP 超限与谎报大小拒绝。未关闭的风险：7z 的 PPMd/其他 codec、头解析、多 coder/folder 聚合内存、solid CPU/KDF 总次数无归档级硬上限；AES ZIP 仍整段缓冲，256 MiB 只是单成员上界，无全归档/进程内存上限。
+- **复核**：[CTZIP GUI 实现记录](GUI.md) · [资源加固报告](CTZIP-HARDENING.md) · [P1 独立复核](CTZIP-GUI-REVIEW.md)。复核结果：**0 Blocker / 0 High**；新增 2 个 Low（自动打开浏览器时 token 短暂出现在子进程 argv；vendor 再生成多两份文档）；P0 的 M-2/M-3 降为**部分缓解**但仍为 Medium。**真实浏览器手工验收/截图未做**（本机 headless Chrome 崩溃）；UOS/Linux 真机、WinRAR GUI/7.13+、fuzz、外部审计仍未做。当前仍仅作为内部实验原型。
 
 ## 当前结论（一句话版）
 

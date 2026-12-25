@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/bodgit/sevenzip/internal/dictcap"
 	"github.com/ulikunitz/xz/lzma"
 )
 
@@ -48,16 +49,41 @@ func (rc *readCloser) Read(p []byte) (int, error) {
 	return n, err
 }
 
+// DictionarySize returns the dictionary size declared by the classic LZMA
+// coder properties in p (one property byte followed by a little-endian
+// uint32). It returns dictcap.ErrDictionaryTooLarge when the declared
+// dictionary exceeds dictcap.MaxDictionarySize.
+func DictionarySize(p []byte) (uint64, error) {
+	if len(p) < 5 {
+		return 0, fmt.Errorf("lzma: properties too short: %d bytes", len(p))
+	}
+
+	size := uint64(binary.LittleEndian.Uint32(p[1:5]))
+	if size > dictcap.MaxDictionarySize {
+		return size, fmt.Errorf("%w: lzma properties declare %d bytes (limit %d)", dictcap.ErrDictionaryTooLarge, size, dictcap.MaxDictionarySize)
+	}
+
+	return size, nil
+}
+
 // NewReader returns a new LZMA io.ReadCloser.
 func NewReader(p []byte, s uint64, readers []io.ReadCloser) (io.ReadCloser, error) {
 	if len(readers) != 1 {
 		return nil, errNeedOneReader
 	}
 
+	if _, err := DictionarySize(p); err != nil {
+		return nil, err
+	}
+
 	h := bytes.NewBuffer(p)
 	_ = binary.Write(h, binary.LittleEndian, s)
 
-	lr, err := lzma.NewReader(multiReader(h, readers[0]))
+	// ReaderConfig.DictCap is an upper bound in ulikunitz/xz: NewReader
+	// rejects a stream whose encoded dictionary size exceeds it (see
+	// lzma.ErrDictSize) and otherwise decodes with the size declared by the
+	// stream, so this never silently shrinks the dictionary.
+	lr, err := (lzma.ReaderConfig{DictCap: dictcap.MaxDictionarySize}).NewReader(multiReader(h, readers[0]))
 	if err != nil {
 		return nil, fmt.Errorf("lzma: error creating reader: %w", err)
 	}

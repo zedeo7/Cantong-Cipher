@@ -4,6 +4,8 @@
 
 > **复核后更新（2026-12-26，F-01/F-02 修复复测）：** 保留下方首次复核的原始发现作为历史，并已就地标注处置状态。**F-01 已修复并复测通过：** 下游提前失败时改为排空剩余 opaque 明文，使 A2Open 正常验证 Footer；本次独立夹具现为完好 Footer exit 6、篡改 Footer exit 3。**F-02 的设计稿对齐说明已添加：** 设计稿头部第 7 行明确其是未冻结研究稿、以 `PROTOTYPE.md` 为准并逐项列出差异，原规格漂移不再构成误导。当前**无未关闭的 Blocker/High/Medium**；仍保留 Low F-03（原型基准原始证据缺口）与 Info F-04（mtime 措辞）。修复后发布物哈希、新增回归测试和复测结果见 §6。
 
+> **路径说明（2026-12-26 后续 CTZIP P0 重构）：** 本报告的源码链接已从旧的 `argoseal/cmd/cantong/` 更新为共享核心 `argoseal/internal/cantong/`；旧 `cmd/cantong/main.go` 仍是薄入口。重构后行号可能漂移，原始发现保留历史价值；当前 CTZIP 新代码复核见 [CTZIP-REVIEW.md](CTZIP-REVIEW.md)。
+
 ## 0. 首次复核结论（修复前；当前状态见文首更新与 §6）
 
 - **未发现 Blocker 或 High。** 核心数据路径、tar/path 防线、独立输出预算、私有 staging 与 no-replace 提交的设计与代码总体一致；现有测试与本次独立探针没有发现越界写、覆盖目标、认证失败仍提交或普通篡改被当作成功。

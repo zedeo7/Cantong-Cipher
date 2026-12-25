@@ -1,0 +1,8 @@
+CTK1 capsule: authenticated
+container=portable-zip (WinZip AES-256 AE-2)
+export_id=28355d16c3831419beacb66cf0b100f6
+created_unix=1798226982
+expires_unix=0
+entries=18 files=9 dirs=9 file_bytes=2315
+portable_zip=layout + manifest verified
+bridge_key=HIDDEN (use --reveal explicitly; no sender authentication; expiry/time metadata are hints only)

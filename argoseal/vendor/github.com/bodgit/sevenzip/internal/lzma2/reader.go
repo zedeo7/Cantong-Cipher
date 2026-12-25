@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/bodgit/sevenzip/internal/dictcap"
 	"github.com/ulikunitz/xz/lzma"
 )
 
@@ -48,22 +49,42 @@ func (rc *readCloser) Read(p []byte) (int, error) {
 	return n, err
 }
 
+// DictionarySize decodes the dictionary size from one-byte LZMA2 coder
+// properties using the same formula as NewReader. It returns
+// dictcap.ErrDictionaryTooLarge when the declared dictionary exceeds
+// dictcap.MaxDictionarySize instead of letting the decoder allocate it.
+func DictionarySize(p []byte) (uint64, error) {
+	if len(p) != 1 {
+		return 0, errInsufficientProperties
+	}
+
+	if p[0] > 40 {
+		return 0, errInvalidProperties
+	}
+
+	// This gem came from Lzma2Dec.c. Do the arithmetic in uint64 so values
+	// above 2 GiB are still compared correctly on 32-bit platforms.
+	size := (uint64(2) | (uint64(p[0]) & 1)) << (p[0]/2 + 11)
+	if size > dictcap.MaxDictionarySize {
+		return size, fmt.Errorf("%w: lzma2 properties byte %d declare %d bytes (limit %d)", dictcap.ErrDictionaryTooLarge, p[0], size, dictcap.MaxDictionarySize)
+	}
+
+	return size, nil
+}
+
 // NewReader returns a new LZMA2 io.ReadCloser.
 func NewReader(p []byte, _ uint64, readers []io.ReadCloser) (io.ReadCloser, error) {
 	if len(readers) != 1 {
 		return nil, errNeedOneReader
 	}
 
-	if len(p) != 1 {
-		return nil, errInsufficientProperties
-	}
-
-	if p[0] > 40 {
-		return nil, errInvalidProperties
+	size, err := DictionarySize(p)
+	if err != nil {
+		return nil, err
 	}
 
 	config := lzma.Reader2Config{
-		DictCap: (2 | (int(p[0]) & 1)) << (p[0]/2 + 11), // This gem came from Lzma2Dec.c
+		DictCap: int(size),
 	}
 
 	if err := config.Verify(); err != nil {

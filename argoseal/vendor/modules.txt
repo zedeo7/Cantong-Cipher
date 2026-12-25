@@ -9,7 +9,7 @@ github.com/andybalholm/brotli/matchfinder
 # github.com/bodgit/plumbing v1.3.0
 ## explicit; go 1.13
 github.com/bodgit/plumbing
-# github.com/bodgit/sevenzip v1.6.5
+# github.com/bodgit/sevenzip v1.6.5 => ./third_party/sevenzip
 ## explicit; go 1.25.0
 github.com/bodgit/sevenzip
 github.com/bodgit/sevenzip/internal/aes7z
@@ -19,6 +19,7 @@ github.com/bodgit/sevenzip/internal/brotli
 github.com/bodgit/sevenzip/internal/bzip2
 github.com/bodgit/sevenzip/internal/deflate
 github.com/bodgit/sevenzip/internal/delta
+github.com/bodgit/sevenzip/internal/dictcap
 github.com/bodgit/sevenzip/internal/lz4
 github.com/bodgit/sevenzip/internal/lzma
 github.com/bodgit/sevenzip/internal/lzma2
@@ -108,4 +109,5 @@ golang.org/x/text/language
 golang.org/x/text/runes
 golang.org/x/text/transform
 golang.org/x/text/unicode/norm
+# github.com/bodgit/sevenzip => ./third_party/sevenzip
 # github.com/yeka/zip => ./third_party/yeka-zip

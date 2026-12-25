@@ -28,4 +28,7 @@ require (
 	go4.org v0.0.0-20260112195520-a5071408f32f // indirect
 )
 
-replace github.com/yeka/zip => ./third_party/yeka-zip
+replace (
+	github.com/bodgit/sevenzip => ./third_party/sevenzip
+	github.com/yeka/zip => ./third_party/yeka-zip
+)

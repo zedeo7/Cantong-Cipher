@@ -1,0 +1,209 @@
+{
+  "startup": {
+    "url_shape": true,
+    "token_len": 43,
+    "loopback_port": 5232
+  },
+  "state_no_token": 401,
+  "state_wrong_token": 403,
+  "state_token_in_query_only": 401,
+  "state_valid": {
+    "status": 200,
+    "json": {
+      "ok": true,
+      "code": 0,
+      "lang": "en",
+      "version": "0.2.0-gui",
+      "cwd": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-gui-review-scripts\\_work\\gui",
+      "home": "C:\\Users\\Administrator",
+      "separator": "\\",
+      "max_recipients": 256,
+      "max_output_default": "8GiB"
+    },
+    "cache": "no-store",
+    "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "api_without_token": {
+    "GET /api/state": 401,
+    "GET /api/browse": 401,
+    "POST /api/run": 401,
+    "GET /api/nope": 401,
+    "GET /api/run": 401
+  },
+  "host_origin_fetch": {
+    "host_external": 403,
+    "host_other_port": 403,
+    "host_localhost_ok": 200,
+    "origin_external": 403,
+    "origin_null": 403,
+    "origin_https": 403,
+    "origin_same_http": 200,
+    "origin_userinfo": 403,
+    "fetch_cross_site": 403,
+    "fetch_same_origin": 200
+  },
+  "static_headers": {
+    "status": 200,
+    "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    "nosniff": "nosniff",
+    "frame": "DENY",
+    "referrer": "no-referrer",
+    "cache": "no-store",
+    "inline_script": false,
+    "style_attr": false,
+    "on_attr": false
+  },
+  "run_validation": {
+    "unknown_action": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": null
+    },
+    "unknown_field_argv": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": "status.badRequest"
+    },
+    "unknown_field_command": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": "status.badRequest"
+    },
+    "both_export_inputs": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": null
+    },
+    "extract_vault_without_passfile": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": "passphrase.required"
+    },
+    "unlock_without_passfile": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": "passphrase.required"
+    },
+    "reveal_wrong_type": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": "status.badRequest"
+    },
+    "pack_bad_profile": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": null
+    },
+    "pack_no_recipients": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": "recipients.required"
+    },
+    "body_over_128KiB": {
+      "http": 400,
+      "ok": false,
+      "code": 2
+    },
+    "wrong_content_type": {
+      "http": 415
+    },
+    "GET_run": {
+      "http": 405,
+      "allow": "POST"
+    },
+    "unknown_api_with_token": {
+      "http": 404
+    }
+  },
+  "browse": {
+    "valid_cwd": {
+      "http": 200,
+      "ok": true,
+      "code": 0,
+      "error_key": null
+    },
+    "relative": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": null
+    },
+    "traversal": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": null
+    },
+    "nul": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": null
+    },
+    "newline": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": null
+    },
+    "bad_mode": {
+      "http": 400,
+      "ok": false,
+      "code": 2,
+      "error_key": null
+    },
+    "missing": {
+      "http": 400,
+      "ok": false,
+      "code": 5,
+      "error_key": null
+    },
+    "file_as_dir": {
+      "http": 400,
+      "ok": false,
+      "code": 5,
+      "error_key": null
+    }
+  },
+  "symlink_note": "symlink creation unavailable: OSError",
+  "unlock_verify": {
+    "http": 200,
+    "ok": true,
+    "code": 0,
+    "revealed": null,
+    "has_key_field": false,
+    "has_64hex": false,
+    "output_has_CTK1_OK": true
+  },
+  "unlock_reveal": {
+    "http": 200,
+    "ok": true,
+    "code": 0,
+    "revealed": true,
+    "key_shape": true,
+    "output_has_key": false
+  },
+  "unlock_reveal_wrong_password": {
+    "http": 200,
+    "ok": false,
+    "code": 3,
+    "has_key_field": false,
+    "has_64hex": false,
+    "any_returned_key_equals_real_key": false
+  },
+  "token_not_echoed_by_checked_responses": true,
+  "process_capture": {
+    "stdout_lines": 0,
+    "stderr_empty": true,
+    "stdout_after_start": false
+  }
+}

@@ -1,0 +1,3 @@
+这是 CTZIP 互操作夹具的公开测试文本。
+嵌套目录、Unicode 文件名与中文内容均不含敏感信息。
+Nested directory / Unicode name / executable mode smoke fixture.

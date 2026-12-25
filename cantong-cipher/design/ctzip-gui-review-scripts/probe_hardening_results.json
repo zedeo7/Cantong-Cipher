@@ -1,0 +1,86 @@
+{
+  "lzma2_96m": {
+    "rc": 7,
+    "committed": false,
+    "staging": [],
+    "stderr_tail": "ctzip: 资源上限: argoseal: resource limit exceeded: 7z 字典大小超过固定上限 67108864 字节: sevenzip: read error: sevenzip: dictionary exceeds 64 MiB hardening limit: lzma2 properties byte 29 declare 100663296 bytes (limit 67108864)"
+  },
+  "lzma1_66m": {
+    "rc": 7,
+    "committed": false,
+    "staging": [],
+    "stderr_tail": "ctzip: 资源上限: argoseal: resource limit exceeded: 7z 字典大小超过固定上限 67108864 字节: sevenzip: read error: sevenzip: dictionary exceeds 64 MiB hardening limit: lzma properties declare 69206016 bytes (limit 67108864)"
+  },
+  "lzma2_64m": {
+    "create_rc": 0,
+    "create_tail": "ng\\lzma2_64m.7z\r\n\r\nAdd new data to archive: 1 file, 70778934 bytes (68 MiB)\r\n\r\n\r\nFiles read from disk: 1\r\nArchive size: 10550 bytes (11 KiB)\r\nEverything is Ok\r\n",
+    "method_lines": [
+      "Method = LZMA2:26",
+      "Method = LZMA2:26"
+    ],
+    "extract_rc": 0,
+    "committed": true,
+    "content_ok": true,
+    "stderr_tail": ""
+  },
+  "lzma1_64m": {
+    "create_rc": 0,
+    "create_tail": "ng\\lzma1_64m.7z\r\n\r\nAdd new data to archive: 1 file, 70778934 bytes (68 MiB)\r\n\r\n\r\nFiles read from disk: 1\r\nArchive size: 10231 bytes (10 KiB)\r\nEverything is Ok\r\n",
+    "method_lines": [
+      "Method = LZMA:26",
+      "Method = LZMA:26"
+    ],
+    "extract_rc": 0,
+    "committed": true,
+    "content_ok": true,
+    "stderr_tail": ""
+  },
+  "zip_preflight": {
+    "regular_member_count": 9,
+    "first_member": "README.txt",
+    "actual_csize": 185
+  },
+  "zip_over_max": {
+    "rc": 7,
+    "stdout_len": 0,
+    "stderr_tail": "ctzip: 资源上限: argoseal: resource limit exceeded: ZIP 条目 README.txt 声明压缩大小 268435457 字节，超过固定上限 268435456 字节（认证前密文缓冲上限）",
+    "key_in_output": false,
+    "committed": false,
+    "staging": [],
+    "verify_rc": 7,
+    "verify_stdout_empty": true,
+    "verify_key_in_output": false,
+    "verify_stderr_tail": "ctzip: 资源上限: argoseal: resource limit exceeded: ZIP 条目 README.txt 声明压缩大小 268435457 字节，超过固定上限 268435456 字节（认证前密文缓冲上限）"
+  },
+  "zip_exact_max": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stderr_tail": "ctzip: 认证失败: ZIP 条目 README.txt：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）",
+    "key_in_output": false,
+    "committed": false,
+    "staging": [],
+    "verify_rc": 4,
+    "verify_stdout_empty": true,
+    "verify_key_in_output": false,
+    "verify_stderr_tail": "ctzip: 格式错误: argoseal: invalid format: 便携 ZIP 成员 #0 压缩数据长度越界"
+  },
+  "zip_uint32_max": {
+    "rc": 7,
+    "stdout_len": 0,
+    "stderr_tail": "ctzip: 资源上限: argoseal: resource limit exceeded: ZIP 条目 README.txt 声明压缩大小 4294967295 字节，超过固定上限 268435456 字节（认证前密文缓冲上限）",
+    "key_in_output": false,
+    "committed": false,
+    "staging": [],
+    "verify_rc": 7,
+    "verify_stdout_empty": true,
+    "verify_key_in_output": false,
+    "verify_stderr_tail": "ctzip: 资源上限: argoseal: resource limit exceeded: ZIP 条目 README.txt 声明压缩大小 4294967295 字节，超过固定上限 268435456 字节（认证前密文缓冲上限）"
+  },
+  "zip_smaller_by_one": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stderr_tail": "ctzip: 认证失败: ZIP 条目 README.txt：已提供密码，但口令错误或数据已被篡改（WinZip AES 口令错误或 HMAC-SHA1-80 认证失败）",
+    "key_in_output": false,
+    "committed": false
+  }
+}

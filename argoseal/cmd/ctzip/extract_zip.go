@@ -219,6 +219,20 @@ func extractZIP(input, password string, havePassword bool, staging string, maxOu
 	if encryptedFiles > 0 && plainFiles > 0 {
 		return wrappedUnsupported("ZIP 同时包含 WinZip AES 加密普通文件与未加密普通文件（%d 个加密、%d 个明文）；拒绝混合加密 profile；明文目录不受影响", encryptedFiles, plainFiles)
 	}
+	// Preflight every encrypted regular member before the first f.Open().
+	// yeka's default DeferAuth=false buffered authentication copies the whole
+	// member's compressed ciphertext into memory before authenticating it, so
+	// an oversized declared compressed size must be rejected here rather than
+	// after a buffer grows. This is independent of the --max-output checks
+	// below, which count only decoded bytes.
+	for _, f := range zr.File {
+		if !f.IsEncrypted() || strings.HasSuffix(f.Name, "/") || f.FileInfo().IsDir() {
+			continue
+		}
+		if err := checkZIPEntryCompressedSize(f.Name, f.CompressedSize64); err != nil {
+			return err
+		}
+	}
 	var declared uint64
 	for _, f := range zr.File {
 		name, nerr := zipEntryDisplayName(f.Name, f.Extra)

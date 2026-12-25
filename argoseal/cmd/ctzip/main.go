@@ -16,7 +16,7 @@ import (
 	"argoseal/internal/cantong"
 )
 
-const ctzipVersion = "0.1.0-p0"
+const ctzipVersion = "0.2.0-gui"
 
 const (
 	exitOK       = 0
@@ -104,6 +104,8 @@ func execute(args []string, stdout, stderr io.Writer) error {
 		return cmdExportPortable(args[1:], stdout, stderr)
 	case "key-unlock":
 		return cmdKeyUnlock(args[1:], stdout, stderr)
+	case "gui":
+		return cmdGUI(args[1:], stdout, stderr)
 	default:
 		return usageErr("未知子命令 %q（运行 ctzip --help 查看用法）", args[0])
 	}
@@ -297,8 +299,9 @@ const mainHelp = `ctzip ` + ctzipVersion + ` — CTZIP P0：原生存档、显�
   ctzip export-portable INPUT_DIR -o OUT.portable.zip --to RECIPIENT [--to ...]
   ctzip export-portable -i IN.ctar -o OUT.portable.zip --to RECIPIENT [--to ...] --vault VAULT [--passphrase-file FILE]
   ctzip key-unlock -i OUT.portable.ctkey --vault VAULT [--portable OUT.portable.zip] [--passphrase-file FILE] [--reveal | --verify-only]
+  ctzip gui [--listen 127.0.0.1:0] [--no-open] [--lang zh|en]
   ctzip version | --version
-  ctzip --help | help [pack|unpack|extract|export-portable|key-unlock]
+  ctzip --help | help [pack|unpack|extract|export-portable|key-unlock|gui]
 
 原生存档 (pack/unpack):
   .ctar 是 A2-S suite=4 opaque + CTP1 v1 + 单 xz/LZMA2 solid tar。pack 写 CT-LZMA2
@@ -323,6 +326,13 @@ Portable Bridge (显式降级):
   没有发送者认证；时间字段只是提示，不提供离线到期/撤销/一次性。
   key-unlock 默认只显示非机密摘要；只有显式 --reveal 才在 stdout 输出 64 位 hex key。
   --portable 存在时核对 CTK1 清单与 ZIP 成员（只读，不落盘）。
+
+本地图形界面 (gui):
+  ctzip gui 启动仅绑定回环地址的本地 Web 界面（随机端口，--listen 默认 127.0.0.1:0，
+  拒绝非回环地址；--no-open 不打开系统浏览器；--lang zh|en 选择初始语言）。
+  界面只提供 pack / extract / export-portable / key-unlock 的白名单操作，不执行 shell。
+  API 需要启动时随机生成的 X-CTZIP-Token；令牌在终端打印的 URL #fragment 中，不写入日志。
+  GUI 使用 Vault 时要求提供 Vault 口令文件，不会在终端提示口令。
 
 退出码: 0 成功；2 用法；3 认证/口令；4 格式/不支持；5 I/O；6 策略/清单冲突；7 限额；8 内部。
 选项可出现在位置参数前后；支持 --flag value、--flag=value、-o value、-i value。
@@ -349,6 +359,17 @@ Bridge Key 与逐项清单。输出不得已存在；两份文件全部成功才
 用 Vault/A2-S 解开 CTK1；--portable 时按清单核对每个 ZIP 成员名称、类型、大小、SHA-256。
 默认只输出非机密摘要；只有 --reveal 才输出 64 位小写 hex Bridge Key；--verify-only 仅验证。
 错误 Vault/密码/哈希校验=3；格式/不支持=4；清单不符/重复/混合=6；限额=7。`,
+	"gui": `用法: ctzip gui [--listen 127.0.0.1:0] [--no-open] [--lang zh|en]
+启动仅绑定回环地址的本地 Web 图形界面（默认 127.0.0.1 随机端口）。
+  --listen HOST:PORT   HOST 必须是回环 IP（127.0.0.0/8 或 ::1）或 localhost；其他地址退出码 2
+  --no-open            不尝试打开系统浏览器（失败也只会提示手动打开，不影响服务）
+  --lang zh|en         初始界面语言（默认 zh；用户可在界面切换，选择保存在 localStorage）
+启动后向当前终端 stdout 打印含随机 #token 的完整访问地址；令牌只存在于内存与终端输出，
+不写入日志；页面脚本读取后会用 history.replaceState 从地址栏移除 fragment。
+界面只监听本机回环；所有 /api/* 需要 X-CTZIP-Token 请求头并核对本机 Host/Origin；
+只允许本地内嵌静态资源（CSP 禁止内联脚本/样式与外部连接）。操作白名单：
+pack、extract、export_portable、unlock；不存在任意 argv 或 shell 接口。同一时间只运行一个操作。
+GUI 不会在终端提示口令：涉及 Vault 的操作必须填写 Vault 口令文件。关闭服务请在终端按 Ctrl+C。`,
 }
 
 // helpers shared by the ctzip command files.

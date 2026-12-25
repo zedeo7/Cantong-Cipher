@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="doc.title">CTZIP — 本地图形界面</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="wordmark">CTZIP</span>
+        <p class="tagline" data-i18n="brand.tagline">本地加密归档与兼容桥</p>
+      </div>
+      <div class="lang-switch" role="group" data-i18n-aria-label="lang.label" aria-label="界面语言">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true" lang="zh-CN">中文</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript">CTZIP GUI 需要启用 JavaScript。 / JavaScript is required for the CTZIP GUI.</p>
+  </noscript>
+
+  <div class="page">
+    <section id="boot-screen" class="card boot" hidden>
+      <h1 data-i18n="boot.heading">无法连接图形界面会话</h1>
+      <p id="boot-message" role="alert"></p>
+    </section>
+
+    <main id="main" hidden>
+      <div class="tabs" role="tablist" data-i18n-aria-label="nav.label" aria-label="工作区">
+        <button type="button" role="tab" id="tab-create" class="tab" aria-selected="true" aria-controls="panel-create" data-tab="create" tabindex="0"><span data-i18n="tab.create">安全归档</span></button>
+        <button type="button" role="tab" id="tab-extract" class="tab" aria-selected="false" aria-controls="panel-extract" data-tab="extract" tabindex="-1"><span data-i18n="tab.extract">打开与解压</span></button>
+        <button type="button" role="tab" id="tab-bridge" class="tab" aria-selected="false" aria-controls="panel-bridge" data-tab="bridge" tabindex="-1"><span data-i18n="tab.bridge">WinRAR 便携导出</span></button>
+        <button type="button" role="tab" id="tab-key" class="tab" aria-selected="false" aria-controls="panel-key" data-tab="key" tabindex="-1"><span data-i18n="tab.key">Bridge Key / 兼容口令</span></button>
+      </div>
+
+      <!-- ============================== 1. Create .ctar ============================== -->
+      <section class="panel" id="panel-create" role="tabpanel" aria-labelledby="tab-create" data-panel="create">
+        <div class="panel-head">
+          <h1 data-i18n="create.heading">创建安全归档</h1>
+          <p class="lead" data-i18n="create.lead">把文件夹打包为原生 .ctar。可添加多个收件人的公钥文件；输出不会被覆盖。</p>
+        </div>
+        <form id="create-form" class="card form" data-action="pack" novalidate autocomplete="off">
+          <div class="field">
+            <label for="create-input" data-i18n="create.input.label">源文件夹</label>
+            <div class="path-row">
+              <input id="create-input" name="input_dir" type="text" required autocomplete="off" spellcheck="false" data-default="cwd" data-i18n-placeholder="create.input.placeholder" placeholder="源文件夹的完整路径" aria-describedby="create-input-help">
+              <button type="button" class="btn secondary" data-browse="create-input" data-browse-kind="dir" data-browse-mode="dir"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="create-input-help" data-i18n="create.input.help">要打包的目录。符号链接、设备等特殊条目会被拒绝。</p>
+          </div>
+
+          <div class="field">
+            <label for="create-to" data-i18n="create.to.label">收件人公钥文件（可多个）</label>
+            <div class="stack-row">
+              <textarea id="create-to" name="to" rows="3" required autocomplete="off" spellcheck="false" data-i18n-placeholder="create.to.placeholder" placeholder="每行一个公钥文件路径" aria-describedby="create-to-help"></textarea>
+              <button type="button" class="btn secondary" data-browse="create-to" data-browse-kind="append" data-browse-mode="file"><span data-i18n="action.browseAdd">浏览并添加…</span></button>
+            </div>
+            <p class="help" id="create-to-help" data-i18n="create.to.help">每行一个公钥文件路径；点击“浏览并添加”可逐个选择。</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="create-out" data-i18n="create.out.label">输出 .ctar 文件</label>
+              <div class="path-row">
+                <input id="create-out" name="out" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="create.out.placeholder" placeholder="输出 .ctar 文件的完整路径" aria-describedby="create-out-help">
+                <button type="button" class="btn secondary" data-browse="create-out" data-browse-kind="save" data-browse-mode="dir" data-default-name="archive.ctar"><span data-i18n="action.browse">浏览…</span></button>
+              </div>
+              <p class="help" id="create-out-help" data-i18n="create.out.help">输出文件不得已存在。点击“浏览…”可选择保存文件夹。</p>
+            </div>
+            <div class="field">
+              <label for="create-profile" data-i18n="create.profile.label">压缩配置</label>
+              <select id="create-profile" name="profile" aria-describedby="create-profile-help">
+                <option value="fast" data-i18n="opt.fast">fast — 更快</option>
+                <option value="balanced" selected data-i18n="opt.balanced">balanced — 默认</option>
+                <option value="max" data-i18n="opt.max">max — 更小</option>
+              </select>
+              <p class="help" id="create-profile-help" data-i18n="create.profile.help">fast / balanced / max 对应压缩级别 1 / 5 / 9；默认 balanced。</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary"><span class="spinner" aria-hidden="true" hidden></span><span class="btn-label" data-i18n="action.create">创建 .ctar</span></button>
+            <button type="button" class="btn ghost" data-clear-form="create-form"><span data-i18n="action.clear">清空</span></button>
+          </div>
+          <div class="status" data-status="create" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <!-- ============================== 2. Open & extract ============================== -->
+      <section class="panel" id="panel-extract" role="tabpanel" aria-labelledby="tab-extract" data-panel="extract" hidden>
+        <div class="panel-head">
+          <h1 data-i18n="extract.heading">打开并解压归档</h1>
+          <p class="lead" data-i18n="extract.lead">自动按内容识别 .ctar、.zip、.tar、.7z、.rar，并解压到新的输出文件夹；不会覆盖已有目录，也不会自动递归解压其中的归档。</p>
+        </div>
+        <form id="extract-form" class="card form" data-action="extract" novalidate autocomplete="off">
+          <div class="field">
+            <label for="extract-archive" data-i18n="extract.archive.label">归档文件</label>
+            <div class="path-row">
+              <input id="extract-archive" name="archive" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="extract.archive.placeholder" placeholder="归档文件的完整路径" aria-describedby="extract-archive-help">
+              <button type="button" class="btn secondary" data-browse="extract-archive" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="extract-archive-help" data-i18n="extract.archive.help">按结构识别格式；已知后缀与内容不符时会拒绝。</p>
+          </div>
+          <div class="field">
+            <label for="extract-out" data-i18n="extract.out.label">输出文件夹（新建）</label>
+            <div class="path-row">
+              <input id="extract-out" name="out" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="extract.out.placeholder" placeholder="新的输出文件夹完整路径" aria-describedby="extract-out-help">
+              <button type="button" class="btn secondary" data-browse="extract-out" data-browse-kind="dir" data-browse-mode="dir"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="extract-out-help" data-i18n="extract.out.help">不得是已存在的目录；完成后一次性提交，失败不留半成品。</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="extract-vault" data-i18n="extract.vault.label">Vault 文件</label>
+              <div class="path-row">
+                <input id="extract-vault" name="vault" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="extract.vault.placeholder" placeholder="Vault 文件的完整路径（仅原生 .ctar）" aria-describedby="extract-vault-help">
+                <button type="button" class="btn secondary" data-browse="extract-vault" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+              </div>
+              <p class="help" id="extract-vault-help" data-i18n="extract.vault.help">原生 .ctar 必填；其他格式不要填写。</p>
+            </div>
+            <div class="field">
+              <label for="extract-passphrase" data-i18n="extract.passphrase.label">Vault 口令文件</label>
+              <div class="path-row">
+                <input id="extract-passphrase" name="passphrase_file" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="extract.passphrase.placeholder" placeholder="Vault 口令文件的完整路径" aria-describedby="extract-passphrase-help">
+                <button type="button" class="btn secondary" data-browse="extract-passphrase" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+              </div>
+              <p class="help" id="extract-passphrase-help" data-i18n="extract.passphrase.help">Vault 的口令文件，不是口令本身；填写 Vault 时必填。</p>
+            </div>
+            <div class="field">
+              <label for="extract-password" data-i18n="extract.password.label">归档密码文件（可选）</label>
+              <div class="path-row">
+                <input id="extract-password" name="password_file" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="extract.password.placeholder" placeholder="归档密码文件的完整路径（可选）" aria-describedby="extract-password-help">
+                <button type="button" class="btn secondary" data-browse="extract-password" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+              </div>
+              <p class="help" id="extract-password-help" data-i18n="extract.password.help">仅用于加密的 zip / 7z / rar；不要与 Vault 口令文件混用。</p>
+            </div>
+            <div class="field">
+              <label for="extract-max" data-i18n="extract.max.label">最大解压量（可选）</label>
+              <input id="extract-max" name="max_output" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="extract.max.placeholder" placeholder="默认 8GiB；例如 1GiB、512M" aria-describedby="extract-max-help">
+              <p class="help" id="extract-max-help" data-i18n="extract.max.help">按各后端语义限制解压输出；不是时间或内存硬上限。</p>
+            </div>
+          </div>
+
+          <p class="note" data-i18n="extract.note">加密 ZIP/7z/RAR 需要“归档密码文件”；不支持 ZipCrypto、分卷、SFX 或自动递归；7z 不承诺抗资源消耗攻击。</p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary"><span class="spinner" aria-hidden="true" hidden></span><span class="btn-label" data-i18n="action.extract">打开并解压</span></button>
+            <button type="button" class="btn ghost" data-clear-form="extract-form"><span data-i18n="action.clear">清空</span></button>
+          </div>
+          <div class="status" data-status="extract" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <!-- ============================== 3. WinRAR bridge export ============================== -->
+      <section class="panel" id="panel-bridge" role="tabpanel" aria-labelledby="tab-bridge" data-panel="bridge" hidden>
+        <div class="panel-head">
+          <h1 data-i18n="bridge.heading">导出 WinRAR 便携副本</h1>
+          <p class="lead" data-i18n="bridge.lead">把目录或原生 .ctar 导出为 .portable.zip 和配套 .ctkey。每次导出都会生成新的随机 Bridge Key。</p>
+        </div>
+        <div class="callout warning" role="note">
+          <strong data-i18n="bridge.warn.title">这是独立的降级副本，不是与 .ctar 同等安全的存档。</strong>
+          <p data-i18n="bridge.warn.body">便携 ZIP 使用 WinZip AES-256 AE-2：每文件认证标签为 80-bit，PBKDF2-HMAC-SHA1 1000 轮；文件名、目录结构和大小明文可见。拿到 Bridge Key 的人即可解密内容；没有发送者认证，也没有强制到期或撤销。WinRAR 真机尚未验收。</p>
+        </div>
+        <form id="bridge-form" class="card form" data-action="export_portable" novalidate autocomplete="off">
+          <fieldset class="field radio-field">
+            <legend data-i18n="bridge.kind.legend">输入类型</legend>
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="input_kind" value="dir" checked><span data-i18n="bridge.kind.dir">文件夹</span></label>
+              <label class="radio"><input type="radio" name="input_kind" value="ctar"><span data-i18n="bridge.kind.ctar">原生 .ctar</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="bridge-input" id="bridge-input-label" data-i18n="bridge.input.dir.label">源文件夹</label>
+            <div class="path-row">
+              <input id="bridge-input" name="input" type="text" required autocomplete="off" spellcheck="false" data-default="cwd" data-i18n-placeholder="bridge.input.placeholder.dir" placeholder="源文件夹的完整路径" aria-describedby="bridge-input-help">
+              <button type="button" class="btn secondary" id="bridge-input-browse" data-browse="bridge-input" data-browse-kind="dir" data-browse-mode="dir"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="bridge-input-help" data-i18n="bridge.input.help">.ctar 输入需要 Vault 与 Vault 口令文件；目录输入不需要。</p>
+          </div>
+
+          <div class="field">
+            <label for="bridge-to" data-i18n="create.to.label">收件人公钥文件（可多个）</label>
+            <div class="stack-row">
+              <textarea id="bridge-to" name="to" rows="3" required autocomplete="off" spellcheck="false" data-i18n-placeholder="create.to.placeholder" placeholder="每行一个公钥文件路径" aria-describedby="bridge-to-help"></textarea>
+              <button type="button" class="btn secondary" data-browse="bridge-to" data-browse-kind="append" data-browse-mode="file"><span data-i18n="action.browseAdd">浏览并添加…</span></button>
+            </div>
+            <p class="help" id="bridge-to-help" data-i18n="bridge.to.help">目录输入和 .ctar 输入都需要至少一个收件人公钥文件。</p>
+          </div>
+
+          <div class="field" data-export-ctar hidden>
+            <label for="bridge-vault" data-i18n="key.vault.label">Vault 文件</label>
+            <div class="path-row">
+              <input id="bridge-vault" name="vault" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="key.vault.placeholder" placeholder="Vault 文件的完整路径" aria-describedby="bridge-vault-help">
+              <button type="button" class="btn secondary" data-browse="bridge-vault" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="bridge-vault-help" data-i18n="bridge.vault.help">仅 .ctar 输入需要；必须是能解开该归档的 Vault。</p>
+          </div>
+          <div class="field" data-export-ctar hidden>
+            <label for="bridge-passphrase" data-i18n="key.passphrase.label">Vault 口令文件</label>
+            <div class="path-row">
+              <input id="bridge-passphrase" name="passphrase_file" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="key.passphrase.placeholder" placeholder="Vault 口令文件的完整路径" aria-describedby="bridge-passphrase-help">
+              <button type="button" class="btn secondary" data-browse="bridge-passphrase" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="bridge-passphrase-help" data-i18n="bridge.passphrase.help">仅 .ctar 输入需要；图形界面不会在终端提示口令。</p>
+          </div>
+
+          <div class="field">
+            <label for="bridge-out" data-i18n="bridge.out.label">输出 .portable.zip 文件</label>
+            <div class="path-row">
+              <input id="bridge-out" name="out_zip" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="bridge.out.placeholder" placeholder="输出 .portable.zip 文件的完整路径" aria-describedby="bridge-out-help">
+              <button type="button" class="btn secondary" data-browse="bridge-out" data-browse-kind="save" data-browse-mode="dir" data-default-name="bridge.portable.zip"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="bridge-out-help" data-i18n="bridge.out.help">必须以 .zip 结尾；将在同一目录自动生成同 basename 的 .ctkey。两份文件不得已存在。</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary"><span class="spinner" aria-hidden="true" hidden></span><span class="btn-label" data-i18n="action.export">导出便携副本</span></button>
+            <button type="button" class="btn ghost" data-clear-form="bridge-form"><span data-i18n="action.clear">清空</span></button>
+          </div>
+          <div class="status" data-status="bridge" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <!-- ============================== 4. Bridge Key ============================== -->
+      <section class="panel" id="panel-key" role="tabpanel" aria-labelledby="tab-key" data-panel="key" hidden>
+        <div class="panel-head">
+          <h1 data-i18n="key.heading">Bridge Key / 兼容口令</h1>
+          <p class="lead" data-i18n="key.lead">用 Vault 解锁 .ctkey 并查看验证摘要。默认只验证，不显示密钥；只有点击“显示 Bridge Key…”并再次确认后，才会显示 64 位十六进制 Bridge Key。</p>
+        </div>
+        <form id="key-form" class="card form" data-action="unlock" novalidate autocomplete="off">
+          <div class="field">
+            <label for="key-ctkey" data-i18n="key.ctkey.label">.ctkey 胶囊文件</label>
+            <div class="path-row">
+              <input id="key-ctkey" name="ctkey" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="key.ctkey.placeholder" placeholder=".ctkey 胶囊文件的完整路径" aria-describedby="key-ctkey-help">
+              <button type="button" class="btn secondary" data-browse="key-ctkey" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="key-ctkey-help" data-i18n="key.ctkey.help">由便携导出生成；它不是归档，不能用于解压。</p>
+          </div>
+          <div class="field">
+            <label for="key-portable" data-i18n="key.portable.label">配套 .portable.zip（可选）</label>
+            <div class="path-row">
+              <input id="key-portable" name="portable" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="key.portable.placeholder" placeholder="配套 .portable.zip 的完整路径（可选）" aria-describedby="key-portable-help">
+              <button type="button" class="btn secondary" data-browse="key-portable" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="key-portable-help" data-i18n="key.portable.help">提供后核对 ZIP 布局和清单（只读）。</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="key-vault" data-i18n="key.vault.label">Vault 文件</label>
+              <div class="path-row">
+                <input id="key-vault" name="vault" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="key.vault.placeholder" placeholder="Vault 文件的完整路径" aria-describedby="key-vault-help">
+                <button type="button" class="btn secondary" data-browse="key-vault" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+              </div>
+              <p class="help" id="key-vault-help" data-i18n="key.vault.help">必须是能解开该 .ctkey 的本机 Vault。</p>
+            </div>
+            <div class="field">
+              <label for="key-passphrase" data-i18n="key.passphrase.label">Vault 口令文件</label>
+              <div class="path-row">
+                <input id="key-passphrase" name="passphrase_file" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="key.passphrase.placeholder" placeholder="Vault 口令文件的完整路径" aria-describedby="key-passphrase-help">
+                <button type="button" class="btn secondary" data-browse="key-passphrase" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+              </div>
+              <p class="help" id="key-passphrase-help" data-i18n="key.passphrase.help">在此图形界面中必填；它是 Vault 的口令文件，不是 Bridge Key。</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" data-unlock-op="verify"><span class="spinner" aria-hidden="true" hidden></span><span class="btn-label" data-i18n="action.verify">仅验证</span></button>
+            <button type="submit" class="btn danger" data-unlock-op="reveal"><span class="spinner" aria-hidden="true" hidden></span><span class="btn-label" data-i18n="action.reveal">显示 Bridge Key…</span></button>
+            <button type="button" class="btn ghost" data-clear-form="key-form"><span data-i18n="action.clear">清空</span></button>
+          </div>
+          <div class="status" data-status="key" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <section id="key-panel" class="key-panel card" hidden aria-labelledby="key-panel-title">
+          <h3 id="key-panel-title" data-i18n="key.panel.title">Bridge Key — 请妥善保存</h3>
+          <label for="key-value" data-i18n="key.label">Bridge Key（只读）</label>
+          <div class="path-row">
+            <input id="key-value" type="text" readonly autocomplete="off" spellcheck="false" class="key-field" aria-describedby="key-panel-note">
+            <button type="button" class="btn secondary" id="key-copy"><span data-i18n="action.copy">复制</span></button>
+            <button type="button" class="btn ghost" id="key-hide"><span data-i18n="action.hide">隐藏并清除</span></button>
+          </div>
+          <p class="help" id="key-panel-note" data-i18n="key.panel.note">密钥只在此标签页内存中显示；切换标签页、清空或离开页面即清除。复制后剪贴板由操作系统和其他应用共享，本程序不会自动清空剪贴板。</p>
+          <p id="key-copy-status" class="help copy-status" role="status" aria-live="polite" hidden></p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footer.native">默认 .ctar 使用 Cantong-S（A2-S）原生加密与认证。</p>
+      <p data-i18n="footer.portable">仅 .portable.zip 是兼容 WinRAR 的降级副本，受 WinZip AES-256 AE-2 与 Bridge Key 保护，安全性不等同于 .ctar。</p>
+      <p data-i18n="footer.proto">实验原型：未经外部安全审计，未在 UOS 真机上完成测试。界面仅通过本机回环地址提供服务，关闭服务请在此终端按 Ctrl+C。</p>
+      <p class="version"><span data-i18n="footer.versionPrefix">版本</span> <span id="version-text">—</span></p>
+    </footer>
+  </div>
+
+  <!-- Local file picker. No native <dialog> dependency; Esc and focus trapping are handled in app.js. -->
+  <div id="browser-modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="browser-title" tabindex="-1">
+      <div class="modal-head">
+        <h2 id="browser-title">选择文件</h2>
+        <button type="button" class="btn ghost close-btn" id="browser-close" data-i18n-aria-label="browse.closeAria" aria-label="关闭">×</button>
+      </div>
+      <div class="browser-path-row">
+        <label class="sr-only" for="browser-path" data-i18n="browse.path.label">当前路径</label>
+        <input id="browser-path" type="text" autocomplete="off" spellcheck="false">
+        <button type="button" class="btn secondary" id="browser-go"><span data-i18n="browse.go">前往</span></button>
+      </div>
+      <div class="browser-toolbar">
+        <button type="button" class="btn ghost small" id="browser-up"><span data-i18n="browse.up">上一级</span></button>
+        <div class="roots" id="browser-roots"></div>
+      </div>
+      <p id="browser-error" class="browser-error" role="alert" hidden></p>
+      <p id="browser-loading" class="help" role="status" aria-live="polite" hidden></p>
+      <ul id="browser-list" class="browser-list" data-i18n-aria-label="browse.listAria" aria-label="文件夹内容"></ul>
+      <p id="browser-empty" class="help" hidden data-i18n="browse.empty">此文件夹中没有可选择的项目。</p>
+      <p id="browser-truncated" class="help warning-text" hidden data-i18n="browse.truncated">条目过多，只显示前 2,000 项。请直接输入路径。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn primary" id="browser-select"><span data-i18n="browse.selectDir">选择此文件夹</span></button>
+        <button type="button" class="btn ghost" id="browser-cancel"><span data-i18n="browse.cancel">取消</span></button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

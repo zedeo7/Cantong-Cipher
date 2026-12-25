@@ -95,6 +95,13 @@ func sevenZipReadError(err error, havePassword bool) error {
 	if err == nil {
 		return nil
 	}
+	// The local sevenzip fork rejects LZMA/LZMA2 coder properties that declare
+	// a dictionary above its fixed cap before either decoder allocates it.
+	// Report that as a resource limit, not as a wrong password, even when the
+	// oversized coder sits behind an AES layer.
+	if errors.Is(err, sevenzip.ErrDictionaryTooLarge) {
+		return wrappedResource("7z 字典大小超过固定上限 %d 字节: %v", sevenzip.MaxDictionarySize, err)
+	}
 	var rp *sevenzip.ReadError
 	if errors.As(err, &rp) {
 		if rp.Encrypted {

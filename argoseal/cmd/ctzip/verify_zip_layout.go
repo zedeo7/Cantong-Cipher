@@ -25,6 +25,24 @@ const (
 	zipLocalDataDescriptorFlag = 0x0008
 )
 
+// maxEncryptedZIPMemberCompressedBytes is the fixed, per-member cap on the
+// compressed size declared by a ZIP central-directory entry. It is enforced
+// before CTZIP hands an archive to yeka/zip, whose default DeferAuth=false
+// buffered authentication copies the whole member's compressed ciphertext
+// into memory before checking the HMAC. CTZIP never enables DeferAuth. The cap
+// is independent of --max-output (which limits decoded content), and it is
+// not a cap on the total compressed size of an archive or on process memory.
+const maxEncryptedZIPMemberCompressedBytes uint64 = 256 << 20
+
+// checkZIPEntryCompressedSize rejects an over-limit declared compressed size
+// before yeka/zip opens (and therefore before it buffers) the member.
+func checkZIPEntryCompressedSize(name string, compressed uint64) error {
+	if compressed > maxEncryptedZIPMemberCompressedBytes {
+		return wrappedResource("ZIP 条目 %s 声明压缩大小 %d 字节，超过固定上限 %d 字节（认证前密文缓冲上限）", name, compressed, maxEncryptedZIPMemberCompressedBytes)
+	}
+	return nil
+}
+
 func zipReadAt(f *os.File, off int64, p []byte) error {
 	if off < 0 {
 		return io.ErrUnexpectedEOF
@@ -53,7 +71,9 @@ func zipReadAt(f *os.File, off int64, p []byte) error {
 //     consistent and ends at the exact end of file (no trailing bytes).
 //
 // It does not decrypt data; verifyPortableZIP performs password/HMAC/SHA-256
-// checks separately. A mismatch here is a format/profile failure (exit 4).
+// checks separately. A layout mismatch here is a format/profile failure
+// (exit 4); a declared compressed size over the fixed per-member cap is a
+// resource-limit failure (exit 7).
 func validatePortableZIPLayout(zipPath string) error {
 	cr, err := stdzip.OpenReader(zipPath)
 	if err != nil {
@@ -72,6 +92,16 @@ func validatePortableZIPLayout(zipPath string) error {
 	size := fi.Size()
 	if size < zipEOCDLength {
 		return wrappedFormat("便携 ZIP 过短，缺少中央目录结尾")
+	}
+
+	// verifyPortableZIP calls this function before it opens the archive with
+	// yeka/zip. Enforce the declared compressed-size cap here, while only the
+	// standard library's central-directory view is in hand, so an over-limit
+	// member can never reach yeka's buffered authentication reader.
+	for _, cf := range cr.File {
+		if err := checkZIPEntryCompressedSize(cf.Name, cf.CompressedSize64); err != nil {
+			return err
+		}
 	}
 
 	var pos int64

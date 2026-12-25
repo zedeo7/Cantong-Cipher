@@ -1,0 +1,1 @@
+CTK1 OK: A2-S authenticated; portable ZIP local/central/EOCD layout valid and encrypted members match manifest (18 entries: 9 files, 9 dirs, 2315 file bytes)
