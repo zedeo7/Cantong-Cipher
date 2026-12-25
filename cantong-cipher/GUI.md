@@ -4,6 +4,18 @@
 > 本文件只记录本次 GUI 新增内容。P0 的格式、staging、退出码和 CLI 行为见 `CTZIP-P0-IMPLEMENTATION.md`，安全模型仍以
 > `design/CTZIP-DESIGN.md` 为准：**默认 `.ctar` = Cantong-S（A2-S）原生安全归档；`.portable.zip` 只是兼容 WinRAR 的降级副本。**
 
+## 实际渲染截图
+
+以下不是设计 mockup：由 `ctzip gui --no-open --lang zh` / `--lang en` 启动本地回环服务后，用无头 Chrome 实际渲染首屏（Secure archive 工作区）并截图。仅验证了首屏静态渲染；没有覆盖全部标签页、模态框、键盘/焦点与剪贴板交互。
+
+**中文（默认）**
+
+![CTZIP 中文界面首屏](screenshots/gui-zh.png)
+
+**English**
+
+![CTZIP English UI first screen](screenshots/gui-en.png)
+
 ## 0. 交付摘要
 
 | 项目 | 结果 |
