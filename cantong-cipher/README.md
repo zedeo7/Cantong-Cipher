@@ -44,7 +44,15 @@ cantong unpack -i docs.ctar -o DIR.restored --vault me.avlt --passphrase-file pa
 - **界面**：4 个工作区——安全归档（目录 + 多收件人公钥 + quick/balanced/max → `.ctar`）、打开与解压（`.ctar` 用 Vault/口令；第三方 `.zip/.tar/.7z/.rar` 可选密码文件）、WinRAR 便携导出（目录或已认证 `.ctar` → `.portable.zip` + `.ctkey`）、Bridge Key（验证或显式 reveal）；**中文 | English** 实时切换、默认中文、记住语言偏好，表单状态不因切换丢失；内置路径浏览模态框；警告/状态/错误文案双语；[中文首屏](screenshots/gui-zh.png) / [English first screen](screenshots/gui-en.png) 已由无头 Chrome 实际渲染（仅首屏，完整交互验收未做）。
 - **安全设计**：仅回环监听 + Host/Origin/Sec-Fetch 校验；每会话 32B CSPRNG token（`X-CTZIP-Token`、常量时间比较，URL fragment 传递且 JS `history.replaceState` 清掉）；精确 CSP（无内联/无 eval/无外部资源）；请求体 128 KiB 上限与 JSON 字段严格校验；action 白名单（pack/extract/export_portable/unlock）及单操作互斥；无 shell；浏览路径拒绝 `..`/控制字符/相对路径/符号链接；默认/verify-only 不返回 key，只有显式 Reveal 且前端二次确认后才在受保护字段显示 64-hex；不清进 localStorage/console/URL；密钥 DOM 在切换/隐藏/编辑/`pagehide` 时清空。GUI 强制要求 Vault `passphrase_file` 以避免 HTTP 请求卡在终端口令提示。
 - **资源加固（部分缓解）**：7z 本地 fork 对 LZMA1/LZMA2 字典各加 **64 MiB/coder 硬上限**（超过 exit 7；AES KDF exponent 上游已有 24 上限）；AES ZIP 对单个成员声明压缩大小加 **256 MiB 上限**（超过 exit 7，不提交）。真实测试 `LZMA2:96m`/`LZMA:66m` 拒绝、64 MiB 边界通过、AES ZIP 超限与谎报大小拒绝。未关闭的风险：7z 的 PPMd/其他 codec、头解析、多 coder/folder 聚合内存、solid CPU/KDF 总次数无归档级硬上限；AES ZIP 仍整段缓冲，256 MiB 只是单成员上界，无全归档/进程内存上限。
-- **复核**：[CTZIP GUI 实现记录](GUI.md) · [资源加固报告](CTZIP-HARDENING.md) · [P1 独立复核](CTZIP-GUI-REVIEW.md)。复核结果：**0 Blocker / 0 High**；新增 2 个 Low（自动打开浏览器时 token 短暂出现在子进程 argv；vendor 再生成多两份文档）；P0 的 M-2/M-3 降为**部分缓解**但仍为 Medium。**真实浏览器手工验收/截图未做**（本机 headless Chrome 崩溃）；UOS/Linux 真机、WinRAR GUI/7.13+、fuzz、外部审计仍未做。当前仍仅作为内部实验原型。
+- **复核**：[CTZIP GUI 实现记录](GUI.md) · [资源加固报告](CTZIP-HARDENING.md) · [P1 独立复核](CTZIP-GUI-REVIEW.md)。复核结果：**0 Blocker / 0 High**；新增 2 个 Low（自动打开浏览器时 token 短暂出现在子进程 argv；vendor 再生成多两份文档）；P0 的 M-2/M-3 降为**部分缓解**但仍为 Medium。**已用无头 Chrome 实际渲染中/英首屏截图**；真实浏览器中的模态框/焦点/剪贴板/多标签完整人工验收未做；UOS/Linux 真机、WinRAR GUI/7.13+、fuzz、外部审计仍未做。当前仍仅作为内部实验原型。
+
+## CTZIP P2：Windows 桌面可执行与发行包（2026-12-26 后续）
+
+- **`CTZIP.exe`**（`0.3.0-desktop`）：单文件 Windows x64 **GUI-subsystem** 可执行（PE Subsystem=2，无控制台窗）。双击直接启动图形界面，无需终端、无需先运行 `ctzip gui`。
+- 同一进程内嵌全部后端与原有回环 GUI 服务（不另起 ctzip 子进程）；用系统已安装的 **Edge/Chrome `--app` 应用窗口**显示界面（无地址栏/标签栏），并把桌面标记 `?desktop=1` 传给前端，使页脚显示“关闭窗口即退出”。**不是 WebView2/CEF 原生嵌入**；找不到浏览器/启动失败时回退默认浏览器并弹双语提示；关闭窗口后等浏览器进程退出、Shutdown 本地服务、清理唯一临时 profile。可选 `--lang zh|en`；`--help`/`--version` 以只读对话框显示；不接收位置参数/非回环监听。
+- **发行**：[CTZIP-0.3.0-windows-x64.zip](release/CTZIP-0.3.0-windows-x64.zip)（`CTZIP.exe`、`cli/ctzip.exe`、QUICKSTART、LICENSE、SHA256SUMS）；Windows 大小写不敏感，所以 CLI 放 `cli\ctzip.exe` 子目录。图标为自绘 6 档 ICO（16–256，深青底 + 白色开口 C/压缩条）+ manifest（PerMonitorV2/asInvoker）并已嵌入。
+- **验证**：无 tag 全仓 Go 测试/vet 通过；`-tags ctzip_desktop` 桌面测试/vet 通过；PE 解析确认桌面 subsystem=2、CLI=3；重建哈希与发布一致；发行 ZIP 成员/哈希/无临时密钥核对通过。独立复核 [CTZIP-DESKTOP-REVIEW.md](CTZIP-DESKTOP-REVIEW.md)：**0 Blocker / 0 High / 0 Medium**，1 个非阻断 Low（`?desktop=1` 仅显示标志，手工给 CLI URL 加上会误显桌面页脚）、2 Info；Job Object 仅杀本次浏览器子进程（已用 overlay 探针验证），在 `cmd.Start` 后才分配属于 best-effort。
+- **本沙箱限制**：真实 Edge/Chrome GUI 进程约 2 秒即崩溃（直接启动浏览器同样，0x80000003/0xffff7001），但 `CTZIP.exe` 曾被验证启到 Edge 应用窗口、回环监听、关闭后 CTZIP 退出/profile 清理；**普通 Windows 上持续加载后的完整交互/关闭/长操作/回退人工验收仍未做**。未代码签名（SmartScreen 可能提示未知发布者）、无安装器/自动更新/托盘/文件关联/单实例；依赖系统 Edge/Chrome；token 仍在浏览器 argv 中。Windows 桌面版只是包装，UOS/Linux 仍用 `ctzip gui` 浏览器模式（未真机）。文档：[DESKTOP.md](DESKTOP.md)。
 
 ## 当前结论（一句话版）
 

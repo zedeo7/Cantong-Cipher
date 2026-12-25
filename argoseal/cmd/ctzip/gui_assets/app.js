@@ -116,6 +116,7 @@
       'footer.native': '默认 .ctar 使用 Cantong-S（A2-S）原生加密与认证。',
       'footer.portable': '仅 .portable.zip 是兼容 WinRAR 的降级副本，受 WinZip AES-256 AE-2 与 Bridge Key 保护，安全性不等同于 .ctar。',
       'footer.proto': '实验原型：未经外部安全审计，未在 UOS 真机上完成测试。界面仅通过本机回环地址提供服务，关闭服务请在此终端按 Ctrl+C。',
+      'footer.protoDesktop': '实验原型：未经外部安全审计，未在 UOS 真机上完成测试。界面仅通过本机回环地址提供服务，关闭窗口即退出。',
       'footer.versionPrefix': '版本',
       'browse.title.file': '选择文件',
       'browse.title.dir': '选择文件夹',
@@ -267,6 +268,7 @@
       'footer.native': 'Native .ctar uses Cantong-S (A2-S) encryption and authentication.',
       'footer.portable': 'Only .portable.zip is a WinRAR-compatible downgraded copy protected by WinZip AES-256 AE-2 and a Bridge Key; it is not as secure as .ctar.',
       'footer.proto': 'Experimental prototype: not externally security-audited and not tested on real UOS hardware. The UI is served on the loopback interface only; press Ctrl+C in the terminal to stop it.',
+      'footer.protoDesktop': 'Experimental prototype: not externally security-audited and not tested on real UOS hardware. The UI is served on the loopback interface only; close this window to exit.',
       'footer.versionPrefix': 'Version',
       'browse.title.file': 'Choose a file',
       'browse.title.dir': 'Choose a folder',
@@ -325,6 +327,7 @@
 
   var state = {
     token: null,
+    desktop: false,
     lang: 'zh',
     hasStoredLang: false,
     info: null,
@@ -398,6 +401,10 @@
     var i;
     var nodes = document.querySelectorAll('[data-i18n]');
     for (i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    if (state.desktop) {
+      var footerProto = document.querySelector('[data-i18n="footer.proto"]');
+      if (footerProto) footerProto.textContent = t('footer.protoDesktop');
+    }
     nodes = document.querySelectorAll('[data-i18n-placeholder]');
     for (i = 0; i < nodes.length; i++) nodes[i].setAttribute('placeholder', t(nodes[i].getAttribute('data-i18n-placeholder')));
     nodes = document.querySelectorAll('[data-i18n-aria-label]');
@@ -1267,6 +1274,10 @@
 
   function init() {
     bindEvents();
+    var desktopQuery = null;
+    try { desktopQuery = new URLSearchParams(window.location.search).get('desktop'); } catch (err3) { desktopQuery = null; }
+    state.desktop = desktopQuery === '1';
+    if (state.desktop) document.documentElement.setAttribute('data-desktop', '1');
     var stored = null;
     try { stored = window.localStorage.getItem('ctzip.lang'); } catch (err) { stored = null; }
     if (stored === 'zh' || stored === 'en') { state.lang = stored; state.hasStoredLang = true; }

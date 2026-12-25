@@ -1,0 +1,242 @@
+{
+  "pe": {
+    "CTZIP.exe": {
+      "bytes": 10550784,
+      "sha256": "2ff4defe2c17c0237eec3f8c01784e43eeae8cd449189590a876d0e6d980303d",
+      "machine": "0x8664",
+      "optional_magic": "0x20b",
+      "subsystem": 2,
+      "section_count": 9,
+      "resource_dir": {
+        "rva": 44478464,
+        "size": 32776
+      },
+      "resource_tree": {
+        "offset": 10517504,
+        "size": 32776,
+        "top_level_named": 0,
+        "top_level_ids": 3,
+        "top_level_ids_or_names": [
+          3,
+          14,
+          24
+        ]
+      },
+      "rsrc_section": {
+        "name": ".rsrc",
+        "vsize": 32776,
+        "va": 44478464,
+        "rsize": 33280,
+        "roff": 10517504
+      },
+      "manifest_tokens": {
+        "PerMonitorV2": true,
+        "asInvoker": true,
+        "longPathAware": true
+      },
+      "source_ico_frames": 6,
+      "source_ico_frame_sizes": [
+        {
+          "width": 16,
+          "height": 16,
+          "bpp": 32,
+          "size": 751
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "bpp": 32,
+          "size": 1667
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "bpp": 32,
+          "size": 2676
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "bpp": 32,
+          "size": 3655
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "bpp": 32,
+          "size": 7741
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bpp": 32,
+          "size": 14510
+        }
+      ],
+      "source_ico_png_payloads_fully_present_in_pe": 6,
+      "source_ico_png_payloads_fully_present_in_rsrc_or_pe": 6
+    },
+    "ctzip-windows-amd64.exe": {
+      "bytes": 10500608,
+      "sha256": "3f5bf95ff2b114f7f4aedc9de7838891de107ea25c34105df4382c8edf4ea2c8",
+      "machine": "0x8664",
+      "optional_magic": "0x20b",
+      "subsystem": 3,
+      "section_count": 9,
+      "resource_dir": {
+        "rva": 44433408,
+        "size": 32776
+      },
+      "resource_tree": {
+        "offset": 10467328,
+        "size": 32776,
+        "top_level_named": 0,
+        "top_level_ids": 3,
+        "top_level_ids_or_names": [
+          3,
+          14,
+          24
+        ]
+      },
+      "rsrc_section": {
+        "name": ".rsrc",
+        "vsize": 32776,
+        "va": 44433408,
+        "rsize": 33280,
+        "roff": 10467328
+      },
+      "manifest_tokens": {
+        "PerMonitorV2": true,
+        "asInvoker": true,
+        "longPathAware": true
+      },
+      "source_ico_frames": 6,
+      "source_ico_frame_sizes": [
+        {
+          "width": 16,
+          "height": 16,
+          "bpp": 32,
+          "size": 751
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "bpp": 32,
+          "size": 1667
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "bpp": 32,
+          "size": 2676
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "bpp": 32,
+          "size": 3655
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "bpp": 32,
+          "size": 7741
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bpp": 32,
+          "size": 14510
+        }
+      ],
+      "source_ico_png_payloads_fully_present_in_pe": 6,
+      "source_ico_png_payloads_fully_present_in_rsrc_or_pe": 6
+    }
+  },
+  "icon_source_sha256": "0b7236466fdbd699f0fc58f6b9511e8deeea299e33dbffbc189bff01197b22ee",
+  "syso_sha256": "dce17119eb472a8e821f3f957fffbdd076ba7886ef33bef12e5600f6d93ecae3",
+  "zip": {
+    "sha256": "4d50c1e7fc8f3976a9166cccbf1d71c58a2aab94c41d796d9e2d52a3ef384367",
+    "bytes": 8714612,
+    "testzip_bad_member": null,
+    "members": [
+      {
+        "name": "CTZIP.exe",
+        "bytes": 10550784,
+        "compressed": 4365112,
+        "crc32": "0x6ddc02b8"
+      },
+      {
+        "name": "cli/ctzip.exe",
+        "bytes": 10500608,
+        "compressed": 4342677,
+        "crc32": "0xaa1eb8a4"
+      },
+      {
+        "name": "QUICKSTART.txt",
+        "bytes": 3655,
+        "compressed": 2134,
+        "crc32": "0xc7b41192"
+      },
+      {
+        "name": "LICENSE",
+        "bytes": 11358,
+        "compressed": 3950,
+        "crc32": "0x86e2b4b4"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 311,
+        "compressed": 223,
+        "crc32": "0xe6708ad3"
+      }
+    ],
+    "duplicate_names": 0,
+    "unsafe_or_unwanted_names": [],
+    "content_checks": {
+      "CTZIP.exe": {
+        "matches_bin": true,
+        "sha256": "2ff4defe2c17c0237eec3f8c01784e43eeae8cd449189590a876d0e6d980303d"
+      },
+      "cli/ctzip.exe": {
+        "matches_bin": true,
+        "sha256": "3f5bf95ff2b114f7f4aedc9de7838891de107ea25c34105df4382c8edf4ea2c8"
+      },
+      "QUICKSTART.txt": {
+        "sha256": "04f153599a94ffbbb2acb4c8a2f90028fce835fece810a2f2bc8c209f2c57ff7",
+        "bytes": 3655
+      },
+      "LICENSE": {
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358
+      },
+      "SHA256SUMS.txt": {
+        "text": "2ff4defe2c17c0237eec3f8c01784e43eeae8cd449189590a876d0e6d980303d  CTZIP.exe\n3f5bf95ff2b114f7f4aedc9de7838891de107ea25c34105df4382c8edf4ea2c8  cli/ctzip.exe\n04f153599a94ffbbb2acb4c8a2f90028fce835fece810a2f2bc8c209f2c57ff7  QUICKSTART.txt\ncfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE\n"
+      }
+    },
+    "secret_marker_hits": {
+      "fixture_bridge_key": false,
+      "fixture_vault_pass": false,
+      "review_throwaway": false,
+      "pem_private_key": false,
+      "ctzip_taskkey": true,
+      "vault_ext": false
+    },
+    "sums_entries_match": {
+      "CTZIP.exe": true,
+      "cli/ctzip.exe": true,
+      "QUICKSTART.txt": true,
+      "LICENSE": true
+    },
+    "sums_parsed_names": [
+      "CTZIP.exe",
+      "LICENSE",
+      "QUICKSTART.txt",
+      "cli/ctzip.exe"
+    ],
+    "quickstart_mentions": {
+      "untrusted_warning_or_signature": true,
+      "portable_downgrade": true
+    }
+  }
+}

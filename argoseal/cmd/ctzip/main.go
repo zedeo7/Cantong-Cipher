@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"io"
 	"math"
-	"os"
 	"strconv"
 	"strings"
 
@@ -16,7 +15,7 @@ import (
 	"argoseal/internal/cantong"
 )
 
-const ctzipVersion = "0.2.0-gui"
+const ctzipVersion = "0.3.0-desktop"
 
 const (
 	exitOK       = 0
@@ -60,8 +59,6 @@ func authErr(format string, a ...interface{}) error {
 func formatErr(format string, a ...interface{}) error {
 	return &cliError{code: exitFormat, kind: "格式错误", msg: fmt.Sprintf(format, a...)}
 }
-
-func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
 
 func run(args []string, stdout, stderr io.Writer) (code int) {
 	defer func() {
