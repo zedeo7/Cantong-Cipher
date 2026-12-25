@@ -1,0 +1,590 @@
+{
+  "rc2": [
+    {
+      "tag": "p2_h0_cadical195",
+      "solver": "cadical195",
+      "wcnf": "layered_H0.wcnf",
+      "adapt": false,
+      "minz": false,
+      "trim": 0,
+      "status": "KILLED_BY_LAUNCHER",
+      "lb": 8,
+      "iterations": 8,
+      "wall_s": 0.02,
+      "timer_fired": false,
+      "n_cores_recorded": 8,
+      "first_core_t": 0.06,
+      "last_core_t": 299.78,
+      "max_core_len": 512,
+      "lb_at_last_core": 8,
+      "last_tick_t": 299.76,
+      "last_tick_lb": 7,
+      "optimum": null,
+      "sum_bit": null,
+      "x_hex": null,
+      "lb_trajectory": [
+        [
+          1,
+          0.06
+        ],
+        [
+          2,
+          0.07
+        ],
+        [
+          3,
+          0.25
+        ],
+        [
+          4,
+          2.72
+        ],
+        [
+          5,
+          9.11
+        ],
+        [
+          6,
+          30.63
+        ],
+        [
+          7,
+          78.43
+        ],
+        [
+          8,
+          299.78
+        ]
+      ]
+    },
+    {
+      "tag": "p2_h0_g3_adapt",
+      "solver": "g3",
+      "wcnf": "layered_H0.wcnf",
+      "adapt": true,
+      "minz": false,
+      "trim": 0,
+      "status": "INTERRUPTED",
+      "lb": 6,
+      "iterations": 6,
+      "wall_s": 300.14,
+      "timer_fired": true,
+      "n_cores_recorded": 6,
+      "first_core_t": 0.05,
+      "last_core_t": 47.95,
+      "max_core_len": 512,
+      "lb_at_last_core": 6,
+      "last_tick_t": 300.06,
+      "last_tick_lb": 6,
+      "optimum": null,
+      "sum_bit": null,
+      "x_hex": null,
+      "lb_trajectory": [
+        [
+          1,
+          0.05
+        ],
+        [
+          2,
+          0.05
+        ],
+        [
+          3,
+          0.16
+        ],
+        [
+          4,
+          1.9
+        ],
+        [
+          5,
+          8.39
+        ],
+        [
+          6,
+          47.95
+        ]
+      ]
+    },
+    {
+      "tag": "p2_h1e_cadical195",
+      "solver": "cadical195",
+      "wcnf": "layered_H1E.wcnf",
+      "adapt": false,
+      "minz": false,
+      "trim": 0,
+      "status": "KILLED_BY_LAUNCHER",
+      "lb": 17,
+      "iterations": 17,
+      "wall_s": 307.1,
+      "timer_fired": true,
+      "n_cores_recorded": 17,
+      "first_core_t": 0.15,
+      "last_core_t": 307.13,
+      "max_core_len": 512,
+      "lb_at_last_core": 17,
+      "last_tick_t": 307.13,
+      "last_tick_lb": 16,
+      "optimum": null,
+      "sum_bit": null,
+      "x_hex": null,
+      "lb_trajectory": [
+        [
+          1,
+          0.15
+        ],
+        [
+          2,
+          0.17
+        ],
+        [
+          3,
+          0.17
+        ],
+        [
+          4,
+          0.19
+        ],
+        [
+          5,
+          0.23
+        ],
+        [
+          6,
+          0.33
+        ],
+        [
+          7,
+          0.54
+        ],
+        [
+          8,
+          1.63
+        ],
+        [
+          9,
+          2.14
+        ],
+        [
+          10,
+          2.96
+        ],
+        [
+          11,
+          4.04
+        ],
+        [
+          12,
+          7.22
+        ],
+        [
+          13,
+          13.78
+        ],
+        [
+          14,
+          24.11
+        ],
+        [
+          15,
+          47.58
+        ],
+        [
+          16,
+          116.45
+        ],
+        [
+          17,
+          307.13
+        ]
+      ]
+    },
+    {
+      "tag": "p2_h1e_g3",
+      "solver": "g3",
+      "wcnf": "layered_H1E.wcnf",
+      "adapt": false,
+      "minz": false,
+      "trim": 0,
+      "status": "INTERRUPTED",
+      "lb": 15,
+      "iterations": 15,
+      "wall_s": 302.22,
+      "timer_fired": true,
+      "n_cores_recorded": 15,
+      "first_core_t": 0.12,
+      "last_core_t": 296.13,
+      "max_core_len": 512,
+      "lb_at_last_core": 15,
+      "last_tick_t": 300.13,
+      "last_tick_lb": 15,
+      "optimum": null,
+      "sum_bit": null,
+      "x_hex": null,
+      "lb_trajectory": [
+        [
+          1,
+          0.12
+        ],
+        [
+          2,
+          0.13
+        ],
+        [
+          3,
+          0.14
+        ],
+        [
+          4,
+          0.14
+        ],
+        [
+          5,
+          0.17
+        ],
+        [
+          6,
+          0.21
+        ],
+        [
+          7,
+          0.31
+        ],
+        [
+          8,
+          0.55
+        ],
+        [
+          9,
+          1.19
+        ],
+        [
+          10,
+          2.11
+        ],
+        [
+          11,
+          4.04
+        ],
+        [
+          12,
+          9.08
+        ],
+        [
+          13,
+          26.89
+        ],
+        [
+          14,
+          78.88
+        ],
+        [
+          15,
+          296.13
+        ]
+      ]
+    },
+    {
+      "tag": "p2_h1e_g3_adapt",
+      "solver": "g3",
+      "wcnf": "layered_H1E.wcnf",
+      "adapt": true,
+      "minz": false,
+      "trim": 0,
+      "status": "INTERRUPTED",
+      "lb": 15,
+      "iterations": 15,
+      "wall_s": 300.4,
+      "timer_fired": true,
+      "n_cores_recorded": 15,
+      "first_core_t": 0.12,
+      "last_core_t": 246.22,
+      "max_core_len": 512,
+      "lb_at_last_core": 15,
+      "last_tick_t": 300.13,
+      "last_tick_lb": 15,
+      "optimum": null,
+      "sum_bit": null,
+      "x_hex": null,
+      "lb_trajectory": [
+        [
+          1,
+          0.12
+        ],
+        [
+          2,
+          0.13
+        ],
+        [
+          3,
+          0.14
+        ],
+        [
+          4,
+          0.15
+        ],
+        [
+          5,
+          0.18
+        ],
+        [
+          6,
+          0.22
+        ],
+        [
+          7,
+          0.33
+        ],
+        [
+          8,
+          0.57
+        ],
+        [
+          9,
+          1.11
+        ],
+        [
+          10,
+          2.61
+        ],
+        [
+          11,
+          5.98
+        ],
+        [
+          12,
+          13.53
+        ],
+        [
+          13,
+          34.07
+        ],
+        [
+          14,
+          111.15
+        ],
+        [
+          15,
+          246.22
+        ]
+      ]
+    },
+    {
+      "tag": "p2_h1e_g3_trim1",
+      "solver": "g3",
+      "wcnf": "layered_H1E.wcnf",
+      "adapt": false,
+      "minz": false,
+      "trim": 1,
+      "status": "INTERRUPTED",
+      "lb": 14,
+      "iterations": 14,
+      "wall_s": 300.46,
+      "timer_fired": true,
+      "n_cores_recorded": 14,
+      "first_core_t": 0.12,
+      "last_core_t": 182.99,
+      "max_core_len": 512,
+      "lb_at_last_core": 14,
+      "last_tick_t": 300.13,
+      "last_tick_lb": 14,
+      "optimum": null,
+      "sum_bit": null,
+      "x_hex": null,
+      "lb_trajectory": [
+        [
+          1,
+          0.12
+        ],
+        [
+          2,
+          0.14
+        ],
+        [
+          3,
+          0.14
+        ],
+        [
+          4,
+          0.15
+        ],
+        [
+          5,
+          0.17
+        ],
+        [
+          6,
+          0.21
+        ],
+        [
+          7,
+          0.32
+        ],
+        [
+          8,
+          0.73
+        ],
+        [
+          9,
+          1.39
+        ],
+        [
+          10,
+          2.95
+        ],
+        [
+          11,
+          6.81
+        ],
+        [
+          12,
+          16.93
+        ],
+        [
+          13,
+          55.89
+        ],
+        [
+          14,
+          182.99
+        ]
+      ]
+    },
+    {
+      "tag": "p2_h1e_g42_adapt_minz",
+      "solver": "glucose42",
+      "wcnf": "layered_H1E.wcnf",
+      "adapt": true,
+      "minz": true,
+      "trim": 0,
+      "status": "KILLED_BY_LAUNCHER",
+      "lb": 10,
+      "iterations": 10,
+      "wall_s": 0.05,
+      "timer_fired": false,
+      "n_cores_recorded": 10,
+      "first_core_t": 0.77,
+      "last_core_t": 81.37,
+      "max_core_len": 512,
+      "lb_at_last_core": 10,
+      "last_tick_t": 108.19,
+      "last_tick_lb": 10,
+      "optimum": null,
+      "sum_bit": null,
+      "x_hex": null,
+      "lb_trajectory": [
+        [
+          1,
+          0.77
+        ],
+        [
+          2,
+          4.01
+        ],
+        [
+          3,
+          4.24
+        ],
+        [
+          4,
+          4.38
+        ],
+        [
+          5,
+          4.42
+        ],
+        [
+          6,
+          4.74
+        ],
+        [
+          7,
+          5.7
+        ],
+        [
+          8,
+          9.8
+        ],
+        [
+          9,
+          73.89
+        ],
+        [
+          10,
+          81.37
+        ]
+      ]
+    },
+    {
+      "tag": "p2_flate_g3_adapt",
+      "solver": "g3",
+      "wcnf": "flat_D0E.wcnf",
+      "adapt": true,
+      "minz": false,
+      "trim": 0,
+      "status": "INTERRUPTED",
+      "lb": 4,
+      "iterations": 4,
+      "wall_s": 300.43,
+      "timer_fired": true,
+      "n_cores_recorded": 4,
+      "first_core_t": 0.42,
+      "last_core_t": 28.62,
+      "max_core_len": 478,
+      "lb_at_last_core": 4,
+      "last_tick_t": 300.39,
+      "last_tick_lb": 4,
+      "optimum": null,
+      "sum_bit": null,
+      "x_hex": null,
+      "lb_trajectory": [
+        [
+          1,
+          0.42
+        ],
+        [
+          2,
+          0.42
+        ],
+        [
+          3,
+          1.55
+        ],
+        [
+          4,
+          28.62
+        ]
+      ]
+    }
+  ],
+  "decision": [
+    {
+      "tag": "p2_dec_h1e_k30_cadical195",
+      "solver": "cadical195",
+      "cnf": "layered_H1E_K30.cnf",
+      "status": "KILLED_BY_LAUNCHER",
+      "wall_s": 1.15,
+      "solver_time_s": null,
+      "sum_bit": null,
+      "wt_x": null,
+      "wt_y": null,
+      "x_hex": null,
+      "with_proof": true,
+      "proof_bytes": null
+    },
+    {
+      "tag": "p2_dec_h1e_k30_g3",
+      "solver": "g3",
+      "cnf": "layered_H1E_K30.cnf",
+      "status": "TIMEOUT",
+      "wall_s": 301.54,
+      "solver_time_s": 301.52,
+      "sum_bit": null,
+      "wt_x": null,
+      "wt_y": null,
+      "x_hex": null,
+      "with_proof": false,
+      "proof_bytes": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "tag": "layered_H0E",
+  "variant": "H0E",
+  "created": "2026-12-26T00:09:48",
+  "builder": "review/g3/g36_maxsat/build_wcnf.py",
+  "encoding": "4-layer local M^T circuit",
+  "nv": 10672,
+  "n_hard": 36352,
+  "n_soft": 1024,
+  "top": 1025,
+  "counts": {
+    "xor_eq": 1537,
+    "xor_gates": 8319,
+    "even_parity": true
+  },
+  "soft_meaning": "1024 unit soft clauses on NEGATED bit literals [-(bit)], weight 1: layer0 bits (x) and layer3 bits (sigma^-1(y)) (FLAT: x bits then y bits). A soft clause is unsatisfied iff the bit is 1, so MaxSAT cost = wt_bit(x)+wt_bit(Lambda x).",
+  "wlog": "OR_k b[0][0][k]  (x_byte0 != 0), justified by G3.3_BIT 1.1 cyclic-axis symmetry",
+  "strong_redundancies": false,
+  "even_parity_constraint": true,
+  "soft_lits_sha256": "34b245727db4d992d1a7e2f3748d42b0dee63b8c18d60dbd539d559b6db416b5",
+  "wcnf_sha256": "414dc92a2fe350812e11ce2e55b847e82455121e61286a73fc6272df50942e00",
+  "file_bytes": 751794,
+  "build_seconds": 0.29
+}

@@ -1,0 +1,176 @@
+{
+  "xor_equations_vs_spec": {
+    "pass": true,
+    "equations_per_input": 1536,
+    "inputs": 31,
+    "evaluated": 47616
+  },
+  "xor2_gate_truth_table": {
+    "pass": true,
+    "clauses": 4
+  },
+  "tseitin_backend": {
+    "pass": true,
+    "nxor_native": 0,
+    "nxor_eqs": 1536,
+    "nxor2_gates": 7296,
+    "nvars": 171774,
+    "nclauses": 280752
+  },
+  "lambda_columns": {
+    "distinct_weights": [
+      103,
+      127,
+      195,
+      255
+    ],
+    "all_odd": true,
+    "consequence": "wt(Lambda x) == wt(x) mod 2; total endpoint weight is even"
+  },
+  "two_SPEC_impls_agree_random30_plus_witness": {
+    "agree": 31,
+    "n": 31,
+    "pass": true
+  },
+  "w2a_manifest": {
+    "n_jobs": 24,
+    "counts": {
+      "SAT": 0,
+      "UNSAT": 24,
+      "UNKNOWN": 0,
+      "NO_JSON": 0
+    },
+    "cubes_exact_24_expected": true,
+    "cubes": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "all_results_UNSAT": true,
+    "proof_sha256_all_match": true,
+    "bad": []
+  },
+  "other_result_jsons": {
+    "unexpected": [
+      "jobs_w1_w0.json",
+      "jobs_w2a_proofs.json",
+      "jobs_w2b_s.json"
+    ],
+    "s_ge_4_results": []
+  },
+  "coverage": {
+    "K31_w0_1to8_s_1to31_total": 248,
+    "covered": 24,
+    "uncovered": 224,
+    "percent_uncovered": 90.32,
+    "K30_w0_1to8_s_1to30_total": 240,
+    "covered_K30": 24,
+    "uncovered_K30": 216,
+    "percent_uncovered_K30": 90.0,
+    "note": "w2a covers only x byte-weight s=1..3 with w0=1..8; s>=4 (and, for K=31 without parity, s=31) is not run."
+  },
+  "K31_vs_K30": {
+    "equivalent_semantically_via_parity": true,
+    "explicit_parity_clause_in_w2a_cnf": false,
+    "atmost_bound_in_w2a_cnf": 31
+  },
+  "files_used": [
+    "g36_model.py",
+    "w2a_manifest.json",
+    "w2a_rupcheck_manifest.json (when present)"
+  ],
+  "all_pass": true
+}

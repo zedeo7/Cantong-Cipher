@@ -1,0 +1,18 @@
+{
+  "cnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\argoseal\\review\\g3\\g37_sat\\checker_selftest\\known_baseup.cnf",
+  "proof": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\argoseal\\review\\g3\\g37_sat\\checker_selftest\\known_baseup.drup",
+  "proof_file": "known_baseup.drup",
+  "nvars": 172024,
+  "base_clauses": 281137,
+  "base_ok": false,
+  "base_unsat_by_unit_propagation": true,
+  "lines_read": 0,
+  "additions": 0,
+  "deletions_ignored": 0,
+  "rup_checked": 0,
+  "empty_clause_derived": true,
+  "unsat_by_unit_propagation": true,
+  "error": "base formula already UNSAT under unit propagation",
+  "seconds": 0.59,
+  "pass": true
+}

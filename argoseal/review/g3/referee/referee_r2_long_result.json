@@ -1,0 +1,8 @@
+{
+  "file": "diff_r2_W1_retry_unsat.smt2",
+  "timeout_ms": 600000,
+  "verdict": "UNSAT",
+  "elapsed_seconds": 24.87,
+  "z3_version": "5.5.0",
+  "note": "single referee replay; a different solver seed/search path may behave differently"
+}

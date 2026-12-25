@@ -1,0 +1,230 @@
+{
+  "bit2_runs": [
+    {
+      "tag": "w1_k31_byte20_seq_nolb_s1",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.25,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_lb0_s100",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.05,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_lb1_s101",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.169,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_lb2_s102",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.112,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_lb3_s103",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.118,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_lb4_s104",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.392,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_lb5_s105",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.163,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_lb6_s106",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.056,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_lb7_s107",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.077,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_nolb_s1",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.128,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_nolb_s2",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.214,
+      "has_model": false
+    },
+    {
+      "tag": "w1_k31_byte20_tot_nolb_s3_polarrnd",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 660.095,
+      "has_model": false
+    },
+    {
+      "tag": "w2_cadical195_cnf31_byte20_s1",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 734.7,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_multi11_tot_nolb_s1",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.122,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_slack_tot_nolb_s1",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.036,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_lb0_s200",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.026,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_lb1_s201",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.267,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_lb2_s202",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.128,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_lb3_s203",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.047,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_lb4_s204",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.029,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_lb5_s205",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.017,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_lb6_s206",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.038,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_lb7_s207",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.064,
+      "has_model": false
+    },
+    {
+      "tag": "w2_k31_byte20_tot_nolb_s42",
+      "K": 31,
+      "result": "UNKNOWN",
+      "seconds": 600.033,
+      "has_model": false
+    }
+  ],
+  "milp2_runs": [
+    {
+      "tag": "cpsat_layered_K31_xor_t900",
+      "K": 31,
+      "status_or_result": "UNKNOWN",
+      "wall_s": 900.3090949058533,
+      "bytes": 1129
+    },
+    {
+      "tag": "cpsat_layered_K31_lin_t900",
+      "K": 31,
+      "status_or_result": "UNKNOWN",
+      "wall_s": 900.3956773281097,
+      "bytes": 1132
+    },
+    {
+      "tag": "cpsat_direct_K31_lin_t900",
+      "K": 31,
+      "status_or_result": "UNKNOWN",
+      "wall_s": 901.4069771766663,
+      "bytes": 964
+    },
+    {
+      "tag": "cms_layered_K31_card_t4",
+      "K": 31,
+      "status_or_result": "UNKNOWN",
+      "wall_s": 900.09,
+      "bytes": 561
+    },
+    {
+      "tag": "cpsat_layered_K32_hint_t30",
+      "K": 32,
+      "status_or_result": "OPTIMAL",
+      "wall_s": 0.569554328918457,
+      "bytes": 1978
+    },
+    {
+      "tag": "cpsat_layered_K32_t60",
+      "K": 32,
+      "status_or_result": "UNKNOWN",
+      "wall_s": 60.1046187877655,
+      "bytes": 1083
+    },
+    {
+      "tag": "cadical_layered_K31_card_t900",
+      "json_exists": false,
+      "log_exists": true
+    }
+  ],
+  "report_placeholders": [],
+  "restored_hashes": {
+    "review/g3/em/em_toy_uniform.json": "c47256e710d6ba9d9d94ebcede0acb726c85668ca8b6dbb2498e838ba4f0d0fb",
+    "review/g3/trail/add_ddt_toy.json": "44b3b575696740510be86a7027a45b009040720696b1892a72eaaaf45d364567",
+    "review/g3/trail/toy_chacha_trail_dp.json": "948b1dfa7840b059da553a75c36a4869792964896364b9096a22d03d40e6d9c3"
+  },
+  "bit2_count": 24,
+  "bit2_all_unknown": true,
+  "bit2_sat_or_unsat": []
+}

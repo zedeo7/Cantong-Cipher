@@ -1,0 +1,13 @@
+{
+  "tag": "k19_seqcounter",
+  "k": 19,
+  "encoding": "seqcounter",
+  "fix_x0_to_1": false,
+  "threads": 12,
+  "result": "UNKNOWN",
+  "seconds": 300.2930910587311,
+  "nvars": 3223,
+  "card_clauses": 4232,
+  "solver": "pycryptosat 5.19.0",
+  "proof": "none (pycryptosat Python binding exposes no proof object)"
+}

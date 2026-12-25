@@ -1,0 +1,46 @@
+{
+  "tag": "b_byte_K19_nofix",
+  "K": 19,
+  "fix_a0_0": false,
+  "time_limit_s": 300.0,
+  "solver": "HiGHS 1.16.1",
+  "highspy_file": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\_pydeps\\highspy\\__init__.py",
+  "status": "Optimal",
+  "model_status_enum": "HighsModelStatus.kOptimal",
+  "objective": 0.0,
+  "mip_dual_bound": 0.0,
+  "mip_gap": 0.0,
+  "mip_node_count": 1,
+  "simplex_iteration_count": 0,
+  "solve_time_s": 0.014898300170898438,
+  "build_time_s": 0.0015599727630615234,
+  "num_vars": 304,
+  "num_rows": 481,
+  "num_nz": 1568,
+  "model_path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\branch_milp\\b_byte_K19_nofix.lp",
+  "has_solution": true,
+  "pattern_bits": [
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "layer_weights": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "z_bits": [
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000"
+  ],
+  "solver_objective_from_pattern": 0,
+  "pattern_verified": {
+    "ok": false,
+    "problems": [
+      "a0 zero"
+    ]
+  }
+}

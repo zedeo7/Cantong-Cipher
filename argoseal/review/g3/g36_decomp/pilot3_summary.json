@@ -1,0 +1,22 @@
+{
+  "tag": "pilot3",
+  "final": "TIME_LIMIT",
+  "iters": 125,
+  "elapsed_s": 60.7,
+  "n_cut_rows": 1000,
+  "kinds": {
+    "rank_zero": 125
+  },
+  "cut_stats": {
+    "rank_zero_iters": 125,
+    "minweight_iters": 0,
+    "open_iters": 0,
+    "rows_added": 1000,
+    "distinct_support_pairs_cut": 1000
+  },
+  "open_pairs": 0,
+  "witness": null,
+  "time_utc": "2026-12-25T16:05:33.508583+00:00",
+  "oracle_crosscheck": true,
+  "sym_cuts": true
+}

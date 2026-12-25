@@ -1,0 +1,39 @@
+{
+ "n": 3,
+ "h_as_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  0
+ ],
+ "orbit_of_0": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "orbit_size": 8,
+ "orbit_rank": 3,
+ "linear_commutant_of_h": [
+  "001010100"
+ ],
+ "linear_commutant_size": 1,
+ "affine_map_L_images_of_1_2_4": [
+  1,
+  6,
+  4
+ ],
+ "affine_translation_a": 2,
+ "affine_map_is_invertible": true,
+ "affine_map_commutes_with_h_all_x": true,
+ "L_is_not_identity": true,
+ "conclusion": "C_lin(h)={I} and orbit(0) spans V, yet an affine map with nontrivial linear part (and nonzero translation) commutes with h; the 'affine centralizer reduces to translations' claim is false."
+}

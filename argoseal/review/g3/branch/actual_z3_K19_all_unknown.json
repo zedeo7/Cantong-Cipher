@@ -1,0 +1,10 @@
+{
+  "script": "actual_z3.py",
+  "solver": "z3 5.5.0",
+  "K": 19,
+  "kmode": "all",
+  "timeout_ms": 120000,
+  "result": "unknown",
+  "elapsed_s": 120.212,
+  "model": null
+}

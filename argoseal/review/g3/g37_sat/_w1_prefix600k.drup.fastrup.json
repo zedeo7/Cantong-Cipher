@@ -1,0 +1,20 @@
+{
+  "cnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\argoseal\\review\\g3\\g37_sat\\s4_k30_w1_cadical_t900.cnf",
+  "proof": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\argoseal\\review\\g3\\g37_sat\\_w1_prefix600k.drup",
+  "proof_file": "_w1_prefix600k.drup",
+  "nvars": 173470,
+  "base_clauses": 283300,
+  "base_ok": true,
+  "base_unsat_by_unit_propagation": false,
+  "lines_read": 600000,
+  "additions": 216232,
+  "deletions_ignored": 383768,
+  "deletions_applied": 383768,
+  "deletions_unknown": 0,
+  "rup_checked": 216232,
+  "empty_clause_derived": false,
+  "unsat_by_unit_propagation": false,
+  "error": "",
+  "seconds": 5.47,
+  "pass": false
+}

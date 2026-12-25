@@ -1,0 +1,12 @@
+{
+ "identity": "E_K(lambda x xor delta) = lambda E_K(x) xor eps",
+ "delta": "lambda(K1) xor K1 xor d",
+ "eps": "e xor K2 xor lambda(K2)",
+ "keys": 10,
+ "probes": 80,
+ "passes": 80,
+ "all_pass": true,
+ "scope": "EM with inner g=C20c only; NOT P_T; no attack claimed",
+ "d_hex": "8c6230c3cd485e8e8c6230c3cd485e8ee825118964140443e8251189641404433bcc300021707aaa3bcc300021707aaa9b922783d24643969b922783d2464396",
+ "e_hex": "968a9ef4cb4b6f39968a9ef4cb4b6f3966ccebdc97dcfa3266ccebdc97dcfa325c6710a0e75dded95c6710a0e75dded970d1e644677d98a470d1e644677d98a4"
+}

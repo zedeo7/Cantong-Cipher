@@ -1,0 +1,17 @@
+{
+  "script": "ex05_consistency_verify.py",
+  "checks": {
+    "c20_full_matches_ref": true,
+    "lam_matches_ref": true,
+    "c20c_full_matches_ref": true,
+    "p_t_full_matches_ref": true,
+    "inverse_round_trips_r_1_2_4_6_20": true,
+    "rev1_p_t_zero_matches_validation_report": true,
+    "r1_sat_witness_reproduced": true,
+    "r1_sat_witness_hamming_weight": 13,
+    "r1_sat_witness_weight_equals_13": true,
+    "r1_witness_input_hex": "b882c59f00000000000000000000000008800333000000000000000000000000188181200000000000000000000000003af08624000000000000000000000000",
+    "r1_witness_output_xor_hex": "000000080000000000000000000000003c0440400000000000000000000000000880800000000000000000000000000008008000000000000000000000000000"
+  },
+  "all_boolean_checks_pass": true
+}

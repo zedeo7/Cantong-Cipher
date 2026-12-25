@@ -1,0 +1,9 @@
+{
+  "cnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\g36_sat\\w2a_k31_w8_s1_cadical_proof.cnf",
+  "proof": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\g36_sat\\w2a_k31_w8_s1_cadical_proof.drup",
+  "nvars": 172024,
+  "base_clauses": 281137,
+  "base_ok": false,
+  "pass": true,
+  "reason": "base formula already UNSAT under unit propagation"
+}

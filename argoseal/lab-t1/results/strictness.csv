@@ -1,0 +1,25 @@
+codec,case,input_bytes,decoded_bytes,err,equals_original,consumed_bytes
+flate-9,valid,361175,1048576,,true,361175
+flate-9,truncated_1,361174,1048576,unexpected EOF,false,361174
+flate-9,truncated_16,361159,1048552,unexpected EOF,false,361159
+flate-9,append_zeros_4,361179,1048576,,true,361179
+flate-9,append_second_member,722350,1048576,,true,364544
+flate-9,flip_middle_byte,361175,1048576,,false,361175
+zstd-19,valid,334176,1048576,,true,334176
+zstd-19,truncated_1,334175,1048576,unexpected EOF,false,334175
+zstd-19,truncated_16,334160,917504,unexpected EOF,false,334160
+zstd-19,append_zeros_4,334180,1048576,invalid input: magic number mismatch,false,334180
+zstd-19,append_second_member,668352,2097152,,false,668352
+zstd-19,flip_middle_byte,334176,1048576,CRC check failed,false,334176
+brotli-9,valid,323910,1048576,,true,323910
+brotli-9,truncated_1,323909,1048575,,false,323909
+brotli-9,truncated_16,323894,1048533,,false,323894
+brotli-9,append_zeros_4,323914,1048576,brotli: excessive input,false,323914
+brotli-9,append_second_member,647820,1048576,brotli: excessive input,false,327680
+brotli-9,flip_middle_byte,323910,1048576,,false,323910
+xz-6,valid,612228,1048576,,true,612228
+xz-6,truncated_1,612227,1048576,unexpected EOF,false,612227
+xz-6,truncated_16,612212,1048576,unexpected EOF,false,612212
+xz-6,append_zeros_4,612232,1048576,xz: unexpected data after stream,false,612229
+xz-6,append_second_member,1224456,1048576,xz: unexpected data after stream,false,612229
+xz-6,flip_middle_byte,612228,450500,writeMatch: distance out of range,false,306146

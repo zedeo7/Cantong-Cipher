@@ -1,0 +1,10 @@
+{
+  "experiment": "referee2/corrected_activity_cnf.py 19 cadical195",
+  "description": "Proper sequential activity relaxation: layer l -> l+1 uses only mode l (48 line groups, 7776 blocking clauses), a0[0]=1, endpoint byte activity <=19.",
+  "result": "UNKNOWN",
+  "reason": "No SAT/UNSAT answer and no proof produced within the referee time limit; solver process was cancelled. This experiment is not used for the verdict.",
+  "started_local": "2026-12-25 19:30:19",
+  "stopped_local": "2026-12-25 19:37:32",
+  "approx_wall_seconds": 433,
+  "conclusion": "No repaired lower bound is claimed. The proper relaxation may be hard; its outcome does not repair A's certificate."
+}

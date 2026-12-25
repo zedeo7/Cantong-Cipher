@@ -1,0 +1,62 @@
+# Cantong Cipher（参同密码）
+
+> **A dual-plane archive-encryption research program: Vault-bound hybrid recipients, framed compression, and an experimental Even–Mansour tensor layer.**
+>
+> Research snapshot · 2026-12-26 · **Not peer reviewed and not externally audited.**
+
+**Cantong Cipher** is the public name of this project (Chinese: **参同密码**). `Cantong` comes from the classical Chinese term *cantong* (“参同”): bringing different systems into one coherent whole. The name reflects the project’s two-plane design—a stable plane and an experimental tensor plane—and its combination of classical and post-quantum hybrid recipients.
+
+GitHub repository name uses a hyphen because repository names cannot contain spaces: **`Cantong-Cipher`**.
+
+## Start here
+
+- **[Cantong Cipher research preprint (PDF, 13 pages)](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.pdf)** · [Markdown source](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.md) · [DOCX](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.docx)
+  - The preprint compiles the design, byte-level specification, A2-S/A2-X implementation, G3.1–G3.7 cryptanalysis, formal results, evidence grades, limitations, and roadmap.
+- **[Cantong Cipher program overview](cantong-cipher/README.md)** · [Naming rationale](cantong-cipher/NAMING.md) · [Roadmap](cantong-cipher/ROADMAP.md)
+- **[Reference implementation and full usage guide](argoseal/README.md)** — the ArgoSeal v3.0.0 codebase and historical evidence. Legacy code/format identifiers (`argoseal`, `ARGSEAL3`, `ARGVAULT`, `a2*`) are retained for byte-level compatibility; the public project name is now Cantong Cipher.
+- **[Specification](argoseal/docs/SPEC-A2.md)** · [Examples](argoseal/examples/README.md) · [Tests and results](argoseal/test-results/README.md)
+
+## What is in this repository?
+
+### Cantong-S (stable plane; suite 4)
+
+- A local **Vault** unlocks an X-Wing identity seed once with Argon2id; the seed is wrapped with XChaCha20-Poly1305.
+- Each archive has an independent random 256-bit Archive Key (AK), wrapped for 1–256 recipients using **X-Wing** (X25519 + ML-KEM-768; fixed vendored implementation).
+- Payloads use the T1 frame format: 1 MiB chunks, raw/DEFLATE/zstd selection, strict single-member decoding, and XChaCha20-Poly1305 with header/chain-bound AAD and an authenticated Footer. `a2pack/a2unpack` add deterministic tar + extraction safety rules.
+- Implemented in Go (module `argoseal`, v3.0.0), with a CLI, KATs, negative tests, and three independent CLI test suites. **No external human audit; no static forward secrecy; Vault is a single point; compression leaks length information.**
+
+### Cantong-X (experimental plane; suite 5)
+
+- Same envelope as Cantong-S, with an inner **T64-2 / TEM-512 rev.1** layer: a 64-byte public permutation built from a 20-round ChaCha permutation with public constants, a three-mode AES-MDS tensor layer, and a two-key Even–Mansour wrapper.
+- Requires explicit `--experimental`; rejected by stable commands and must not be used for real high-value secrets.
+- **G3 is PARTIAL/OPEN, G4–G5 are not done, and T64-2 is not promoted to default.**
+
+### Current evidence in one paragraph
+
+`B_byte(Λ) = B_lin(Λ) = 20` is closed by a solver-certified MILP (HiGHS + OR-Tools CP-SAT, two independent solvers and independently rebuilt models). `B_bit(Λ)` is **OPEN** with `20 ≤ B_bit ≤ 32`; the code is even, so K=31 is equivalent to K≤30. G3.6 ran six parallel B_bit routes; G3.7 extended K≤30 cube coverage to **32/240** and still has no new lower bound or <32 witness. The full-space **GF(2)-linear** centralizer and invariant subspaces of C20c/P_T are closed by a 0-orbit spanning theorem. Affine/nonlinear symmetry, full-round trails, and an actual Even–Mansour reduction for fixed public P_T remain OPEN. See [G3.7](argoseal/review/G3.7_P1_S4.md) and [G3.6](argoseal/review/G3.6_REPORT.md) reports in the [preprint](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.pdf).
+
+## Repository scope and evidence curation
+
+This is a **curated public snapshot**:
+
+- Included: source code, vendored Go dependencies, specifications, Markdown design/review reports, KATs, tests, examples, public demo files, release binaries/ZIPs, the preprint, and small reproducibility scripts/evidence from the analysis rounds.
+- Not included: ~6.6 GB of raw SAT/SMT inputs, DRUP proof files, giant console logs and rejected artifacts from `argoseal/review/g3/`. Those remain in the author's local archive; the published Markdown reports explain their generation and evidence status. Some links inside reports to those excluded large files will not resolve in this GitHub snapshot.
+- No real secrets are included. `argoseal/examples/demo.avlt` and the demo archives use the **public demo passphrase** printed in the examples; they must never be reused for real data.
+
+## Quick verification
+
+```powershell
+cd argoseal
+go test -mod=vendor -count=1 ./...
+go vet -mod=vendor ./...
+.\dist\argoseal.exe selftest
+python tests\test_a2_cli.py --exe .\dist\argoseal.exe --timeout 150
+```
+
+Requirements: Go 1.25+ (validated with Go 1.27.5) and Python 3 for the independent CLI suites. Dependency versions and reproduction details are in [argoseal/README.md](argoseal/README.md).
+
+## License
+
+Project code and documentation are licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)). Vendored third-party dependencies retain their own licenses under `argoseal/vendor/` and their upstream modules.
+
+**No warranty; no security certification.** The material is a research snapshot, not a production-ready cryptographic standard. See [SECURITY.md](SECURITY.md) for scope and reporting.

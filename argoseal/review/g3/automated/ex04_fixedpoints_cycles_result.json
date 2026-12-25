@@ -1,0 +1,254 @@
+{
+  "script": "ex04_fixedpoints_cycles.py",
+  "solver_used": false,
+  "structured_input_set": {
+    "size": 16593,
+    "components": [
+      "zero, all_ff, ascending, a5",
+      "uniform byte 0x01..0xff",
+      "all single-nonzero-byte positions/values (64*255)",
+      "single-nonzero-word values {1,0x80000000,0xffffffff} at 16 word positions"
+    ],
+    "warning": "not exhaustive over 512-bit inputs; absence of a fixed point here proves nothing for unrestricted P_T"
+  },
+  "fixed_points_and_two_cycles": {
+    "r=1": {
+      "C20c": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 0.267
+      },
+      "P_T": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 10.251
+      }
+    },
+    "r=2": {
+      "C20c": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 0.345
+      },
+      "P_T": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 10.49
+      }
+    },
+    "r=4": {
+      "C20c": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 0.471
+      },
+      "P_T": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 10.641
+      }
+    },
+    "r=6": {
+      "C20c": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 0.611
+      },
+      "P_T": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 10.941
+      }
+    },
+    "r=20": {
+      "C20c": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 1.53
+      },
+      "P_T": {
+        "inputs_checked": 16593,
+        "fixed_points_found": 0,
+        "fixed_point_witnesses": [],
+        "2_cycles_with_both_points_in_S": 0,
+        "two_cycle_witnesses": [],
+        "elapsed_seconds": 12.868
+      }
+    }
+  },
+  "short_cycle_iteration_P_T": {
+    "seeds": [
+      "zero",
+      "all_ff",
+      "ascending",
+      "single_byte_pos0_val01",
+      "single_word0_val1"
+    ],
+    "warning": "iteration is deterministic but from 5 seeds only; cap is far below expected random-permutation cycle length (~2^255); 'no return' is not evidence of absence",
+    "results": {
+      "r=1": {
+        "zero": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "all_ff": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "ascending": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "single_byte_pos0_val01": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "single_word0_val1": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        }
+      },
+      "r=2": {
+        "zero": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "all_ff": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "ascending": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "single_byte_pos0_val01": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "single_word0_val1": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        }
+      },
+      "r=4": {
+        "zero": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "all_ff": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "ascending": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "single_byte_pos0_val01": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "single_word0_val1": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        }
+      },
+      "r=6": {
+        "zero": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "all_ff": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "ascending": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "single_byte_pos0_val01": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        },
+        "single_word0_val1": {
+          "cycle_length": null,
+          "cap": 2000,
+          "note": "no return to seed within cap"
+        }
+      },
+      "r=20": {
+        "zero": {
+          "cycle_length": null,
+          "cap": 1000,
+          "note": "no return to seed within cap"
+        },
+        "all_ff": {
+          "cycle_length": null,
+          "cap": 1000,
+          "note": "no return to seed within cap"
+        },
+        "ascending": {
+          "cycle_length": null,
+          "cap": 1000,
+          "note": "no return to seed within cap"
+        },
+        "single_byte_pos0_val01": {
+          "cycle_length": null,
+          "cap": 1000,
+          "note": "no return to seed within cap"
+        },
+        "single_word0_val1": {
+          "cycle_length": null,
+          "cap": 1000,
+          "note": "no return to seed within cap"
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 87.819
+}

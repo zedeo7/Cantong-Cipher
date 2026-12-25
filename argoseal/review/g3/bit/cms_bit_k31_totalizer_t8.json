@@ -1,0 +1,14 @@
+{
+  "tag": "cms_bit_k31_totalizer_t8",
+  "k": 31,
+  "solver": "pycryptosat 5.19.0 native XOR",
+  "encoding": "totalizer",
+  "threads": 8,
+  "lowbit_case": null,
+  "wlog": "x_byte0 != 0 (cyclic tensor-axis shifts only, no scalar normalization)",
+  "result": "UNKNOWN",
+  "seconds": 75.073,
+  "nvars": 11264,
+  "card_clauses": 534017,
+  "proof": "none: Python binding exposes no proof object"
+}

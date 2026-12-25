@@ -1,0 +1,63 @@
+{
+ "toy": true,
+ "w": 4,
+ "state_words": 4,
+ "rotations_used_mod_w": [
+  0,
+  0,
+  0,
+  3
+ ],
+ "note": "TOY: w=4, 4-word state, one repeated quarter-round; maximum single-trail probability only; NOT ChaCha/C20c/P_T.",
+ "results": [
+  {
+   "num_quarter_rounds_iterated": 1,
+   "max_trail_probability_log2": -0.0,
+   "max_trail_probability": 1.0,
+   "witness_final_diff_a_b_c_d": [
+    0,
+    4,
+    0,
+    8
+   ],
+   "num_states_reached": 65535
+  },
+  {
+   "num_quarter_rounds_iterated": 2,
+   "max_trail_probability_log2": -0.0,
+   "max_trail_probability": 1.0,
+   "witness_final_diff_a_b_c_d": [
+    0,
+    0,
+    8,
+    0
+   ],
+   "num_states_reached": 65535
+  },
+  {
+   "num_quarter_rounds_iterated": 3,
+   "max_trail_probability_log2": -0.0,
+   "max_trail_probability": 1.0,
+   "witness_final_diff_a_b_c_d": [
+    8,
+    4,
+    0,
+    8
+   ],
+   "num_states_reached": 65535
+  },
+  {
+   "num_quarter_rounds_iterated": 4,
+   "max_trail_probability_log2": -0.0,
+   "max_trail_probability": 1.0,
+   "witness_final_diff_a_b_c_d": [
+    0,
+    4,
+    0,
+    8
+   ],
+   "num_states_reached": 65535
+  }
+ ],
+ "elapsed_s": 5.46
+}

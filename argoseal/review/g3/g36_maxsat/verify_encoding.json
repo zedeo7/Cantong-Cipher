@@ -1,0 +1,326 @@
+{
+  "layered_H0": {
+    "tag": "layered_H0",
+    "nv": 9648,
+    "n_hard": 32257,
+    "n_soft": 1024,
+    "topw": 1025,
+    "soft_all_unit": true,
+    "soft_all_weight1": true,
+    "unique_soft_lits": 1024,
+    "soft_lits_match": true,
+    "soft_negative": true,
+    "positive_tests": [
+      {
+        "name": "witness32",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 32,
+        "expected_cost": 32
+      },
+      {
+        "name": "random1",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 518,
+        "expected_cost": 518
+      },
+      {
+        "name": "random2",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 516,
+        "expected_cost": 516
+      },
+      {
+        "name": "random3",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 502,
+        "expected_cost": 502
+      }
+    ],
+    "negative_controls": [
+      {
+        "flipped_output_bit": 0,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 100,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 511,
+        "SAT": false
+      }
+    ],
+    "seconds": 0.26,
+    "pass": true
+  },
+  "layered_H1": {
+    "tag": "layered_H1",
+    "nv": 21728,
+    "n_hard": 78578,
+    "n_soft": 1024,
+    "topw": 1025,
+    "soft_all_unit": true,
+    "soft_all_weight1": true,
+    "unique_soft_lits": 1024,
+    "soft_lits_match": true,
+    "soft_negative": true,
+    "positive_tests": [
+      {
+        "name": "witness32",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 32,
+        "expected_cost": 32
+      },
+      {
+        "name": "random1",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 518,
+        "expected_cost": 518
+      },
+      {
+        "name": "random2",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 516,
+        "expected_cost": 516
+      },
+      {
+        "name": "random3",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 502,
+        "expected_cost": 502
+      }
+    ],
+    "negative_controls": [
+      {
+        "flipped_output_bit": 0,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 100,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 511,
+        "SAT": false
+      }
+    ],
+    "seconds": 0.5,
+    "pass": true
+  },
+  "layered_H0E": {
+    "tag": "layered_H0E",
+    "nv": 10672,
+    "n_hard": 36352,
+    "n_soft": 1024,
+    "topw": 1025,
+    "soft_all_unit": true,
+    "soft_all_weight1": true,
+    "unique_soft_lits": 1024,
+    "soft_lits_match": true,
+    "soft_negative": true,
+    "positive_tests": [
+      {
+        "name": "witness32",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 32,
+        "expected_cost": 32
+      },
+      {
+        "name": "random1",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 518,
+        "expected_cost": 518
+      },
+      {
+        "name": "random2",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 516,
+        "expected_cost": 516
+      },
+      {
+        "name": "random3",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 502,
+        "expected_cost": 502
+      }
+    ],
+    "negative_controls": [
+      {
+        "flipped_output_bit": 0,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 100,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 511,
+        "SAT": false
+      }
+    ],
+    "seconds": 0.28,
+    "pass": true
+  },
+  "layered_H1E": {
+    "tag": "layered_H1E",
+    "nv": 22752,
+    "n_hard": 82673,
+    "n_soft": 1024,
+    "topw": 1025,
+    "soft_all_unit": true,
+    "soft_all_weight1": true,
+    "unique_soft_lits": 1024,
+    "soft_lits_match": true,
+    "soft_negative": true,
+    "positive_tests": [
+      {
+        "name": "witness32",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 32,
+        "expected_cost": 32
+      },
+      {
+        "name": "random1",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 518,
+        "expected_cost": 518
+      },
+      {
+        "name": "random2",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 516,
+        "expected_cost": 516
+      },
+      {
+        "name": "random3",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 502,
+        "expected_cost": 502
+      }
+    ],
+    "negative_controls": [
+      {
+        "flipped_output_bit": 0,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 100,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 511,
+        "SAT": false
+      }
+    ],
+    "seconds": 0.53,
+    "pass": true
+  },
+  "flat_D0": {
+    "tag": "flat_D0",
+    "nv": 70400,
+    "n_hard": 278529,
+    "n_soft": 1024,
+    "topw": 1025,
+    "soft_all_unit": true,
+    "soft_all_weight1": true,
+    "unique_soft_lits": 1024,
+    "soft_lits_match": true,
+    "soft_negative": true,
+    "positive_tests": [
+      {
+        "name": "witness32",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 32,
+        "expected_cost": 32
+      },
+      {
+        "name": "random1",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 518,
+        "expected_cost": 518
+      },
+      {
+        "name": "random2",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 516,
+        "expected_cost": 516
+      },
+      {
+        "name": "random3",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 502,
+        "expected_cost": 502
+      }
+    ],
+    "negative_controls": [
+      {
+        "flipped_output_bit": 0,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 100,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 511,
+        "SAT": false
+      }
+    ],
+    "seconds": 1.81,
+    "pass": true
+  },
+  "flat_D0E": {
+    "tag": "flat_D0E",
+    "nv": 71424,
+    "n_hard": 282624,
+    "n_soft": 1024,
+    "topw": 1025,
+    "soft_all_unit": true,
+    "soft_all_weight1": true,
+    "unique_soft_lits": 1024,
+    "soft_lits_match": true,
+    "soft_negative": true,
+    "positive_tests": [
+      {
+        "name": "witness32",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 32,
+        "expected_cost": 32
+      },
+      {
+        "name": "random1",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 518,
+        "expected_cost": 518
+      },
+      {
+        "name": "random2",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 516,
+        "expected_cost": 516
+      },
+      {
+        "name": "random3",
+        "hard_plus_assignment_SAT": true,
+        "soft_cost_from_assignment": 502,
+        "expected_cost": 502
+      }
+    ],
+    "negative_controls": [
+      {
+        "flipped_output_bit": 0,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 100,
+        "SAT": false
+      },
+      {
+        "flipped_output_bit": 511,
+        "SAT": false
+      }
+    ],
+    "seconds": 1.63,
+    "pass": true
+  }
+}

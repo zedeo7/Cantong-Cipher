@@ -1,0 +1,78 @@
+{
+  "runs": {
+    "run_A": {
+      "iters": 837,
+      "elapsed_s": null,
+      "final": "STOPPED_BY_LEAD",
+      "n_cut_rows": 6696,
+      "kinds": {
+        "rank_zero": 837
+      },
+      "cut_stats": null,
+      "open_pairs": 0
+    },
+    "run_B": {
+      "iters": 616,
+      "elapsed_s": null,
+      "final": "STOPPED_BY_LEAD",
+      "n_cut_rows": 9856,
+      "kinds": {
+        "rank_zero": 616
+      },
+      "cut_stats": null,
+      "open_pairs": 0
+    },
+    "run_C": {
+      "iters": 2226,
+      "elapsed_s": null,
+      "final": "STOPPED_BY_LEAD",
+      "n_cut_rows": 2226,
+      "kinds": {
+        "rank_zero": 2184,
+        "minw": 42
+      },
+      "cut_stats": null,
+      "open_pairs": 0
+    }
+  },
+  "union_distinct_pairs": 13067,
+  "total_rows_with_duplicates": 18778,
+  "by_sum": {
+    "20": 13067
+  },
+  "by_st": {
+    "4+16": 1,
+    "8+12": 747,
+    "12+8": 12301,
+    "16+4": 18
+  },
+  "union_kinds": {
+    "rank_zero": 2231,
+    "rank_zero_sym": 10794,
+    "minw_46": 6,
+    "minw_52": 6,
+    "minw_40": 5,
+    "minw_54": 7,
+    "minw_48": 8,
+    "minw_34": 1,
+    "minw_60": 2,
+    "minw_56": 7
+  },
+  "orbit_classes": 2245,
+  "orbit_size_distribution": {
+    "1": 1394,
+    "2": 6,
+    "3": 1,
+    "4": 4,
+    "5": 2,
+    "8": 222,
+    "16": 616
+  },
+  "pairs_covered_by_union": 13067,
+  "overlap": {
+    "A&B": 4920,
+    "A&C": 791,
+    "B&C": 615,
+    "A&B&C": 615
+  }
+}

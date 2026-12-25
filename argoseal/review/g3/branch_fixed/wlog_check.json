@@ -1,0 +1,32 @@
+{
+  "mode0_partition": true,
+  "mode0_line_formula": true,
+  "mode1_partition": true,
+  "mode1_line_formula": true,
+  "mode2_partition": true,
+  "mode2_line_formula": true,
+  "circulant": true,
+  "M_invertible": true,
+  "det_M_nonzero": true,
+  "mds_minors_checked": 68,
+  "mds": true,
+  "witness_weight": [
+    4,
+    16,
+    20
+  ],
+  "witness_stage_weights": [
+    16,
+    64,
+    16,
+    16
+  ],
+  "witness_expected_4_16_20": true,
+  "witness_expected_stages": true,
+  "all_64_translations_preserve_total_and_stages": true,
+  "relaxation_invariant_on_random_patterns": true,
+  "every_cell_moves_to_zero": true,
+  "byte_scaling_preserves_support": true,
+  "all_ok": true,
+  "source_sha256": "674a43ac88b74aed40c541f3f16919165b523c6d4f10d217d91ed8f0e707a9b5"
+}

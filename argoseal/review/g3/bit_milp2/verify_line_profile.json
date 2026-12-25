@@ -1,0 +1,29 @@
+{
+  "F_table": {
+    "1,4": 6,
+    "2,3": 6,
+    "2,4": 8,
+    "3,2": 6,
+    "3,3": 8,
+    "3,4": 10,
+    "4,1": 12,
+    "4,2": 8,
+    "4,3": 10,
+    "4,4": 8
+  },
+  "bruteforce_best_weight_le_7_plus_41": {
+    "1,4": 6,
+    "2,3": 6,
+    "2,4": 8,
+    "3,2": 6,
+    "3,3": 8,
+    "3,4": 10,
+    "4,1": 12,
+    "4,2": 8,
+    "4,3": 10,
+    "4,4": 8
+  },
+  "mismatches": {},
+  "pass": true,
+  "covers": "all pairs: worse-than-F implies input weight <= F-t <= 7 except (4,1), checked via inverse over all 1020 single-byte outputs"
+}

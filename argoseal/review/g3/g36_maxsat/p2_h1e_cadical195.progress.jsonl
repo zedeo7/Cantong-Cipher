@@ -1,0 +1,23 @@
+{"type": "load", "hard": 82673, "soft": 1024, "nv": 22752, "t": 0.05}
+{"type": "core", "iter": 1, "lb": 1, "core_len": 8, "core_sels": 8, "n_live": 1017, "top": 22766, "t": 0.15}
+{"type": "core", "iter": 2, "lb": 2, "core_len": 512, "core_sels": 512, "n_live": 506, "top": 23788, "t": 0.17}
+{"type": "core", "iter": 3, "lb": 3, "core_len": 385, "core_sels": 384, "n_live": 123, "top": 24811, "t": 0.17}
+{"type": "core", "iter": 4, "lb": 4, "core_len": 122, "core_sels": 120, "n_live": 4, "top": 25500, "t": 0.19}
+{"type": "core", "iter": 5, "lb": 5, "core_len": 3, "core_sels": 0, "n_live": 5, "top": 25882, "t": 0.23}
+{"type": "core", "iter": 6, "lb": 6, "core_len": 4, "core_sels": 0, "n_live": 6, "top": 26172, "t": 0.33}
+{"type": "core", "iter": 7, "lb": 7, "core_len": 5, "core_sels": 0, "n_live": 6, "top": 26433, "t": 0.54}
+{"type": "core", "iter": 8, "lb": 8, "core_len": 5, "core_sels": 0, "n_live": 7, "top": 26696, "t": 1.63}
+{"type": "core", "iter": 9, "lb": 9, "core_len": 7, "core_sels": 0, "n_live": 7, "top": 26901, "t": 2.14}
+{"type": "core", "iter": 10, "lb": 10, "core_len": 5, "core_sels": 0, "n_live": 8, "top": 27025, "t": 2.96}
+{"type": "core", "iter": 11, "lb": 11, "core_len": 6, "core_sels": 0, "n_live": 9, "top": 27179, "t": 4.04}
+{"type": "core", "iter": 12, "lb": 12, "core_len": 7, "core_sels": 0, "n_live": 9, "top": 27320, "t": 7.22}
+{"type": "core", "iter": 13, "lb": 13, "core_len": 6, "core_sels": 0, "n_live": 10, "top": 27461, "t": 13.78}
+{"type": "tick", "lb": 13, "iters": 13, "t": 24.1}
+{"type": "core", "iter": 14, "lb": 14, "core_len": 8, "core_sels": 0, "n_live": 10, "top": 27605, "t": 24.11}
+{"type": "tick", "lb": 14, "iters": 14, "t": 47.58}
+{"type": "core", "iter": 15, "lb": 15, "core_len": 7, "core_sels": 0, "n_live": 10, "top": 27747, "t": 47.58}
+{"type": "tick", "lb": 15, "iters": 15, "t": 116.44}
+{"type": "core", "iter": 16, "lb": 16, "core_len": 9, "core_sels": 0, "n_live": 11, "top": 27897, "t": 116.45}
+{"type": "timer_fire", "lb": 16, "iters": 16, "t": 307.13}
+{"type": "tick", "lb": 16, "iters": 16, "t": 307.13}
+{"type": "core", "iter": 17, "lb": 17, "core_len": 6, "core_sels": 0, "n_live": 12, "top": 28006, "t": 307.13}

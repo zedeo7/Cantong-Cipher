@@ -1,0 +1,20 @@
+{
+  "tag": "p2_h1e_g3",
+  "wcnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\g36_maxsat\\layered_H1E.wcnf",
+  "solver": "g3",
+  "adapt": false,
+  "exhaust": false,
+  "minz": false,
+  "trim": 0,
+  "time_limit_s": 300.0,
+  "started": "2026-12-26T00:17:50",
+  "status": "INTERRUPTED",
+  "n_hard": 82673,
+  "n_soft": 1024,
+  "nv": 22752,
+  "wall_s": 302.22,
+  "formula_loaded_s": 0.11,
+  "lb": 15,
+  "iterations": 15,
+  "interrupted": true
+}

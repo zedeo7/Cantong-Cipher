@@ -1,0 +1,11 @@
+{
+  "n_cols": 512,
+  "distinct_column_bit_weights": [
+    103,
+    127,
+    195,
+    255
+  ],
+  "all_columns_odd": true,
+  "consequence": "wt_bit(Lambda x) == wt_bit(x) mod 2; total wt_bit(x)+wt_bit(Lambda x) is even"
+}

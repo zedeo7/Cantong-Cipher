@@ -1,0 +1,21 @@
+{
+  "tag": "cms_layered_K31_card_t4",
+  "solver": "pycryptosat 5.19.0 native XOR",
+  "model": "layered 4-layer bits + byte activity",
+  "K": 31,
+  "threads": 4,
+  "activity": true,
+  "fix_byte0": true,
+  "card_encoding": "cardnetwrk",
+  "time_limit_s": 900.0,
+  "result": "UNKNOWN",
+  "seconds": 900.057,
+  "wall_s": 900.09,
+  "build_s": 0.033,
+  "nvars_est": 21520,
+  "n_xor": 1536,
+  "n_clauses_noncard": 5905,
+  "card_clauses": 28753,
+  "mds_activity_clauses": 3360,
+  "proof": "none: pycryptosat Python binding exposes no proof object"
+}

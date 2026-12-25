@@ -1,0 +1,13 @@
+{
+  "tag": "k19_totalizer",
+  "k": 19,
+  "encoding": "totalizer",
+  "fix_x0_to_1": false,
+  "threads": 4,
+  "result": "UNKNOWN",
+  "seconds": 300.0173501968384,
+  "nvars": 2048,
+  "card_clauses": 9025,
+  "solver": "pycryptosat 5.19.0",
+  "proof": "none (pycryptosat Python binding exposes no proof object)"
+}

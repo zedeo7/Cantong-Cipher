@@ -1,0 +1,18 @@
+{
+  "tag": "b_bit_ub34_lb20",
+  "solver": "HiGHS 1.16.1",
+  "status": "Time limit reached",
+  "objective": Infinity,
+  "mip_dual_bound": 20.00000000052494,
+  "mip_gap": Infinity,
+  "mip_node_count": 4515,
+  "solve_time_s": 483.70621061325073,
+  "build_time_s": 0.020375967025756836,
+  "time_limit_s": 480.0,
+  "upper_bound_arg": 34,
+  "lower_bound_arg": 20,
+  "num_vars": 1536,
+  "num_rows": 515,
+  "num_nz": 73472,
+  "model_path": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\branch_milp\\b_bit_ub34_lb20.lp"
+}

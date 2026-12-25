@@ -1,0 +1,69 @@
+{
+  "n": 3,
+  "num_permutations": 40320,
+  "num_key_pairs": 64,
+  "num_triples": 2580480,
+  "A_random_P_random_keys": {
+    "distinct_E": 40320,
+    "E0_counts": [
+      322560
+    ],
+    "pair_counts": [
+      46080
+    ],
+    "expected_pairs": 56,
+    "pair_count_uniform_over_ordered_distinct_pairs": true,
+    "total_triples_ok": true
+  },
+  "B_random_P_fixed_keys": {
+    "distinct_E": 40320,
+    "pair_counts": [
+      720
+    ],
+    "distinct_pairs": 56,
+    "uniform_permutation_marginal": true
+  },
+  "C_P_identity_all_keys": {
+    "distinct_E": 8,
+    "E0_counts": [
+      8
+    ],
+    "distinct_pairs": 8,
+    "pair_counts": [
+      8
+    ],
+    "E1_equals_E0_xor_1_always": true,
+    "pairs_where_E1_eq_E0_xor_1": 64,
+    "prob_random_perm_has_E1_eq_E0_xor_1": 0.14285714285714285,
+    "two_query_distinguishing_advantage": 0.8571428571428572,
+    "num_distinct_pairs": 8,
+    "max_pair_probability": 0.125,
+    "uniform_pair_probability": 0.017857142857142856
+  },
+  "D_fixed_nonidentity_P_all_keys": {
+    "P": [
+      3,
+      0,
+      5,
+      2,
+      7,
+      1,
+      4,
+      6
+    ],
+    "distinct_E": 64,
+    "pair_counts": [
+      2
+    ],
+    "distinct_pairs": 32,
+    "max_pair_probability": 0.03125,
+    "uniform_pair_probability": 0.017857142857142856,
+    "uniform_permutation_marginal": false
+  },
+  "E_support_over_all_P": {
+    "8": 1344,
+    "32": 9408,
+    "64": 29568
+  },
+  "E_factorial": 40320
+}

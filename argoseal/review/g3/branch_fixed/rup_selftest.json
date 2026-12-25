@@ -1,0 +1,19 @@
+{
+  "verified": true,
+  "proof_lines_read": 2,
+  "cnf_vars": 2,
+  "cnf_clauses": 4,
+  "cnf_sha256": "fcd0258b989f04b14820f83b474e024f2bb24404c6cb4bd411d02e5ced21e9cc",
+  "proof_sha256": "d6b1665fdf71dce8f101c61b4ccd72959a19c06c86ba7fa1da879c62a87b042a",
+  "checks": 2,
+  "tautology_lines": 0,
+  "added": 1,
+  "deleted": 0,
+  "delete_missing": 0,
+  "propagations": 2,
+  "clause_visits": 4,
+  "literal_checks": 8,
+  "failed": null,
+  "elapsed_s": 0.003,
+  "checker": "review/g3/branch_fixed/rup_check.py (RUP only)"
+}

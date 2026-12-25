@@ -1,0 +1,22 @@
+{
+  "ours_vars": 1152,
+  "referee_vars": 1152,
+  "ours_clauses": 16803,
+  "referee_clauses": 16803,
+  "exact_clause_list_equal": true,
+  "same_vars": true,
+  "ours_first_clause": [
+    1
+  ],
+  "ours_last_clause": [
+    -276
+  ],
+  "referee_path": "review/g3/referee2/corrected_activity_cnf.py",
+  "referee_source_sha256": "2aac239217efbb17a77159005ab1504ad64a7f3526baa0831bcf93bed8b4628f",
+  "line_stats": {
+    "line_groups": 48,
+    "blocking_clauses": 7776,
+    "allowed_assignments_per_line": 94,
+    "blocked_assignments_per_line": 162
+  }
+}

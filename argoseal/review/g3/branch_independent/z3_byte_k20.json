@@ -1,0 +1,7 @@
+{
+  "tag": "k20",
+  "result": "unknown",
+  "seconds": 120.04430341720581,
+  "smt_chars": 440324,
+  "statistics": "(:added-eqs           57690280\n :arith-make-feasible 1\n :arith-max-columns   4\n :binary-propagations 143652540\n :bv-bit2core         76289244\n :bv-dynamic-diseqs   503944\n :bv-dynamic-eqs      47358\n :bv->core-eq         12156742\n :conflicts           186443\n :decisions           1139362\n :del-clause          726159\n :max-memory          64.37\n :memory              27.96\n :minimized-lits      3515143\n :mk-bool-var         3347073\n :mk-clause           890185\n :mk-clause-binary    8170\n :num-allocs          96712198178.00\n :num-checks          1\n :pb-conflicts        5108\n :pb-predicates       1\n :pb-propagations     12187787\n :pb-resolves         4744\n :propagations        544383957\n :restarts            530\n :rlimit-count        794280296\n :time                120.04)"
+}

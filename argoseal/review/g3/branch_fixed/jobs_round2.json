@@ -1,0 +1,18 @@
+[
+  {"tag":"r2_cadical195_zline_totalizer_fix0", "K":19, "solver":"cadical195", "encoding":"zline_totalizer", "timeout":200, "no_proof":false},
+  {"tag":"r2_cadical153_zline_totalizer_fix0", "K":19, "solver":"cadical153", "encoding":"zline_totalizer", "timeout":200, "no_proof":true},
+  {"tag":"r2_cadical300_zline_totalizer_fix0", "K":19, "solver":"cadical300", "encoding":"zline_totalizer", "timeout":200, "no_proof":true},
+  {"tag":"r2_glucose42_zline_totalizer_fix0", "K":19, "solver":"glucose42", "encoding":"zline_totalizer", "timeout":200, "no_proof":true},
+  {"tag":"r2_mergesat3_zline_totalizer_fix0", "K":19, "solver":"mergesat3", "encoding":"zline_totalizer", "timeout":200, "no_proof":true},
+  {"tag":"r2_maplesat_zline_totalizer_fix0", "K":19, "solver":"maplesat", "encoding":"zline_totalizer", "timeout":200, "no_proof":true},
+  {"tag":"r2_maplechrono_zline_totalizer_fix0", "K":19, "solver":"maplechrono", "encoding":"zline_totalizer", "timeout":200, "no_proof":true},
+  {"tag":"r2_lingeling_zline_totalizer_fix0", "K":19, "solver":"lingeling", "encoding":"zline_totalizer", "timeout":200, "no_proof":true},
+  {"tag":"r2_cadical195_zline_seqcounter_fix0", "K":19, "solver":"cadical195", "encoding":"zline_seqcounter", "timeout":200, "no_proof":true},
+  {"tag":"r2_cadical195_zline_cardnetwrk_fix0", "K":19, "solver":"cadical195", "encoding":"zline_cardnetwrk", "timeout":200, "no_proof":true},
+  {"tag":"r2_cadical195_zline_kmtotalizer_fix0", "K":19, "solver":"cadical195", "encoding":"zline_kmtotalizer", "timeout":200, "no_proof":true},
+  {"tag":"r2_cms_totalizer_t1_fix0", "K":19, "solver":"cryptosat", "encoding":"totalizer", "threads":1, "timeout":200, "no_proof":true},
+  {"tag":"r2_cms_totalizer_t4_fix0", "K":19, "solver":"cryptosat", "encoding":"totalizer", "threads":4, "timeout":200, "no_proof":true},
+  {"tag":"r2_cms_zline_totalizer_t1_fix0", "K":19, "solver":"cryptosat", "encoding":"zline_totalizer", "threads":1, "timeout":200, "no_proof":true},
+  {"tag":"r2_cms_zline_seqcounter_t1_fix0", "K":19, "solver":"cryptosat", "encoding":"zline_seqcounter", "threads":1, "timeout":200, "no_proof":true},
+  {"tag":"r2_cms_zline_totalizer_t4_fix0", "K":19, "solver":"cryptosat", "encoding":"zline_totalizer", "threads":4, "timeout":200, "no_proof":true}
+]

@@ -1,0 +1,12 @@
+{"type": "load", "hard": 32257, "soft": 1024, "nv": 9648, "t": 0.02}
+{"type": "core", "iter": 1, "lb": 1, "core_len": 8, "core_sels": 8, "n_live": 1017, "top": 9662, "t": 0.06}
+{"type": "core", "iter": 2, "lb": 2, "core_len": 512, "core_sels": 512, "n_live": 506, "top": 10684, "t": 0.07}
+{"type": "core", "iter": 3, "lb": 3, "core_len": 329, "core_sels": 327, "n_live": 180, "top": 11598, "t": 0.25}
+{"type": "core", "iter": 4, "lb": 4, "core_len": 172, "core_sels": 169, "n_live": 12, "top": 12362, "t": 2.72}
+{"type": "core", "iter": 5, "lb": 5, "core_len": 12, "core_sels": 8, "n_live": 5, "top": 12760, "t": 9.11}
+{"type": "tick", "lb": 5, "iters": 5, "t": 30.63}
+{"type": "core", "iter": 6, "lb": 6, "core_len": 5, "core_sels": 0, "n_live": 6, "top": 13068, "t": 30.63}
+{"type": "tick", "lb": 6, "iters": 6, "t": 78.43}
+{"type": "core", "iter": 7, "lb": 7, "core_len": 6, "core_sels": 0, "n_live": 7, "top": 13336, "t": 78.43}
+{"type": "tick", "lb": 7, "iters": 7, "t": 299.76}
+{"type": "core", "iter": 8, "lb": 8, "core_len": 6, "core_sels": 0, "n_live": 8, "top": 13601, "t": 299.78}

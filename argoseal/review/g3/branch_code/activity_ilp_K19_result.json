@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-12-25T14:09:19.671290+00:00",
+  "status": "Infeasible",
+  "objective": Infinity,
+  "mip_gap": Infinity,
+  "mip_dual_bound": Infinity,
+  "nodes": 5,
+  "rows": 434,
+  "cols": 304,
+  "cap": 19,
+  "wlog_a0_0_eq_1": true,
+  "input_wt": null,
+  "output_wt": null,
+  "a0": null,
+  "a3": null
+}

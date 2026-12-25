@@ -1,0 +1,17 @@
+{
+  "tag": "profile_cube_relax",
+  "solver": "HiGHS 1.16.1",
+  "status": "Time limit reached",
+  "objective": 35.0,
+  "mip_dual_bound": 20.000000000000387,
+  "mip_gap": 0.4285714285714175,
+  "nodes": 1412,
+  "time_s": 150.09988451004028,
+  "time_limit_s": 150.0,
+  "num_vars": 3136,
+  "num_rows": 1794,
+  "num_nz": 13121,
+  "with_F": true,
+  "states": 8,
+  "edges": 12
+}

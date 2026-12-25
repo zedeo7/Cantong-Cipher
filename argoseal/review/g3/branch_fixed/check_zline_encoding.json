@@ -1,0 +1,27 @@
+{
+  "totalizer": {
+    "vars": 58,
+    "clauses": 136,
+    "projection_matches_256": 256,
+    "mismatches": []
+  },
+  "seqcounter": {
+    "vars": 49,
+    "clauses": 85,
+    "projection_matches_256": 256,
+    "mismatches": []
+  },
+  "cardnetwrk": {
+    "vars": 136,
+    "clauses": 199,
+    "projection_matches_256": 256,
+    "mismatches": []
+  },
+  "kmtotalizer": {
+    "vars": 53,
+    "clauses": 115,
+    "projection_matches_256": 256,
+    "mismatches": []
+  },
+  "all_ok": true
+}

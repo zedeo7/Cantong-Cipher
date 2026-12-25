@@ -1,0 +1,42 @@
+{
+  "tag": "pilot2_k31_w1_s3_cadical_proof",
+  "backend": "cadical",
+  "K": 31,
+  "cube": {
+    "w0": 1,
+    "s": 3
+  },
+  "threads": 1,
+  "time_limit_s": 90.0,
+  "card": "cardnetwrk",
+  "line6": true,
+  "byte20": true,
+  "build_s": 0.115,
+  "started_epoch": 1798214254.3845353,
+  "tseitin": true,
+  "nvars": 173286,
+  "nclauses_total": 283024,
+  "nxor_native": 0,
+  "nxor_eqs": 1536,
+  "nxor2_gates": 7296,
+  "line6_clauses": 211920,
+  "card_end_atmost_clauses": 28753,
+  "card_byte20_clauses": 4414,
+  "cube_w0_clauses": 41,
+  "cube_s_clauses": 2231,
+  "proof_file": "pilot2_k31_w1_s3_cadical_proof.drup",
+  "proof_lines": 2026576,
+  "proof_bytes": 113660908,
+  "proof_sha256": "fc81b938f09e5b0bfd7d4f06f70e01f7eef6a9bb1cd99f3bfdb90c1e01cc96a3",
+  "proof": "CaDiCaL195 DRUP additions (solver-produced); see proof_file; RUP check recorded separately",
+  "solve_s": 22.774,
+  "wall_s": 30.519,
+  "result": "UNSAT",
+  "finished_epoch": 1798214284.7877803,
+  "hashes": {
+    "g36_model.py": "9ee862829a434f418975b01d2a047e3cf1839aff032fba52889d16dc1eab30d1",
+    "g36_solve.py": "fd6225dd92e2d435e3c496553434f4b1a4a2d392c58176a8a57343c3376bcedd",
+    "spec_lambda.py": "216b39d15d116e42f938b2d8cadb277b1f3dc7e0170450ae8a85915fb86612a7",
+    "bit_model.py": "52f6dc0c00eecf00d8f60d508060c6a99b3934f598ee41626aa22cd477e4ebea"
+  }
+}

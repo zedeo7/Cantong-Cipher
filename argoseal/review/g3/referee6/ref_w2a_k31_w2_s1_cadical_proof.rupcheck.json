@@ -1,0 +1,16 @@
+{
+  "cnf": "review/g3/g36_sat/w2a_k31_w2_s1_cadical_proof.cnf",
+  "proof": "review/g3/g36_sat/w2a_k31_w2_s1_cadical_proof.drup",
+  "nvars": 172098,
+  "base_clauses": 281242,
+  "base_ok": true,
+  "lines_read": 70081,
+  "additions": 65903,
+  "deletions_ignored": 4178,
+  "rup_checked": 65903,
+  "empty_clause_derived": true,
+  "error": null,
+  "seconds": 0.78,
+  "unsat_by_unit_propagation": true,
+  "pass": true
+}

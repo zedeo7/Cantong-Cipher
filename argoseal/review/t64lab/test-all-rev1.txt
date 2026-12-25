@@ -1,0 +1,2 @@
+ok  	argoseal	14.591s
+?   	argoseal/cmd/t64lab	[no test files]

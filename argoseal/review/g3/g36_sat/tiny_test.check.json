@@ -1,0 +1,16 @@
+{
+  "cnf": "tiny_test.cnf",
+  "proof": "tiny_test.drup",
+  "nvars": 18,
+  "base_clauses": 111,
+  "base_ok": true,
+  "lines_read": 12,
+  "additions": 8,
+  "deletions_ignored": 4,
+  "rup_checked": 8,
+  "empty_clause_derived": true,
+  "error": null,
+  "seconds": 0.0,
+  "unsat_by_unit_propagation": true,
+  "pass": true
+}

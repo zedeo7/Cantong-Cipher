@@ -1,0 +1,103 @@
+{
+  "tag": "selfcheck_zline_K100",
+  "started_local": "2026-12-25T22:10:02",
+  "solver_name": "cadical195",
+  "solver_python_class": "Cadical195",
+  "pysat_version": "1.9.dev27",
+  "python_version": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "with_proof": false,
+  "cnf": "selfcheck_zline_K100.cnf",
+  "cnf_sha256": "0c669265496c0d0de4df1625f6bc7d18487929a553ee0e48b1820ede2b2a864d",
+  "cnf_bytes": 205785,
+  "K": 100,
+  "encoding": "zline_totalizer",
+  "fix0": true,
+  "input_nonzero_clause": true,
+  "output_nonzero_clause": true,
+  "activity_vars": 256,
+  "line_aux_vars": 48,
+  "num_original_clauses": 11955,
+  "num_vars": 2352,
+  "cardinality_clauses": null,
+  "line_stats": {
+    "line_groups": 48,
+    "line_aux_vars": 48,
+    "line_encoding": "totalizer",
+    "atleast_bound": 5
+  },
+  "layer_mode_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "forbidden_layer_mode_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "note": "Extension encoding: cell->z, AtLeast5(8 line cells); equivalent projection.",
+  "result": "SAT",
+  "pattern": {
+    "bits": [
+      "1000000000000000000000000000000000000000000000000111111111111111",
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "0001000100011110000100010001111000010001000111100001000100011110",
+      "1111111111110011111111111111001111111111111100111111111111110011"
+    ],
+    "layer_weights": [
+      16,
+      64,
+      24,
+      56
+    ],
+    "endpoint_sum": 72,
+    "validation": {
+      "layer_weights": [
+        16,
+        64,
+        24,
+        56
+      ],
+      "violations": [],
+      "satisfies_encoding": true
+    }
+  },
+  "solver_stats": {
+    "restarts": 0,
+    "conflicts": 0,
+    "decisions": 0,
+    "propagations": 154
+  },
+  "elapsed_s": 0.036,
+  "finished_local": "2026-12-25T22:10:02"
+}

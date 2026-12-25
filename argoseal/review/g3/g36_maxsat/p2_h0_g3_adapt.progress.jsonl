@@ -1,0 +1,29 @@
+{"type": "load", "hard": 32257, "soft": 1024, "nv": 9648, "t": 0.02}
+{"type": "core", "iter": 1, "lb": 1, "core_len": 8, "core_sels": 8, "n_live": 1017, "top": 9662, "t": 0.05}
+{"type": "core", "iter": 2, "lb": 2, "core_len": 512, "core_sels": 512, "n_live": 506, "top": 10684, "t": 0.05}
+{"type": "core", "iter": 3, "lb": 3, "core_len": 276, "core_sels": 274, "n_live": 233, "top": 11492, "t": 0.16}
+{"type": "core", "iter": 4, "lb": 4, "core_len": 203, "core_sels": 200, "n_live": 34, "top": 12291, "t": 1.9}
+{"type": "core", "iter": 5, "lb": 5, "core_len": 34, "core_sels": 30, "n_live": 5, "top": 12723, "t": 8.39}
+{"type": "tick", "lb": 5, "iters": 5, "t": 15.05}
+{"type": "tick", "lb": 5, "iters": 5, "t": 30.05}
+{"type": "tick", "lb": 5, "iters": 5, "t": 45.05}
+{"type": "core", "iter": 6, "lb": 6, "core_len": 5, "core_sels": 0, "n_live": 6, "top": 13043, "t": 47.95}
+{"type": "tick", "lb": 6, "iters": 6, "t": 60.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 75.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 90.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 105.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 120.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 135.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 150.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 165.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 180.06}
+{"type": "tick", "lb": 6, "iters": 6, "t": 195.06}
+{"type": "tick", "lb": 6, "iters": 6, "t": 210.06}
+{"type": "tick", "lb": 6, "iters": 6, "t": 225.06}
+{"type": "tick", "lb": 6, "iters": 6, "t": 240.06}
+{"type": "tick", "lb": 6, "iters": 6, "t": 255.06}
+{"type": "tick", "lb": 6, "iters": 6, "t": 270.06}
+{"type": "tick", "lb": 6, "iters": 6, "t": 285.06}
+{"type": "timer_fire", "lb": 6, "iters": 6, "t": 300.05}
+{"type": "tick", "lb": 6, "iters": 6, "t": 300.06}
+{"type": "end", "status": "INTERRUPTED", "lb": 6, "iters": 6, "t": 300.14}

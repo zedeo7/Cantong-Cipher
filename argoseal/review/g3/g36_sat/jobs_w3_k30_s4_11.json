@@ -1,0 +1,10 @@
+[
+ {"tag":"w3_k30_s4_cms_t300","backend":"cms","K":30,"time":300,"threads":1,"s":4},
+ {"tag":"w3_k30_s5_cms_t300","backend":"cms","K":30,"time":300,"threads":1,"s":5},
+ {"tag":"w3_k30_s6_cms_t300","backend":"cms","K":30,"time":300,"threads":1,"s":6},
+ {"tag":"w3_k30_s7_cms_t300","backend":"cms","K":30,"time":300,"threads":1,"s":7},
+ {"tag":"w3_k30_s8_cms_t300","backend":"cms","K":30,"time":300,"threads":1,"s":8},
+ {"tag":"w3_k30_s9_cms_t300","backend":"cms","K":30,"time":300,"threads":1,"s":9},
+ {"tag":"w3_k30_s10_cms_t300","backend":"cms","K":30,"time":300,"threads":1,"s":10},
+ {"tag":"w3_k30_s11_cms_t300","backend":"cms","K":30,"time":300,"threads":1,"s":11}
+]

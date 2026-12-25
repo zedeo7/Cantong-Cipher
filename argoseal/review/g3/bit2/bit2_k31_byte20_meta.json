@@ -1,0 +1,11 @@
+{
+  "tag": "bit2_k31_byte20",
+  "k": 31,
+  "nvars": 81665,
+  "nclauses": 822723,
+  "extra": [
+    "byte20"
+  ],
+  "encoding": "Tseitin XOR chain (4 clauses per 2-input XOR) + totalizer; WLOG x_byte0!=0",
+  "cnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\bit2\\bit2_k31_byte20.cnf"
+}

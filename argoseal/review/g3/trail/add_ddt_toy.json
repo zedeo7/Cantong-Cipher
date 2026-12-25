@@ -1,0 +1,164 @@
+{
+ "add_ddt": [
+  {
+   "w": 4,
+   "max_prob_nonzero_input_diff": 1.0,
+   "max_prob_witness_alpha_beta_gamma_count": [
+    0,
+    8,
+    8,
+    256
+   ],
+   "max_prob_alpha_beta_both_nonzero": 1.0,
+   "witness_both_nonzero": [
+    8,
+    8,
+    0,
+    256
+   ],
+   "max_prob_gamma_equals_alpha_xor_beta": 1.0,
+   "witness_xor_linearised": [
+    0,
+    8,
+    8
+   ],
+   "min_prob_gamma_equals_alpha_xor_beta": 0.125,
+   "witness_xor_linearised_min": [
+    0,
+    7,
+    7
+   ],
+   "max_prob_gamma_equals_alpha_xor_beta_alpha_beta_both_nonzero": 1.0,
+   "witness_xor_both_nonzero_max": [
+    8,
+    8,
+    0
+   ],
+   "min_prob_gamma_equals_alpha_xor_beta_alpha_beta_both_nonzero": 0.125,
+   "witness_xor_both_nonzero_min": [
+    1,
+    6,
+    7
+   ]
+  },
+  {
+   "w": 5,
+   "max_prob_nonzero_input_diff": 1.0,
+   "max_prob_witness_alpha_beta_gamma_count": [
+    0,
+    16,
+    16,
+    1024
+   ],
+   "max_prob_alpha_beta_both_nonzero": 1.0,
+   "witness_both_nonzero": [
+    16,
+    16,
+    0,
+    1024
+   ],
+   "max_prob_gamma_equals_alpha_xor_beta": 1.0,
+   "witness_xor_linearised": [
+    0,
+    16,
+    16
+   ],
+   "min_prob_gamma_equals_alpha_xor_beta": 0.0625,
+   "witness_xor_linearised_min": [
+    0,
+    15,
+    15
+   ],
+   "max_prob_gamma_equals_alpha_xor_beta_alpha_beta_both_nonzero": 1.0,
+   "witness_xor_both_nonzero_max": [
+    16,
+    16,
+    0
+   ],
+   "min_prob_gamma_equals_alpha_xor_beta_alpha_beta_both_nonzero": 0.0625,
+   "witness_xor_both_nonzero_min": [
+    1,
+    14,
+    15
+   ]
+  },
+  {
+   "w": 6,
+   "max_prob_nonzero_input_diff": 1.0,
+   "max_prob_witness_alpha_beta_gamma_count": [
+    0,
+    32,
+    32,
+    4096
+   ],
+   "max_prob_alpha_beta_both_nonzero": 1.0,
+   "witness_both_nonzero": [
+    32,
+    32,
+    0,
+    4096
+   ],
+   "max_prob_gamma_equals_alpha_xor_beta": 1.0,
+   "witness_xor_linearised": [
+    0,
+    32,
+    32
+   ],
+   "min_prob_gamma_equals_alpha_xor_beta": 0.03125,
+   "witness_xor_linearised_min": [
+    0,
+    31,
+    31
+   ],
+   "max_prob_gamma_equals_alpha_xor_beta_alpha_beta_both_nonzero": 1.0,
+   "witness_xor_both_nonzero_max": [
+    32,
+    32,
+    0
+   ],
+   "min_prob_gamma_equals_alpha_xor_beta_alpha_beta_both_nonzero": 0.03125,
+   "witness_xor_both_nonzero_min": [
+    1,
+    30,
+    31
+   ]
+  }
+ ],
+ "add_degree": [
+  {
+   "output_bit_degrees_low_to_high": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "max_degree": 4,
+   "w": 4
+  },
+  {
+   "output_bit_degrees_low_to_high": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "max_degree": 5,
+   "w": 5
+  },
+  {
+   "output_bit_degrees_low_to_high": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "max_degree": 6,
+   "w": 6
+  }
+ ],
+ "note": "Toy facts about w-bit modular addition only; not a trail bound for ChaCha-32 or P_T and not extrapolated.",
+ "elapsed_s": 0.08
+}

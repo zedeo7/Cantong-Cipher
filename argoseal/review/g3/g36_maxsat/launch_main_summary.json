@@ -1,0 +1,67 @@
+{
+  "started": "2026-12-26T00:23:35",
+  "time_limit_s": 300.0,
+  "wall_s": 345.0,
+  "runs": [
+    {
+      "tag": "p2_h1e_g3",
+      "pid": 9224,
+      "returncode": 0,
+      "status": "INTERRUPTED"
+    },
+    {
+      "tag": "p2_h1e_g3_adapt",
+      "pid": 16064,
+      "returncode": 0,
+      "status": "INTERRUPTED"
+    },
+    {
+      "tag": "p2_h1e_g42_adapt_minz",
+      "pid": 11576,
+      "returncode": 1,
+      "status": "STARTED"
+    },
+    {
+      "tag": "p2_h1e_cadical195",
+      "pid": 14908,
+      "returncode": 1,
+      "status": "unreadable"
+    },
+    {
+      "tag": "p2_h0_g3_adapt",
+      "pid": 22356,
+      "returncode": 0,
+      "status": "INTERRUPTED"
+    },
+    {
+      "tag": "p2_h0_cadical195",
+      "pid": 10928,
+      "returncode": 1,
+      "status": "STARTED"
+    },
+    {
+      "tag": "p2_flate_g3_adapt",
+      "pid": 4428,
+      "returncode": 0,
+      "status": "INTERRUPTED"
+    },
+    {
+      "tag": "p2_h1e_g3_trim1",
+      "pid": 8940,
+      "returncode": 0,
+      "status": "INTERRUPTED"
+    },
+    {
+      "tag": "p2_dec_h1e_k30_cadical195",
+      "pid": 9544,
+      "returncode": 1,
+      "status": "STARTED"
+    },
+    {
+      "tag": "p2_dec_h1e_k30_g3",
+      "pid": 14176,
+      "returncode": 0,
+      "status": "TIMEOUT"
+    }
+  ]
+}

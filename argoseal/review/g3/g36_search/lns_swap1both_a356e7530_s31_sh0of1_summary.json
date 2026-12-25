@@ -1,0 +1,21 @@
+{
+  "tag": "lns_swap1both_a356e7530_s31_sh0of1",
+  "phase": "swap1both",
+  "limit": 0,
+  "n": 1000,
+  "seed": 31,
+  "shard": 0,
+  "nshards": 1,
+  "total": 279552,
+  "dim_hist": {
+    "0": 279552
+  },
+  "dimpos": 0,
+  "scalar_evals": 0,
+  "random_evals": 0,
+  "anchor": "356e7530",
+  "pool_unique": 0,
+  "best": null,
+  "seconds": 299.09285497665405,
+  "hit": false
+}

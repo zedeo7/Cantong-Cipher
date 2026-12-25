@@ -1,0 +1,1 @@
+argoseal selftest: 通过（A1；T1/T1X；A2 Vault/KEM 槽、A2-S/A2-X 往返与篡改）

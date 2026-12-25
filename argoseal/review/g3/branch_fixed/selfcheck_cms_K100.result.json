@@ -1,0 +1,71 @@
+{
+  "tag": "selfcheck_cms_K100",
+  "started_local": "2026-12-25T22:10:02",
+  "solver_name": "cryptosat",
+  "solver_python_class": null,
+  "pysat_version": "1.9.dev27",
+  "python_version": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "with_proof": true,
+  "cnf": "selfcheck_cms_K100.cnf",
+  "cnf_sha256": "1490f6d6d11965102e5ed9d86d3ee61540b2a96aa7c13f3846f7acd72155a50e",
+  "cnf_bytes": 407428,
+  "K": 100,
+  "encoding": "totalizer",
+  "fix0": true,
+  "input_nonzero_clause": true,
+  "output_nonzero_clause": true,
+  "activity_vars": 256,
+  "num_original_clauses": 16803,
+  "num_vars": 1152,
+  "cardinality_clauses": 9025,
+  "line_stats": {
+    "line_groups": 48,
+    "blocking_clauses": 7776,
+    "allowed_assignments_per_line": 94,
+    "blocked_assignments_per_line": 162
+  },
+  "layer_mode_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "forbidden_layer_mode_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "result": "ERROR",
+  "error": "RuntimeError('CryptoMiniSat Python binding does not export DRUP')",
+  "elapsed_s": 0.035,
+  "finished_local": "2026-12-25T22:10:02"
+}

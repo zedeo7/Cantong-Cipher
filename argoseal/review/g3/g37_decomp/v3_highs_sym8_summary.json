@@ -1,0 +1,16 @@
+{
+  "tag": "v3_highs_sym8",
+  "final": "STOPPED_BY_LEAD_AT_LAST_CHECKPOINT",
+  "iters": 75,
+  "elapsed_s": 296.37,
+  "seed_rows": 13067,
+  "rows_total": 14867,
+  "new_rows": 1800,
+  "new_base_cuts": 225,
+  "kinds": {
+    "rank_zero_02": 75,
+    "rank_zero_03": 75,
+    "rank_zero_13": 75
+  },
+  "stopped_note": "forced stop by lead; cuts are exactly the last checkpoint"
+}

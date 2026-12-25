@@ -1,0 +1,30 @@
+{
+  "out": "check_w1_s1.cnf",
+  "cube": {
+    "w0": 1,
+    "s": 1
+  },
+  "nvars": 172050,
+  "nclauses": 281170,
+  "meta": {
+    "K": 31,
+    "cube": {
+      "w0": 1,
+      "s": 1
+    },
+    "line6": true,
+    "byte20": true,
+    "card": "cardnetwrk",
+    "tseitin": true,
+    "nvars": 172050,
+    "nclauses_total": 281170,
+    "nxor_native": 0,
+    "nxor_eqs": 1536,
+    "nxor2_gates": 7296,
+    "line6_clauses": 211920,
+    "card_end_atmost_clauses": 28753,
+    "card_byte20_clauses": 4414,
+    "cube_w0_clauses": 41,
+    "cube_s_clauses": 377
+  }
+}

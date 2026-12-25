@@ -1,0 +1,22 @@
+see console json; tag=cms_bit_k33_totalizer_t8
+{
+  "tag": "cms_bit_k33_totalizer_t8",
+  "k": 33,
+  "solver": "pycryptosat 5.19.0 native XOR",
+  "encoding": "totalizer",
+  "threads": 8,
+  "lowbit_case": null,
+  "wlog": "x_byte0 != 0 (cyclic tensor-axis shifts only, no scalar normalization)",
+  "result": "SAT",
+  "seconds": 306.105,
+  "nvars": 11264,
+  "card_clauses": 534017,
+  "proof": "none: Python binding exposes no proof object",
+  "x_hex": "1c1404000004101c04001c14101c0004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "y_hex": "0000000000000c000800000000000000000000000000080004000000000000000000000000000400040000000000000000000000000004000c00000000000000",
+  "wt_bit_x": 22,
+  "wt_bit_y": 10,
+  "sum": 32,
+  "wt_byte_x": 12,
+  "wt_byte_y": 8
+}

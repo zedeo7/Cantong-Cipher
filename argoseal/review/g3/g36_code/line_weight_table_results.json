@@ -1,0 +1,100 @@
+{
+  "f": {
+    "1_4": {
+      "status": "OPTIMAL",
+      "value": 6,
+      "wt_in": 1,
+      "wt_out": 5,
+      "wall": 0.025768100000000002
+    },
+    "2_3": {
+      "status": "OPTIMAL",
+      "value": 6,
+      "wt_in": 2,
+      "wt_out": 4,
+      "wall": 0.034985600000000006
+    },
+    "2_4": {
+      "status": "OPTIMAL",
+      "value": 8,
+      "wt_in": 3,
+      "wt_out": 5,
+      "wall": 0.046409700000000005
+    },
+    "3_2": {
+      "status": "OPTIMAL",
+      "value": 6,
+      "wt_in": 3,
+      "wt_out": 3,
+      "wall": 0.040127
+    },
+    "3_3": {
+      "status": "OPTIMAL",
+      "value": 8,
+      "wt_in": 4,
+      "wt_out": 4,
+      "wall": 0.11556620000000001
+    },
+    "3_4": {
+      "status": "OPTIMAL",
+      "value": 10,
+      "wt_in": 5,
+      "wt_out": 5,
+      "wall": 0.5239447
+    },
+    "4_1": {
+      "status": "OPTIMAL",
+      "value": 12,
+      "wt_in": 11,
+      "wt_out": 1,
+      "wall": 0.0279007
+    },
+    "4_2": {
+      "status": "OPTIMAL",
+      "value": 8,
+      "wt_in": 6,
+      "wt_out": 2,
+      "wall": 0.11579
+    },
+    "4_3": {
+      "status": "OPTIMAL",
+      "value": 10,
+      "wt_in": 5,
+      "wt_out": 5,
+      "wall": 0.5233904
+    },
+    "4_4": {
+      "status": "OPTIMAL",
+      "value": 8,
+      "wt_in": 4,
+      "wt_out": 4,
+      "wall": 0.0173365
+    }
+  },
+  "witness": {},
+  "brute_4_1": [
+    12,
+    0,
+    1
+  ],
+  "brute_s2_by_t": {
+    "3": [
+      6,
+      [
+        0,
+        1
+      ],
+      1,
+      1
+    ],
+    "4": [
+      8,
+      [
+        0,
+        1
+      ],
+      1,
+      2
+    ]
+  }
+}

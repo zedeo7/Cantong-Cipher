@@ -1,0 +1,15 @@
+[
+  {"tag":"r1_cadical195_totalizer_fix0", "K":19, "solver":"cadical195", "encoding":"totalizer", "timeout":180, "no_proof":false},
+  {"tag":"r1_cadical153_totalizer_fix0", "K":19, "solver":"cadical153", "encoding":"totalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_cadical300_totalizer_fix0", "K":19, "solver":"cadical300", "encoding":"totalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_kissat404_totalizer_fix0", "K":19, "solver":"kissat404", "encoding":"totalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_glucose42_totalizer_fix0", "K":19, "solver":"glucose42", "encoding":"totalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_mergesat3_totalizer_fix0", "K":19, "solver":"mergesat3", "encoding":"totalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_maplesat_totalizer_fix0", "K":19, "solver":"maplesat", "encoding":"totalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_maplechrono_totalizer_fix0", "K":19, "solver":"maplechrono", "encoding":"totalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_lingeling_totalizer_fix0", "K":19, "solver":"lingeling", "encoding":"totalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_cadical195_seqcounter_fix0", "K":19, "solver":"cadical195", "encoding":"seqcounter", "timeout":180, "no_proof":true},
+  {"tag":"r1_cadical195_cardnetwrk_fix0", "K":19, "solver":"cadical195", "encoding":"cardnetwrk", "timeout":180, "no_proof":true},
+  {"tag":"r1_cadical195_kmtotalizer_fix0", "K":19, "solver":"cadical195", "encoding":"kmtotalizer", "timeout":180, "no_proof":true},
+  {"tag":"r1_cadical195_totalizer_nofix", "K":19, "solver":"cadical195", "encoding":"totalizer", "timeout":180, "nofix":true, "no_proof":true}
+]

@@ -1,0 +1,12 @@
+{
+  "tag": "bit_k34_seqcounter",
+  "k": 34,
+  "encoding": "seqcounter",
+  "threads": 1,
+  "result": "UNKNOWN",
+  "seconds": 60.00025296211243,
+  "nvars": 34684,
+  "card_clauses": 68276,
+  "solver": "pycryptosat 5.19.0",
+  "proof": "none (Python binding exposes no proof object)"
+}

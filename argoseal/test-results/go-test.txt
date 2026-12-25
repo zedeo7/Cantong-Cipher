@@ -1,0 +1,7 @@
+ok  	argoseal	14.351s
+ok  	argoseal/cmd/argoseal	2.876s
+?   	argoseal/cmd/t64lab	[no test files]
+ok  	argoseal/internal/privatefs	0.026s
+?   	argoseal/review	[no test files]
+?   	argoseal/review/a2verify	[no test files]
+?   	argoseal/review/t1verify	[no test files]

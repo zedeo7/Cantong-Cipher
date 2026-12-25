@@ -1,0 +1,20 @@
+{
+  "tag": "smoke3_h1e_g3",
+  "wcnf": "review\\g3\\g36_maxsat\\layered_H1E.wcnf",
+  "solver": "g3",
+  "adapt": false,
+  "exhaust": false,
+  "minz": false,
+  "trim": 0,
+  "time_limit_s": 20.0,
+  "started": "2026-12-26T00:10:39",
+  "status": "INTERRUPTED",
+  "n_hard": 82673,
+  "n_soft": 1024,
+  "nv": 22752,
+  "wall_s": 20.37,
+  "formula_loaded_s": 0.2,
+  "lb": 12,
+  "iterations": 12,
+  "interrupted": true
+}

@@ -1,0 +1,38 @@
+{
+ "sanity_m1": {
+  "1": {
+   "formula": 2,
+   "brute": 2,
+   "match": true
+  },
+  "2": {
+   "formula": 5,
+   "brute": 5,
+   "match": true
+  },
+  "3": {
+   "formula": 16,
+   "brute": 16,
+   "match": true
+  },
+  "4": {
+   "formula": 67,
+   "brute": 67,
+   "match": true
+  }
+ },
+ "sanity_m2_r1": {
+  "formula": 3,
+  "expected": 3
+ },
+ "sanity_m3_r2": {
+  "formula": 37,
+  "brute_RREF_submodules": 37,
+  "match": true
+ },
+ "subspaces_of_FixLambda": 417199,
+ "lambda_GF2_invariant_subspace_count": 5820362392052000173637473885519430270853602667292785241552735779168969728308767815652633806731506102545286427327040468977016863977425079102501765365890726173619958039057938427086773451122503697278765739617945214551865334722229849448722527858601591321435702546003697165538736512290947915799231118073319424983575,
+ "digits": 310,
+ "comment": "exact number of R-submodules of R^8 (R=F2[eps]/eps^64); Birkhoff/Hall formula + DP; equals the number of subgroups of (Z/2^64)^8 by the standard equinumerosity; formula checked against direct RREF enumeration for small m,r",
+ "runtime_seconds": 0.03356742858886719
+}

@@ -1,0 +1,43 @@
+=== t64lab: T64-2 / TEM-512 rev.1 (EXPERIMENTAL) ===
+mode=full seed=1949442086 generated=2026-12-25T10:16:37Z
+go=go1.27.5 os=windows arch=amd64 num_cpu=24 gomaxprocs=1 processor="AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD"
+overall_local_checks=true
+
+[G0] KAT / key derivation / public permutation
+  pass=true output=6d057983023a2bd04a086942fedfff04ea4ae244da1a2758dc9ab4a7073cf0639f5767dbc52f3a6cdfcef3b2a62d6439d0477e0f65e0c351068b58acfd295a8d
+  expected_output=6d057983023a2bd04a086942fedfff04ea4ae244da1a2758dc9ab4a7073cf0639f5767dbc52f3a6cdfcef3b2a62d6439d0477e0f65e0c351068b58acfd295a8d
+  K_in=96d3084729de90d539573aa13cb86c5abe1f1ff20b7f1cafdd9faa4d8df98ff493130f2483d804b8a630cddc6139d1c4ea4b1c6eb473fd998b510c6b90aae456
+  K_out=be4062d3508e7fb5a81527c076c5c8334ceca4a98d1f84ab59ce009441d1e44e584c90dcd52ab90c4913c0c16ba5ccadb6e315804ba432cb2e572445e43d5c45
+  RC0=9c48ee7bf84c0fdc102adeb835045152a0d26ebb6910ced948f77f320d04ca9ad4e4489ccde067ccef28789cec901d66268600a07438dcdbbd142723a67e9f4d
+  RC1=8d61a4dd7cb2355d1beb3a29b7f95a6464a9104e18663ba60265fb928fbac194869145fc2629b2a3daf6555cc1746c7adf4a47613cee4b8eaf9ba1255b93d32a
+  independent_kdf_match=true independent_rc_c20c_wrapper_match=true inverse_roundtrip=true
+
+[G1] Round trips / boundaries / input immutability
+  pass=true cases=2048 forward_inverse_pass=2048 inverse_forward_pass=2048 max_frame_bytes=1048577
+  input_unchanged_checked=true tail_preserved_checked=true no_input_aliasing_checked=true
+  boundary lengths tested: [0 1 63 64 65 127 128 129 255 256 257 511 512 513 1023 1024 1025 4096 4159 1048577]
+
+[G2] Statistical / structural probes (finite samples; not a proof)
+  avalanche: samples=4096 mean=256.1279 stddev=11.2164 min=214 max=300 expected_mean=256.0 expected_stddev=11.3137
+  output-bit bias: samples=8192 overall_one_prob=0.49999475 per_bit_min=0.48388672 per_bit_max=0.51879883 max_abs_dev=0.01879883 at_bit=257 chi_square=543.563 (df=511; unbiased reference mean=511.0 std=31.969)
+  fixed-point probes: zero_fixed_by_raw_c20=true zero_fixed_by_c20c=false zero_fixed_by_p_t=false any_probe_fixed=false P_T(0)=696e15b8b41d8ca93948d13fac9c0b3a927ca99c70c600fa71d8e48524200297140b59535dcb1996c65f5637b8ed7b94cac516894cc0735de0ca06df95afd45c
+  symmetry on ascending input: lambda=(dr=0,dc=2); commutes: raw_C20=true C20c=false Lambda=false P_T=false
+  commuting word-grid translations: raw_C20=[{0 1} {0 2} {0 3}] C20c=[] Lambda=[{1 0} {2 0} {3 0}] P_T=[]
+
+[G1/perf] Single-thread throughput
+  buffer_bytes=16777216 runs=3 forward_mb_s=39.416 inverse_mb_s=41.969 forward_blocks_s=645794.2 inverse_blocks_s=687620.2 roundtrip_ok=true
+  forward_seconds=[0.4075296 0.405925 0.4027478]
+  inverse_seconds=[0.3812337 0.3798317 0.3855117]
+  machine=windows/amd64 AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD; one ForwardFrame or InverseFrame call per run on a pre-filled buffer; includes result allocation and copy; GOMAXPROCS=1; buffer size is a multiple of 64 bytes
+
+[G3] NOT completed (must not be read as passed)
+  - Full-round and reduced-round differential/linear trail bounds with MILP/SAT/SMT (including ARX-aware models): NOT performed.
+  - Algebraic degree, division property, integral/zero-sum, impossible-differential and boomerang analysis: NOT performed.
+  - Complete invariant-subspace / affine-subspace / low-rank commutant search for P_T beyond the named column rotation and the 15 word-grid translations: NOT performed.
+  - Statistical differential/linear/rotational distinguishers with specified query/time advantage, key recovery, MITM, slide and related-key analysis: NOT performed.
+  - Exact query-model accounting or proof for two-key Even-Mansour with HKDF-derived K_in/K_out (shared 256-bit AK root); RKA and quantum/QROM security: NOT established.
+  - Independent human cryptanalysis, comparison with the Mennink-Neves EM-ChaCha distinguisher at full scale, and external implementation review: NOT performed.
+  - Full side-channel / fault-injection (DFA etc.) evaluation: NOT performed.
+  - G4/G5 public expert review, external audit and AEAD-composition proof: NOT performed.
+
+DISCLAIMER: T64-2/TEM-512 is an unvalidated research candidate. KAT, round trips, avalanche, bit bias, fixed-point and symmetry probes are consistency/statistical checks; they cannot prove security. G3 cryptanalysis and G4/G5 external review remain outstanding.

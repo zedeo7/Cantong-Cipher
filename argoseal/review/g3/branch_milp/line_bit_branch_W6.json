@@ -1,0 +1,57 @@
+{
+  "d_line": 6,
+  "proved": true,
+  "max_input_weight_enumerated": 5,
+  "witness_x": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "witness_Mx": [
+    2,
+    1,
+    1,
+    3
+  ],
+  "log": [
+    {
+      "w": 1,
+      "enumerated": 32,
+      "min_total_at_w": 6,
+      "overall_best": 6,
+      "elapsed_s": 0.0
+    },
+    {
+      "w": 2,
+      "enumerated": 496,
+      "min_total_at_w": 6,
+      "overall_best": 6,
+      "elapsed_s": 0.0
+    },
+    {
+      "w": 3,
+      "enumerated": 4960,
+      "min_total_at_w": 6,
+      "overall_best": 6,
+      "elapsed_s": 0.0
+    },
+    {
+      "w": 4,
+      "enumerated": 35960,
+      "min_total_at_w": 7,
+      "overall_best": 6,
+      "elapsed_s": 0.02
+    },
+    {
+      "w": 5,
+      "enumerated": 201376,
+      "min_total_at_w": 8,
+      "overall_best": 6,
+      "elapsed_s": 0.19
+    }
+  ],
+  "elapsed_s": 0.18691134452819824,
+  "witness_recheck_ok": true,
+  "witness_bit_weight": 6
+}

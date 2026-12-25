@@ -1,0 +1,13 @@
+{
+  "tag": "p2_dec_h1e_k30_g3",
+  "cnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\g36_maxsat\\layered_H1E_K30.cnf",
+  "solver": "g3",
+  "time_limit_s": 300.0,
+  "with_proof": false,
+  "started": "2026-12-26T00:17:50",
+  "status": "TIMEOUT",
+  "nv": 32992,
+  "n_clauses": 616690,
+  "wall_s": 301.54,
+  "solver_time_s": 301.52
+}

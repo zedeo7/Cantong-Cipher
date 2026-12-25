@@ -1,0 +1,154 @@
+[
+    {
+        "tag":  "s4_k30_w1_cadical_t900",
+        "backend":  "cadical",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  1,
+        "s":  4,
+        "proof":  true
+    },
+    {
+        "tag":  "s4_k30_w1_cms_t900",
+        "backend":  "cms",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  1,
+        "s":  4
+    },
+    {
+        "tag":  "s4_k30_w2_cadical_t900",
+        "backend":  "cadical",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  2,
+        "s":  4,
+        "proof":  true
+    },
+    {
+        "tag":  "s4_k30_w2_cms_t900",
+        "backend":  "cms",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  2,
+        "s":  4
+    },
+    {
+        "tag":  "s4_k30_w3_cadical_t900",
+        "backend":  "cadical",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  3,
+        "s":  4,
+        "proof":  true
+    },
+    {
+        "tag":  "s4_k30_w3_cms_t900",
+        "backend":  "cms",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  3,
+        "s":  4
+    },
+    {
+        "tag":  "s4_k30_w4_cadical_t900",
+        "backend":  "cadical",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  4,
+        "s":  4,
+        "proof":  true
+    },
+    {
+        "tag":  "s4_k30_w4_cms_t900",
+        "backend":  "cms",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  4,
+        "s":  4
+    },
+    {
+        "tag":  "s4_k30_w5_cadical_t900",
+        "backend":  "cadical",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  5,
+        "s":  4,
+        "proof":  true
+    },
+    {
+        "tag":  "s4_k30_w5_cms_t900",
+        "backend":  "cms",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  5,
+        "s":  4
+    },
+    {
+        "tag":  "s4_k30_w6_cadical_t900",
+        "backend":  "cadical",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  6,
+        "s":  4,
+        "proof":  true
+    },
+    {
+        "tag":  "s4_k30_w6_cms_t900",
+        "backend":  "cms",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  6,
+        "s":  4
+    },
+    {
+        "tag":  "s4_k30_w7_cadical_t900",
+        "backend":  "cadical",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  7,
+        "s":  4,
+        "proof":  true
+    },
+    {
+        "tag":  "s4_k30_w7_cms_t900",
+        "backend":  "cms",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  7,
+        "s":  4
+    },
+    {
+        "tag":  "s4_k30_w8_cadical_t900",
+        "backend":  "cadical",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  8,
+        "s":  4,
+        "proof":  true
+    },
+    {
+        "tag":  "s4_k30_w8_cms_t900",
+        "backend":  "cms",
+        "K":  30,
+        "time":  900,
+        "threads":  1,
+        "w0":  8,
+        "s":  4
+    }
+]

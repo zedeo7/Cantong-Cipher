@@ -1,0 +1,9 @@
+{
+  "rounds": 2,
+  "W": 1,
+  "timeout_ms": 110000,
+  "result": "UNSAT",
+  "elapsed_seconds": 63.069,
+  "solver": "z3 5.5.0",
+  "random_seed_set": false
+}

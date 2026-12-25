@@ -1,0 +1,73 @@
+{
+  "script": "review/g3/em2/em2_theory_checks.py",
+  "status": "toy/verification only; not a security proof of T64-2",
+  "kat": {
+    "kat_ak_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "kat_h_full_hex": "ad8f47f077b2fe3dd61a3205018bb4981aec57810c55affec2f5ca18a2495d7b",
+    "info_in_hex": "4152475345414c332f74656e736f7236342d76322f6b65792d696e2f7631000005000200010001",
+    "info_out_hex": "4152475345414c332f74656e736f7236342d76322f6b65792d6f75742f7631000005000200010001",
+    "k_in_matches_vector": true,
+    "k_out_matches_vector": true,
+    "label_prefixes_differ": true,
+    "salt_is_public_h_full_hex": "ad8f47f077b2fe3dd61a3205018bb4981aec57810c55affec2f5ca18a2495d7b",
+    "note": "HKDF-Extract's HMAC key is the public salt H_full; AK is the IKM (message)."
+  },
+  "toy_uniformity": {
+    "n": 2,
+    "N": 4,
+    "permutations": 24,
+    "joint_triples": 384,
+    "each_E_count": 16,
+    "for_every_fixed_K1_K2_P_to_E_is_a_bijection": true,
+    "support_is_all_permutations": true,
+    "uniform_for_each_fixed_K1_with_uniform_K2": true,
+    "conclusion": "P uniform + K1,K2 uniform (or K1 fixed) => E exactly uniform when there is no P oracle; q_P=0 advantage is 0."
+  },
+  "toy_identity_counterexample": {
+    "n": 2,
+    "identity_E_support_size": 4,
+    "identity_E_values": {
+      "(0, 1, 2, 3)": 4,
+      "(1, 0, 3, 2)": 4,
+      "(2, 3, 0, 1)": 4,
+      "(3, 2, 1, 0)": 4
+    },
+    "number_of_translations": 4,
+    "total_permutations": 24,
+    "two_query_test": "query E(0), E(1); accept (real) iff E(0) xor E(1) == 1",
+    "real_accept_prob_toy": 1.0,
+    "ideal_accept_prob_toy": 0.3333333333333333,
+    "advantage_toy": 0.6666666666666667,
+    "n512_advantage": "1 - 1/(2**512 - 1)",
+    "note": "This uses only E queries (no P oracle), so even the construction-only distribution is non-uniform for fixed P=identity at n=512."
+  },
+  "toy_fixed_public_prp_trivial": {
+    "n": 2,
+    "queries": 1,
+    "distinguisher": "query O(0); accept iff O(0) == P(0) for the public fixed P",
+    "fixed_P_accept_prob": 1.0,
+    "random_permutation_accept_prob": 0.25,
+    "advantage": 0.75,
+    "formula": "1 - 2**-n",
+    "conclusion": "For every fixed public P (not just identity), Adv^prp_P(1) >= 1 - 2^-n; the P-PRP assumption is false, not OPEN."
+  },
+  "toy_entropy": {
+    "support_toy": {
+      "root_bits": 8,
+      "derived_bytes": 32,
+      "distinct_joint_outputs": 256,
+      "support_upper_bound": 256,
+      "total_output_space": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+      "TV_distance_from_uniform_lower_bound": 1.0,
+      "TV_distance_from_uniform_lower_bound_exact": "1 - 256/2**256 = 1 - 2**-248",
+      "note": "A 256-bit root cannot be information-theoretically uniform on 1024/1280 output bits; only computational pseudorandomness is possible."
+    },
+    "public_tag_toy": {
+      "secret_bits": 16,
+      "public_tag_bits": 8,
+      "average_candidates_per_tag": 256.0,
+      "empirical_H(secret|tag)_bits": 7.997009666529083,
+      "note": "Ideal-MAC proxy only: the real header_tag is 128 bits under AK; this toy illustrates the conditioning direction, not a theorem about SHA-256 or XChaCha20-Poly1305."
+    }
+  }
+}

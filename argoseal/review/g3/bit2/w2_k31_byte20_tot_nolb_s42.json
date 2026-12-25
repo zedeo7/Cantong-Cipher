@@ -1,0 +1,20 @@
+{
+  "tag": "w2_k31_byte20_tot_nolb_s42",
+  "k": 31,
+  "solver": "pycryptosat 5.19.0 native XOR",
+  "encoding": "totalizer",
+  "threads": 4,
+  "seed": 42,
+  "options": [],
+  "extra_redundant_constraints": [
+    "byte20"
+  ],
+  "lowbit_case": null,
+  "build_seconds": 1.138,
+  "nvars": 12290,
+  "extra_card_clauses": 543042,
+  "wlog": "x_byte0 != 0 via cyclic tensor-axis shifts (weight-preserving); optional exhaustive lowbit case split",
+  "proof": "pycryptosat Python binding exposes no DRUP/proof export",
+  "seconds": 600.033,
+  "result": "UNKNOWN"
+}

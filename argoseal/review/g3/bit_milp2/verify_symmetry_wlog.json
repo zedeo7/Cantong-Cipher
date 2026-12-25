@@ -1,0 +1,8 @@
+{
+  "checks": 600,
+  "failures": 0,
+  "weight_preserved": true,
+  "transitive_positions_covered": 64,
+  "sigma_perm": true,
+  "pass": true
+}

@@ -1,0 +1,11 @@
+{
+  "d": 2,
+  "status": "Optimal",
+  "objective": 8.0,
+  "weights": [
+    4,
+    16,
+    4
+  ],
+  "mip_gap": 0.0
+}

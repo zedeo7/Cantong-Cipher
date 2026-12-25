@@ -1,0 +1,205 @@
+{
+  "runs": {
+    "v3_cp_sym8": {
+      "summary_file": "v3_cp_sym8_summary.json",
+      "final": "STOPPED_BY_LEAD_AT_LAST_CHECKPOINT",
+      "iters": 200,
+      "elapsed_s": 366.4,
+      "rows_total": 16827,
+      "new_rows_state": 3760,
+      "new_distinct_keys": 3760,
+      "new_base_or_sym_rows": 470,
+      "new_sym_rows": 3290,
+      "new_by_layers": {
+        "0123": 184,
+        "013": 184,
+        "02": 1088,
+        "023": 184,
+        "03": 1600,
+        "13": 520
+      },
+      "new_by_kind_exact": {
+        "minw_34": 12,
+        "minw_34_sym": 84,
+        "minw_46": 8,
+        "minw_46_sym": 56,
+        "minw_48": 4,
+        "minw_48_sym": 28,
+        "minw_52": 16,
+        "minw_52_sym": 112,
+        "minw_54": 16,
+        "minw_54_sym": 112,
+        "minw_56": 8,
+        "minw_56_sym": 56,
+        "minw_60": 28,
+        "minw_60_sym": 196,
+        "rank_zero": 378,
+        "rank_zero_sym": 2646
+      },
+      "base_by_layers": {
+        "0123": 23,
+        "013": 23,
+        "02": 136,
+        "023": 23,
+        "03": 200,
+        "13": 65
+      },
+      "objective_trajectory": [
+        {
+          "it": 1,
+          "t": 2.09,
+          "objective": 20.0,
+          "dual_bound": 20.0
+        }
+      ],
+      "max_objective_seen": 20.0,
+      "mip_time_sum_s": 352.49,
+      "first_t": 2.09,
+      "last_t": 366.34,
+      "open_subsets_total": 0,
+      "witness_in_log": false
+    },
+    "v3_cp_sym16": {
+      "summary_file": "v3_cp_sym16_summary.json",
+      "final": "STOPPED_BY_LEAD_AT_LAST_CHECKPOINT",
+      "iters": 175,
+      "elapsed_s": 351.41,
+      "rows_total": 19673,
+      "new_rows_state": 6606,
+      "new_distinct_keys": 6606,
+      "new_base_or_sym_rows": 413,
+      "new_sym_rows": 6193,
+      "new_by_layers": {
+        "0123": 288,
+        "013": 288,
+        "02": 2016,
+        "023": 288,
+        "03": 2798,
+        "13": 928
+      },
+      "new_by_kind_exact": {
+        "minw_34": 12,
+        "minw_34_sym": 180,
+        "minw_46": 4,
+        "minw_46_sym": 60,
+        "minw_48": 8,
+        "minw_48_sym": 120,
+        "minw_52": 12,
+        "minw_52_sym": 180,
+        "minw_54": 12,
+        "minw_54_sym": 180,
+        "minw_56": 8,
+        "minw_56_sym": 120,
+        "minw_60": 16,
+        "minw_60_sym": 238,
+        "rank_zero": 341,
+        "rank_zero_sym": 5115
+      },
+      "base_by_layers": {
+        "0123": 18,
+        "013": 18,
+        "02": 126,
+        "023": 18,
+        "03": 175,
+        "13": 58
+      },
+      "objective_trajectory": [
+        {
+          "it": 1,
+          "t": 1.94,
+          "objective": 20.0,
+          "dual_bound": 20.0
+        }
+      ],
+      "max_objective_seen": 20.0,
+      "mip_time_sum_s": 338.29,
+      "first_t": 1.94,
+      "last_t": 351.36,
+      "open_subsets_total": 0,
+      "witness_in_log": false
+    },
+    "v3_highs_sym8": {
+      "summary_file": "v3_highs_sym8_summary.json",
+      "final": "STOPPED_BY_LEAD_AT_LAST_CHECKPOINT",
+      "iters": 75,
+      "elapsed_s": 296.37,
+      "rows_total": 14867,
+      "new_rows_state": 1800,
+      "new_distinct_keys": 1800,
+      "new_base_or_sym_rows": 225,
+      "new_sym_rows": 1575,
+      "new_by_layers": {
+        "02": 600,
+        "03": 600,
+        "13": 600
+      },
+      "new_by_kind_exact": {
+        "rank_zero": 225,
+        "rank_zero_sym": 1575
+      },
+      "base_by_layers": {
+        "02": 75,
+        "03": 75,
+        "13": 75
+      },
+      "objective_trajectory": [
+        {
+          "it": 1,
+          "t": 4.53,
+          "objective": 20.0,
+          "dual_bound": 20.0
+        }
+      ],
+      "max_objective_seen": 20.0,
+      "mip_time_sum_s": 286.7,
+      "first_t": 4.53,
+      "last_t": 296.27,
+      "open_subsets_total": 0,
+      "witness_in_log": false
+    }
+  },
+  "union": {
+    "new_unique_keys": 10926,
+    "overlaps": {
+      "cp_sym8_cp_sym16": 1240,
+      "cp_sym8_highs_sym8": 0,
+      "cp_sym16_highs_sym8": 0,
+      "all3": 0
+    },
+    "union_by_layers": {
+      "0123": 296,
+      "013": 296,
+      "02": 3464,
+      "023": 296,
+      "03": 4558,
+      "13": 2016
+    },
+    "base_or_sym": {
+      "base": 985,
+      "sym": 9941
+    },
+    "base_by_layers": {
+      "0123": 27,
+      "013": 27,
+      "02": 307,
+      "023": 27,
+      "03": 403,
+      "13": 194
+    },
+    "minw_hist_base": {
+      "34": 12,
+      "46": 8,
+      "48": 8,
+      "52": 16,
+      "54": 20,
+      "56": 8,
+      "60": 36
+    }
+  },
+  "seed": {
+    "n": 13067,
+    "sums": {
+      "20": 13067
+    }
+  }
+}

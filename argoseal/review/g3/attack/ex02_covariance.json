@@ -1,0 +1,215 @@
+{
+ "covariance_g": {
+  "d_hex": "8c6230c3cd485e8e8c6230c3cd485e8ee825118964140443e8251189641404433bcc300021707aaa3bcc300021707aaa9b922783d24643969b922783d2464396",
+  "e_hex": "968a9ef4cb4b6f39968a9ef4cb4b6f3966ccebdc97dcfa3266ccebdc97dcfa325c6710a0e75dded95c6710a0e75dded970d1e644677d98a470d1e644677d98a4",
+  "d_eq_e": false,
+  "d_nonzero": true,
+  "e_nonzero": true,
+  "probes": 65,
+  "passes": 65,
+  "same_c_on_both_sides_exists": false
+ },
+ "same_d_e_on_P_T": {
+  "probes": 65,
+  "passes": 0,
+  "first_fail_x0": true
+ },
+ "d_e_fixed_by_Lambda": {
+  "d": false,
+  "e": false
+ },
+ "defect_same_d_e_P_T": {
+  "samples": 600,
+  "defect_bitweight_mean": 256.34,
+  "random_reference_mean": 256.0,
+  "defect_bitweight_std_pop": 10.845939332303127,
+  "random_reference_std": 11.313708498984761,
+  "defect_bitweight_min": 227,
+  "defect_bitweight_max": 290,
+  "z_of_mean": 0.7361215932167187,
+  "rank_span_of_defects": 512,
+  "rank_affine_span_of_defects_Dx_xor_D0": 512,
+  "defects_equal_to_D0": 1,
+  "constant_block_defects": 0
+ },
+ "search_positive_control_C20c": {
+  "hits": [
+   {
+    "A": "T1",
+    "B": "T1",
+    "d_index": 3,
+    "d_hex": "8c6230c3cd485e8e8c6230c3cd485e8ee825118964140443e8251189641404433bcc300021707aaa3bcc300021707aaa9b922783d24643969b922783d2464396",
+    "e_hex": "968a9ef4cb4b6f39968a9ef4cb4b6f3966ccebdc97dcfa3266ccebdc97dcfa325c6710a0e75dded95c6710a0e75dded970d1e644677d98a470d1e644677d98a4"
+   },
+   {
+    "A": "T1",
+    "B": "lam",
+    "d_index": 3,
+    "d_hex": "8c6230c3cd485e8e8c6230c3cd485e8ee825118964140443e8251189641404433bcc300021707aaa3bcc300021707aaa9b922783d24643969b922783d2464396",
+    "e_hex": "968a9ef4cb4b6f39968a9ef4cb4b6f3966ccebdc97dcfa3266ccebdc97dcfa325c6710a0e75dded95c6710a0e75dded970d1e644677d98a470d1e644677d98a4"
+   },
+   {
+    "A": "lam",
+    "B": "T1",
+    "d_index": 3,
+    "d_hex": "8c6230c3cd485e8e8c6230c3cd485e8ee825118964140443e8251189641404433bcc300021707aaa3bcc300021707aaa9b922783d24643969b922783d2464396",
+    "e_hex": "968a9ef4cb4b6f39968a9ef4cb4b6f3966ccebdc97dcfa3266ccebdc97dcfa325c6710a0e75dded95c6710a0e75dded970d1e644677d98a470d1e644677d98a4"
+   },
+   {
+    "A": "lam",
+    "B": "lam",
+    "d_index": 3,
+    "d_hex": "8c6230c3cd485e8e8c6230c3cd485e8ee825118964140443e8251189641404433bcc300021707aaa3bcc300021707aaa9b922783d24643969b922783d2464396",
+    "e_hex": "968a9ef4cb4b6f39968a9ef4cb4b6f3966ccebdc97dcfa3266ccebdc97dcfa325c6710a0e75dded95c6710a0e75dded970d1e644677d98a470d1e644677d98a4"
+   }
+  ],
+  "hit_count": 4
+ },
+ "search_P_T_base_translations": {
+  "hits": [],
+  "hit_count": 0,
+  "pairs": 256,
+  "d_candidates": 10
+ },
+ "search_P_T_extended_conjugates": {
+  "hits": [
+   {
+    "A": "I",
+    "B": "I",
+    "d_index": 0,
+    "d_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "e_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  ],
+  "hit_count": 1,
+  "nontrivial_hits_excluding_identity": [],
+  "nontrivial_hit_count": 0,
+  "candidate_maps": 62,
+  "pairs_tested": 1819,
+  "d_candidates": 10,
+  "note": "filter keeps pairs where either side is identity/lambda or a Lambda-conjugate"
+ },
+ "search_C20c_with_Lambda_conjugated_linear_part": {
+  "hits": [
+   {
+    "A": "lam",
+    "B": "T1",
+    "d_index": 3,
+    "d_hex": "8c6230c3cd485e8e8c6230c3cd485e8ee825118964140443e8251189641404433bcc300021707aaa3bcc300021707aaa9b922783d24643969b922783d2464396",
+    "e_hex": "968a9ef4cb4b6f39968a9ef4cb4b6f3966ccebdc97dcfa3266ccebdc97dcfa325c6710a0e75dded95c6710a0e75dded970d1e644677d98a470d1e644677d98a4"
+   },
+   {
+    "A": "lam",
+    "B": "lam",
+    "d_index": 3,
+    "d_hex": "8c6230c3cd485e8e8c6230c3cd485e8ee825118964140443e8251189641404433bcc300021707aaa3bcc300021707aaa9b922783d24643969b922783d2464396",
+    "e_hex": "968a9ef4cb4b6f39968a9ef4cb4b6f3966ccebdc97dcfa3266ccebdc97dcfa325c6710a0e75dded95c6710a0e75dded970d1e644677d98a470d1e644677d98a4"
+   }
+  ],
+  "hit_count": 2
+ },
+ "lambda_prime_Lambda_lambda_Lambda_inv": {
+  "rank_I_plus_lambda_prime": 256,
+  "d_prime_is_Lambda(e)_hex": "74f8a61df3053ae413eddd00e5bd3ae0618b56a1079d899b793fa61d16a76fe413ed0fa6e5bd3ab774f856a1f3053a9b793fdd0016a76fe0618b0fa6079d89b7",
+  "g_covariant_probes": 33,
+  "g_passes": 1,
+  "P_T_covariant_probes": 33,
+  "P_T_passes": 1
+ },
+ "lambda_prime_Lambda_inv_lambda_Lambda": {
+  "rank_I_plus_lambda_prime": 256,
+  "d_prime_is_Lambda_inv(e)_hex": "1433aa8ee7f2860b5c7bf269c5bbc1a1a6e129e8ed05262cfab5797570147a29722ad0e41f39b0e28355f54ead666bd532759844e5356564d716b594e832a5fc",
+  "g_covariant_probes": 33,
+  "g_passes": 1,
+  "P_T_covariant_probes": 33,
+  "P_T_passes": 1
+ },
+ "linear_structures_delta": {
+  "P_T": [],
+  "C20c": [],
+  "tested": 48
+ },
+ "commutation_P_T_with_lambda_conjugates": [
+  {
+   "name": "g lam g^-1",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "g^-1 lam g",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "Lambda lam Lambda^-1",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "Lambda^-1 lam Lambda",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "sigma lam sigma^-1",
+   "passes": 0,
+   "tests": 8
+  }
+ ],
+ "commutation_C20c_with_lambda_conjugates": [
+  {
+   "name": "g lam g^-1",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "g^-1 lam g",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "Lambda lam Lambda^-1",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "Lambda^-1 lam Lambda",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "sigma lam sigma^-1",
+   "passes": 0,
+   "tests": 8
+  }
+ ],
+ "commutation_Lambda_with_lambda_conjugates": [
+  {
+   "name": "g lam g^-1",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "g^-1 lam g",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "Lambda lam Lambda^-1",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "Lambda^-1 lam Lambda",
+   "passes": 0,
+   "tests": 8
+  },
+  {
+   "name": "sigma lam sigma^-1",
+   "passes": 0,
+   "tests": 8
+  }
+ ],
+ "elapsed_s": 23.819,
+ "seed": 5130494236425344323
+}

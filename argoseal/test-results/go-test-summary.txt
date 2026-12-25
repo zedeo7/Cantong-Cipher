@@ -1,0 +1,7 @@
+ArgoSeal v3 A2 final Go test summary
+PASS_EVENTS=943
+SKIP_EVENTS=1
+TOP_LEVEL_PASS=100
+GO_TEST_EXIT=0
+GO_VET_EXIT=0
+SKIP: argoseal/internal/privatefs :: TestWindowsPrivateDACLIsNotInheritedFromBroadParent

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research snapshot, please cite the Cantong Cipher preprint."
+title: "Cantong Cipher: A Dual-Plane Archive Encryption Framework with Vault-Bound Hybrid Recipients, Framed Compression, and an Experimental Even–Mansour Tensor Layer"
+type: software
+version: "0.9"
+date-released: 2026-12-26
+license: Apache-2.0
+url: "https://github.com/zedeo7/Cantong-Cipher"
+authors:
+  - name: "Cantong Cipher Project"

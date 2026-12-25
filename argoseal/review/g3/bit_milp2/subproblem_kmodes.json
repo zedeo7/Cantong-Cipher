@@ -1,0 +1,22 @@
+{
+  "k=1": {
+    "k": 1,
+    "nbytes": 4,
+    "status": "OPTIMAL",
+    "objective": 6.0,
+    "best_bound": 6.0,
+    "wall_s": 0.24832700000000002,
+    "conflicts": 20,
+    "branches": 494
+  },
+  "k=2": {
+    "k": 2,
+    "nbytes": 16,
+    "status": "FEASIBLE",
+    "objective": 16.0,
+    "best_bound": 11.0,
+    "wall_s": 120.23411300000001,
+    "conflicts": 0,
+    "branches": 0
+  }
+}

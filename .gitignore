@@ -1,0 +1,12 @@
+# Local analysis/build caches (not part of the published snapshot)
+_go-toolchain/
+_gopath-a2/
+_gomodcache-a2/
+_gocache-a2/
+**/_pydeps/
+**/_piptmp/
+**/__pycache__/
+**/.pytest_cache/
+clitmp/
+*.tmp
+*.partial

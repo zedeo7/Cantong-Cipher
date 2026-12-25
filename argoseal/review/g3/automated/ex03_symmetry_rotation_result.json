@@ -1,0 +1,223 @@
+{
+  "script": "ex03_symmetry_rotation.py",
+  "solver_used": false,
+  "part_A_word_grid_translation_commutation": {
+    "definition": "word index 4*r+c, shift (r,c)->(r+dr,c+dc) mod 4; 15 non-identity shifts",
+    "seed": "0x67336432",
+    "results": {
+      "C20_raw": {
+        "N_random_states": 64,
+        "distinct_commuting_sets_observed": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        ],
+        "multiplicity": [
+          64
+        ],
+        "all_samples_same_set": true
+      },
+      "C20c": {
+        "N_random_states": 64,
+        "distinct_commuting_sets_observed": [
+          []
+        ],
+        "multiplicity": [
+          64
+        ],
+        "all_samples_same_set": true
+      },
+      "Lambda": {
+        "N_random_states": 64,
+        "distinct_commuting_sets_observed": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        ],
+        "multiplicity": [
+          64
+        ],
+        "all_samples_same_set": true
+      },
+      "P_T": {
+        "N_random_states": 64,
+        "distinct_commuting_sets_observed": [
+          []
+        ],
+        "multiplicity": [
+          64
+        ],
+        "all_samples_same_set": true
+      }
+    },
+    "interpretation": "finite-sample corroboration only; raw C20 sample set contains the 3 column shifts, Lambda's contains the 3 row shifts, C20c and P_T were not observed to commute with any of the 15 shifts on these samples."
+  },
+  "part_B_wordwise_rotation_template_raw_C20_reduced": {
+    "definition": "R_rot rotates each 32-bit word left by rot; check C20_r(R_rot(x)) == R_rot(C20_r(x)); r=number of single ChaCha round layers",
+    "seed_after_part_A": "same rng sequence; see script",
+    "one_quarter_round": {
+      "1": {
+        "hits": 153,
+        "N": 20000,
+        "rate": 0.00765
+      },
+      "2": {
+        "hits": 38,
+        "N": 20000,
+        "rate": 0.0019
+      },
+      "8": {
+        "hits": 10,
+        "N": 20000,
+        "rate": 0.0005
+      },
+      "16": {
+        "hits": 21,
+        "N": 20000,
+        "rate": 0.00105
+      },
+      "31": {
+        "hits": 137,
+        "N": 20000,
+        "rate": 0.00685
+      }
+    },
+    "single_round_layers": {
+      "1": {
+        "1": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "2": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "4": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "6": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        }
+      },
+      "2": {
+        "1": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "2": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "4": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "6": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        }
+      },
+      "8": {
+        "1": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "2": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "4": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "6": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        }
+      },
+      "16": {
+        "1": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "2": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "4": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "6": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        }
+      },
+      "31": {
+        "1": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "2": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "4": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        },
+        "6": {
+          "hits": 0,
+          "N": 20000,
+          "rate": 0.0
+        }
+      }
+    },
+    "rule_of_three_upper_bound_for_zero_hits": "3/N = 1.5e-4 for N=20000 (approximate 95% upper bound on the hit probability of this template)",
+    "interpretation": "The raw C20 column-rotation symmetry is a word-permutation symmetry, NOT a per-word bit rotation. A plain per-word rotation already survives a single QR only with the measured small probability and had 0/20000 hits at every whole-round setting tested. This does not rule out rotation-XOR or other rotational distinguishers."
+  },
+  "elapsed_seconds": 21.144
+}

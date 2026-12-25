@@ -1,0 +1,25 @@
+{
+  "tag": "smoke_fix",
+  "final": "TIME_LIMIT",
+  "iters": 26,
+  "elapsed_s": 60.18,
+  "seed_rows": 13067,
+  "rows_total": 13603,
+  "new_rows": 536,
+  "new_base_cuts": 67,
+  "kinds": {
+    "minw_03": 7,
+    "minw_013": 7,
+    "minw_023": 7,
+    "minw_0123": 7,
+    "rank_zero_02": 8,
+    "rank_zero_03": 19,
+    "rank_zero_13": 12
+  },
+  "open_records": 0,
+  "witness": null,
+  "time_utc": "2026-12-25T17:16:18.938940+00:00",
+  "sym_max": 8,
+  "dmax": 22,
+  "seed_closure": false
+}

@@ -1,0 +1,15 @@
+{
+  "verified": true,
+  "proof_lines_read": 68948,
+  "cnf_vars": 1152,
+  "cnf_clauses": 32355,
+  "checks": 30954,
+  "tautology_additions": 0,
+  "added": 30953,
+  "deleted": 37994,
+  "delete_missing": 0,
+  "touch": 139924260,
+  "propagations": 1122705,
+  "elapsed_s": 82.596,
+  "checker": "referee2/independent_rup_check.py"
+}

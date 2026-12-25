@@ -1,0 +1,373 @@
+{
+  "symmetry_reduction": {
+    "M_is_circulant_(row i+1 is row i right-rotated)": true,
+    "cyclic_axis_shifts_commute_with_P_and_preserve_weight": true,
+    "any_active_cell_can_be_moved_to_0_with_equal_branch_sum": true,
+    "random_vectors_tested": 40,
+    "conclusion": "WLOG a0[0]=1 is valid; fixing one *specific* cell loses no solutions because the cyclic shifts are transitive on all 64 cells."
+  },
+  "witnesses": {
+    "A_x_hex": "0e090d0b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "A_y_hex": "00060000000100000001000000060000000400000003000000010000000300000002000000020000000300000003000000020000000100000002000000050000",
+    "A_wt": 4,
+    "A_wt_y": 16,
+    "A_sum": 20,
+    "A_bit_sum": 34,
+    "B_x_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d532b6702db6a8b9a970b9996fd52da9",
+    "B_y_hex": "000000000000000000000000006c0000000000000000000000000000006c000000000000000000000000000000b4000000000000000000000000000000d80000",
+    "B_wt": 16,
+    "B_wt_y": 4,
+    "B_sum": 20
+  },
+  "A_cnf": {
+    "path": "review\\g3\\branch\\activity_relaxation_K19_cadical195.cnf",
+    "sha256": "3305f3ba0c5953b31d18e0562cbc25f9b132cc7a54eed4039be839b437eccf78",
+    "proof_sha256": "d7dd0e164c127e39c5cda316bfda156021947419a981441f3543225e465e1729",
+    "nvars": 1152,
+    "nclauses": 32355,
+    "blocking_clauses_present": 23328,
+    "blocking_clauses_expected_for_144_layer_mode_16line_groups": 23328,
+    "blocking_clauses_expected_for_proper_sequential_48_lines": 7776,
+    "groups": {
+      "layer1_mode0": {
+        "present": 2592,
+        "expected": 2592
+      },
+      "layer1_mode1": {
+        "present": 2592,
+        "expected": 2592
+      },
+      "layer1_mode2": {
+        "present": 2592,
+        "expected": 2592
+      },
+      "layer2_mode0": {
+        "present": 2592,
+        "expected": 2592
+      },
+      "layer2_mode1": {
+        "present": 2592,
+        "expected": 2592
+      },
+      "layer2_mode2": {
+        "present": 2592,
+        "expected": 2592
+      },
+      "layer3_mode0": {
+        "present": 2592,
+        "expected": 2592
+      },
+      "layer3_mode1": {
+        "present": 2592,
+        "expected": 2592
+      },
+      "layer3_mode2": {
+        "present": 2592,
+        "expected": 2592
+      }
+    },
+    "A_report_says_groups": "3x3x16=48 and '48 local constraints'; arithmetic 3*3*16=144, and all 144 groups are present."
+  },
+  "real_input_e0": {
+    "x_hex": "01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "wt_x": 1,
+    "wt_lambda_x": 64,
+    "branch_sum": 65,
+    "layer_weights": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "diagonal_sequential_rules_violated": {},
+    "off_diagonal_rules_violated": {
+      "layer1_mode1": [
+        {
+          "line": 0,
+          "s": 1,
+          "t": 1
+        },
+        {
+          "line": 4,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 8,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 12,
+          "s": 0,
+          "t": 1
+        }
+      ],
+      "layer1_mode2": [
+        {
+          "line": 0,
+          "s": 1,
+          "t": 1
+        },
+        {
+          "line": 4,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 8,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 12,
+          "s": 0,
+          "t": 1
+        }
+      ],
+      "layer2_mode0": [
+        {
+          "line": 4,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 8,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 12,
+          "s": 0,
+          "t": 4
+        }
+      ],
+      "layer2_mode2": [
+        {
+          "line": 0,
+          "s": 1,
+          "t": 1
+        },
+        {
+          "line": 1,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 2,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 3,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 4,
+          "s": 1,
+          "t": 1
+        },
+        {
+          "line": 5,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 6,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 7,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 8,
+          "s": 1,
+          "t": 1
+        },
+        {
+          "line": 9,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 10,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 11,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 12,
+          "s": 1,
+          "t": 1
+        },
+        {
+          "line": 13,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 14,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "line": 15,
+          "s": 0,
+          "t": 1
+        }
+      ],
+      "layer3_mode0": [
+        {
+          "line": 1,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 2,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 3,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 5,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 6,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 7,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 9,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 10,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 11,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 13,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 14,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 15,
+          "s": 0,
+          "t": 4
+        }
+      ],
+      "layer3_mode1": [
+        {
+          "line": 1,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 2,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 3,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 5,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 6,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 7,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 9,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 10,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 11,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 13,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 14,
+          "s": 0,
+          "t": 4
+        },
+        {
+          "line": 15,
+          "s": 0,
+          "t": 4
+        }
+      ]
+    },
+    "conclusion": "e0 is a genuine input. It satisfies all three sequential MDS-mode rules but violates A's extra mode constraints. A's CNF therefore does not contain all real activity patterns and is NOT a relaxation."
+  },
+  "off_diagonal_violations_of_B_byte20_witnesses": {
+    "A_witness": {
+      "layer1_mode1": 16,
+      "layer1_mode2": 3,
+      "layer2_mode0": 12,
+      "layer2_mode2": 12,
+      "layer3_mode0": 12,
+      "layer3_mode1": 12
+    },
+    "B_witness": {
+      "layer1_mode1": 12,
+      "layer1_mode2": 12,
+      "layer2_mode0": 12,
+      "layer2_mode2": 12,
+      "layer3_mode0": 3,
+      "layer3_mode1": 16
+    }
+  },
+  "proof_line_count": 68948
+}

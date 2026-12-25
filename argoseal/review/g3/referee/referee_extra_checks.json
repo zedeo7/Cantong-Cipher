@@ -1,0 +1,6 @@
+{
+  "check": "P_T fixed points among the 256 points x=g^{-1}(c) with c a constant block",
+  "fixed": 0,
+  "fixed_c_values": [],
+  "relation_P_T_x_eq_g_c_count": 256
+}

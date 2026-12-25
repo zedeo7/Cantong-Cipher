@@ -1,0 +1,8 @@
+{
+  "k": 40,
+  "nvars": 80640,
+  "nclauses": 812546,
+  "card_nvars_after": 80640,
+  "encoding": "Tseitin XOR chain (4 clauses per 2-input XOR) + totalizer; WLOG x_byte0!=0",
+  "cnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\bit\\bit_k40.cnf"
+}

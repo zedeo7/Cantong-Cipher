@@ -1,0 +1,188 @@
+{
+ "checks": {
+  "rank_Lambda_is_512": true,
+  "rank_I_plus_Lambda_is_504": true,
+  "nullity_I_plus_Lambda_is_8": true,
+  "Fix_Lambda_is_exactly_the_constant_blocks": true,
+  "all_256_constant_blocks_fixed": true,
+  "law_P_T_on_constant_preimages": true,
+  "branch_witness_4_plus_16": true,
+  "weight1_subset_maps_to_64": true,
+  "no_random_branch_sum_below_20_found": true,
+  "rank_I_plus_lambda_is_256": true,
+  "lambda_does_not_commute_with_Lambda": true
+ },
+ "linear_algebra": {
+  "rank_Lambda": 512,
+  "rank_I_plus_Lambda": 504,
+  "nullity": 8,
+  "fixed_point_count": 256
+ },
+ "fix_lambda": {
+  "basis_vectors_hex": [
+   "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
+   "02020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202",
+   "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404",
+   "08080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808",
+   "10101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010",
+   "20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020",
+   "40404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040",
+   "80808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080"
+  ],
+  "all_basis_vectors_constant_blocks": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "constant_block_basis_is_in_fix": true,
+  "constant_blocks_tested": 256,
+  "constant_blocks_fixed": 256
+ },
+ "lambda_fixed_preimages_under_P_T": {
+  "tested": 256,
+  "P_T_fixed": 0,
+  "law_P_T(g^-1(c))=g(c)": 256
+ },
+ "witness_branch_le_20": {
+  "x_hex": "0e090d0b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "x_weight_bytes": 4,
+  "Lambda_x_hex": "00060000000100000001000000060000000400000003000000010000000300000002000000020000000300000003000000020000000100000002000000050000",
+  "Lambda_x_weight_bytes": 16,
+  "sum": 20,
+  "nonzero_output_positions": [
+   1,
+   5,
+   9,
+   13,
+   17,
+   21,
+   25,
+   29,
+   33,
+   37,
+   41,
+   45,
+   49,
+   53,
+   57,
+   61
+  ],
+  "witness_is_M_inv_e0_tensor": true
+ },
+ "branch_number": {
+  "upper_bound": 20,
+  "exact": null,
+  "lower_bound_proved": null
+ },
+ "single_nonzero_byte_subset": {
+  "inputs": 16320,
+  "output_weight_histogram": {
+   "64": 16320
+  },
+  "subset_branch_sum": 65
+ },
+ "lower_branch_search": {
+  "method": "random sampling only; no lower bound, no UNSAT claim",
+  "best_sum_found": 20,
+  "best_x_hex": "0e090d0b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "is_better_than_20": false,
+  "by_family": {
+   "random_weight_2": {
+    "samples": 10000,
+    "min_sum": 50
+   },
+   "random_weight_3": {
+    "samples": 10000,
+    "min_sum": 51
+   },
+   "random_weight_4": {
+    "samples": 10000,
+    "min_sum": 63
+   },
+   "random_weight_5": {
+    "samples": 10000,
+    "min_sum": 61
+   },
+   "random_weight_6": {
+    "samples": 10000,
+    "min_sum": 66
+   },
+   "random_weight_7": {
+    "samples": 10000,
+    "min_sum": 67
+   },
+   "random_weight_8": {
+    "samples": 10000,
+    "min_sum": 68
+   },
+   "rank1_tensors_supports_1_or_2": {
+    "samples": 10000,
+    "min_sum": 50
+   },
+   "fixed_space_cosets": {
+    "samples": 20000,
+    "min_sum": 116
+   }
+  }
+ },
+ "word_translation_rank_I_plus_T": {
+  "T(0,1)": {
+   "rank_I_plus_T": 384
+  },
+  "T(0,2)": {
+   "rank_I_plus_T": 256
+  },
+  "T(0,3)": {
+   "rank_I_plus_T": 384
+  },
+  "T(1,0)": {
+   "rank_I_plus_T": 384
+  },
+  "T(1,1)": {
+   "rank_I_plus_T": 384
+  },
+  "T(1,2)": {
+   "rank_I_plus_T": 384
+  },
+  "T(1,3)": {
+   "rank_I_plus_T": 384
+  },
+  "T(2,0)": {
+   "rank_I_plus_T": 256
+  },
+  "T(2,1)": {
+   "rank_I_plus_T": 384
+  },
+  "T(2,2)": {
+   "rank_I_plus_T": 256
+  },
+  "T(2,3)": {
+   "rank_I_plus_T": 384
+  },
+  "T(3,0)": {
+   "rank_I_plus_T": 384
+  },
+  "T(3,1)": {
+   "rank_I_plus_T": 384
+  },
+  "T(3,2)": {
+   "rank_I_plus_T": 384
+  },
+  "T(3,3)": {
+   "rank_I_plus_T": 384
+  }
+ },
+ "lambda_commutes_with_Lambda": {
+  "tested_on_e0": false,
+  "lam(lam(e0))_hex": "03060304050603030c0403030504020305040202050a02020604050206020205060201020f0c0101060c060103020606030201060a0601010a08030103060403",
+  "lam_word(lam(e0))_hex": "060201060f0c0101060c050203020605030203040a0601030a0806010306040603060202050603020c0403010504020305040102050a02010604030306020203"
+ },
+ "elapsed_s": 3.419,
+ "seed": 5130494236425344323,
+ "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]"
+}

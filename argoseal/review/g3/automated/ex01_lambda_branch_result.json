@@ -1,0 +1,119 @@
+{
+  "script": "ex01_lambda_branch.py",
+  "z3_used": false,
+  "checks": {
+    "M_times_Minv_is_I": true,
+    "Minv_times_M_is_I": true,
+    "all_1x1_minors_nonzero": true,
+    "all_2x2_minors_nonzero": true,
+    "all_3x3_minors_nonzero": true
+  },
+  "MDS_matrix": [
+    [
+      2,
+      3,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      1
+    ],
+    [
+      1,
+      1,
+      2,
+      3
+    ],
+    [
+      3,
+      1,
+      1,
+      2
+    ]
+  ],
+  "AES_M_branch_number": [
+    5,
+    [
+      [
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  ],
+  "AES_Minv_branch_number": [
+    5,
+    [
+      [
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  ],
+  "single_byte_input_enumeration": {
+    "inputs": 16320,
+    "positions": 64,
+    "nonzero_values_per_position": 255,
+    "output_nonzero_byte_weight_min": {
+      "after_mode0": 4,
+      "after_mode1": 16,
+      "after_mode2": 64,
+      "after_sigma_Lambda": 64
+    },
+    "output_nonzero_byte_weight_max": {
+      "after_mode0": 4,
+      "after_mode1": 16,
+      "after_mode2": 64,
+      "after_sigma_Lambda": 64
+    },
+    "subset_note": "This is ONLY the subset wt(x)=1 (16,320 inputs). It must not be generalised to arbitrary nonzero x.",
+    "subset_branch_sum_wt_x_plus_wt_Lambda_x": 65
+  },
+  "ORIGINAL_CLAIM_WAS_WRONG": {
+    "wrong_claim": "any nonzero input diffuses to all 64 bytes and B(Lambda)=65",
+    "status": "RETRACTED; see counterexample and derived.exact_branch_number_status"
+  },
+  "counterexample": {
+    "input_hex": "0e090d0b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "input_byte_weight": 4,
+    "weights_after_modes_0_1_2": [
+      16,
+      64,
+      16
+    ],
+    "output_hex": "00060000000100000001000000060000000400000003000000010000000300000002000000020000000300000003000000020000000100000002000000050000",
+    "output_byte_weight": 16,
+    "branch_sum": 20,
+    "note": "This is an upper-bound witness: B(Lambda) <= 20. It does not establish the exact value."
+  },
+  "derived": {
+    "any_nonzero_input_full_diffusion": false,
+    "branch_number_Lambda_bytes_exact": null,
+    "branch_number_Lambda_bytes_exact_status": "UNKNOWN / not determined by this script; no exact value may be claimed",
+    "branch_number_Lambda_bytes_upper_bound": 20,
+    "branch_number_Lambda_bytes_upper_bound_witness_hex": "0e090d0b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "single_nonzero_byte_subset_branch_sum": 65,
+    "single_nonzero_byte_subset_scope": "ONLY the 16,320 inputs with wt(x)=1 (each has wt(Lambda(x))=64); not an all-input branch number",
+    "per_mode_branch_number": 5,
+    "per_mode_branch_number_scope": "4x4 MDS matrix M only (per 4-byte line); NOT an overall 64-byte MDS and NOT a branch number of the three-mode Lambda composition",
+    "proof_note": "M has branch number 5, i.e. for every nonzero 4-byte line input x, wt(x)+wt(Mx)>=5. Hence a weight-1 line input yields 4 nonzero bytes, giving 1->4->16->64 for a single-byte full state. However MDS does NOT imply that every output byte of a general nonzero line is nonzero: a weight-4 line input can map to weight 1. The three-mode composition can therefore lose active bytes. The counterexample x=0e090d0b||0^60 has wt(x)=4, intermediate mode weights 16,64,16 and wt(Lambda(x))=16 (sigma is a byte permutation), so wt(x)+wt(Lambda(x))=20 and B(Lambda)<=20. The exact B(Lambda) is unknown here."
+  },
+  "sigma": {
+    "formula": "(5*n+17) mod 64",
+    "is_bijection": true,
+    "fixed_positions": []
+  },
+  "elapsed_seconds": 2.897
+}

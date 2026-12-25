@@ -1,0 +1,141 @@
+{
+ "normalized_count": 4,
+ "group_order": 1020,
+ "normalized_solutions": [
+  {
+   "perm_in": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "perm_out": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "d": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "e": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "perm_in": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "perm_out": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "d": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "e": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "perm_in": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "perm_out": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "d": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "e": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "perm_in": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "perm_out": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "d": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "e": [
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "distinct_perm_pairs": 4,
+ "frobenius_equivalence": {
+  "1": {
+   "normalized_count": 0,
+   "equivalent": false
+  },
+  "2": {
+   "normalized_count": 0,
+   "equivalent": false
+  },
+  "3": {
+   "normalized_count": 0,
+   "equivalent": false
+  },
+  "4": {
+   "normalized_count": 0,
+   "equivalent": false
+  },
+  "5": {
+   "normalized_count": 0,
+   "equivalent": false
+  },
+  "6": {
+   "normalized_count": 0,
+   "equivalent": false
+  },
+  "7": {
+   "normalized_count": 0,
+   "equivalent": false
+  }
+ }
+}

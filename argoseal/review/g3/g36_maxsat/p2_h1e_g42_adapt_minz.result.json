@@ -1,0 +1,16 @@
+{
+  "tag": "p2_h1e_g42_adapt_minz",
+  "wcnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\g36_maxsat\\layered_H1E.wcnf",
+  "solver": "glucose42",
+  "adapt": true,
+  "exhaust": false,
+  "minz": true,
+  "trim": 0,
+  "time_limit_s": 300.0,
+  "started": "2026-12-26T00:17:50",
+  "status": "STARTED",
+  "n_hard": 82673,
+  "n_soft": 1024,
+  "nv": 22752,
+  "wall_s": 0.05
+}

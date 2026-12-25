@@ -1,0 +1,574 @@
+{
+  "started_utc": "2026-12-25T14:33:49Z",
+  "mds": {
+    "square_submatrices_checked": 69,
+    "singular": 0,
+    "all_square_submatrices_nonsingular": true,
+    "mode_line_partitions_ok": true,
+    "activity_patterns_checked": 256,
+    "patterns_mismatching_mds": 0,
+    "line_constraint_exactly_matches_mds": true
+  },
+  "shift_symmetry": {
+    "pure_tensor_commutes_with_unit_axis_shifts_on_all_64_basis_inputs": true
+  },
+  "bit_matrix": {
+    "rank_over_GF2": 512,
+    "is_512": true,
+    "branch_bit_matrix_columns_identical": true
+  },
+  "witness_old_34": {
+    "name": "G3.2 witness 0e090d0b||0^60",
+    "x_hex": "0e090d0b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "y_hex": "00060000000100000001000000060000000400000003000000010000000300000002000000020000000300000003000000020000000100000002000000050000",
+    "y_recomputed_equals_claimed": true,
+    "wt_byte_x": 4,
+    "wt_byte_y": 16,
+    "wt_byte_sum": 20,
+    "wt_bit_x": 11,
+    "wt_bit_y": 23,
+    "wt_bit_sum": 34
+  },
+  "witness_bit32": {
+    "name": "CMS K=34 SAT witness",
+    "x_hex": "080e00020000000000000000000000000e0a02000000000000000000000000000002080e00000000000000000000000002000e0a000000000000000000000000",
+    "y_hex": "00000000000000000000000006000200040000000000000000000000000000000000060002000400000000000000000000000000000000000200020000000000",
+    "y_recomputed_equals_claimed": true,
+    "wt_byte_x": 12,
+    "wt_byte_y": 8,
+    "wt_byte_sum": 20,
+    "wt_bit_x": 22,
+    "wt_bit_y": 10,
+    "wt_bit_sum": 32,
+    "x_byte0_nonzero": true,
+    "matrix_apply_equals_claimed": true
+  },
+  "witness_bit33_run": {
+    "name": "CMS K=33 SAT witness",
+    "x_hex": "1c1404000004101c04001c14101c0004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "y_hex": "0000000000000c000800000000000000000000000000080004000000000000000000000000000400040000000000000000000000000004000c00000000000000",
+    "y_recomputed_equals_claimed": true,
+    "wt_byte_x": 12,
+    "wt_byte_y": 8,
+    "wt_byte_sum": 20,
+    "wt_bit_x": 22,
+    "wt_bit_y": 10,
+    "wt_bit_sum": 32
+  },
+  "highs": [
+    {
+      "tag": "highs_free_wlog",
+      "solver": "HiGHS 1.16.1",
+      "status": "Optimal",
+      "objective": 20.0,
+      "dual_bound": 20.0,
+      "gap": 0.0,
+      "nodes": 3,
+      "seconds": 1.34,
+      "nvars": 304,
+      "rows": 432,
+      "nz": 1200,
+      "fix0": true,
+      "layer_weights": [
+        12,
+        48,
+        12,
+        8
+      ],
+      "endpoint_sum": 20,
+      "returned_pattern_satisfies_48_line_rules": true
+    },
+    {
+      "tag": "highs_free_wlog_outnonzero",
+      "solver": "HiGHS 1.16.1",
+      "status": "Optimal",
+      "objective": 20.0,
+      "dual_bound": 20.0,
+      "gap": 0.0,
+      "nodes": 3,
+      "seconds": 1.155,
+      "nvars": 304,
+      "rows": 433,
+      "nz": 1264,
+      "fix0": true,
+      "out_nonzero": true,
+      "layer_weights": [
+        12,
+        48,
+        12,
+        8
+      ],
+      "endpoint_sum": 20,
+      "returned_pattern_satisfies_48_line_rules": true
+    },
+    {
+      "tag": "highs_free_nowlog_outnonzero",
+      "solver": "HiGHS 1.16.1",
+      "status": "Optimal",
+      "objective": 20.0,
+      "dual_bound": 20.0,
+      "gap": 0.0,
+      "nodes": 1,
+      "seconds": 1.262,
+      "nvars": 304,
+      "rows": 433,
+      "nz": 1264,
+      "out_nonzero": true,
+      "layer_weights": [
+        12,
+        48,
+        12,
+        8
+      ],
+      "endpoint_sum": 20,
+      "returned_pattern_satisfies_48_line_rules": true
+    },
+    {
+      "tag": "highs_free_nowlog_innonzero",
+      "solver": "HiGHS 1.16.1",
+      "status": "Optimal",
+      "objective": 20.0,
+      "dual_bound": 20.0,
+      "gap": 0.0,
+      "nodes": 3,
+      "seconds": 1.39,
+      "nvars": 304,
+      "rows": 433,
+      "nz": 1264,
+      "in_nonzero": true,
+      "layer_weights": [
+        8,
+        12,
+        48,
+        12
+      ],
+      "endpoint_sum": 20,
+      "returned_pattern_satisfies_48_line_rules": true
+    },
+    {
+      "tag": "highs_K19_wlog",
+      "solver": "HiGHS 1.16.1",
+      "status": "Infeasible",
+      "objective": Infinity,
+      "dual_bound": Infinity,
+      "gap": Infinity,
+      "nodes": 3,
+      "seconds": 1.787,
+      "nvars": 304,
+      "rows": 433,
+      "nz": 1328,
+      "fix0": true,
+      "cap": 19
+    },
+    {
+      "tag": "highs_K19_wlog_outnonzero",
+      "solver": "HiGHS 1.16.1",
+      "status": "Infeasible",
+      "objective": Infinity,
+      "dual_bound": Infinity,
+      "gap": Infinity,
+      "nodes": 5,
+      "seconds": 1.507,
+      "nvars": 304,
+      "rows": 434,
+      "nz": 1392,
+      "fix0": true,
+      "out_nonzero": true,
+      "cap": 19
+    },
+    {
+      "tag": "highs_K19_wlog_zlsum",
+      "solver": "HiGHS 1.16.1",
+      "status": "Infeasible",
+      "objective": Infinity,
+      "dual_bound": Infinity,
+      "gap": Infinity,
+      "nodes": 3,
+      "seconds": 1.209,
+      "nvars": 304,
+      "rows": 481,
+      "nz": 1568,
+      "fix0": true,
+      "cap": 19,
+      "z_le_sum": true
+    },
+    {
+      "tag": "highs_K19_nowlog_innonzero",
+      "solver": "HiGHS 1.16.1",
+      "status": "Infeasible",
+      "objective": Infinity,
+      "dual_bound": Infinity,
+      "gap": Infinity,
+      "nodes": 1,
+      "seconds": 1.248,
+      "nvars": 304,
+      "rows": 434,
+      "nz": 1392,
+      "in_nonzero": true,
+      "cap": 19
+    },
+    {
+      "tag": "highs_K20_wlog",
+      "solver": "HiGHS 1.16.1",
+      "status": "Optimal",
+      "objective": 20.0,
+      "dual_bound": 20.0,
+      "gap": 0.0,
+      "nodes": 3,
+      "seconds": 1.173,
+      "nvars": 304,
+      "rows": 433,
+      "nz": 1328,
+      "fix0": true,
+      "cap": 20,
+      "layer_weights": [
+        8,
+        2,
+        3,
+        12
+      ],
+      "endpoint_sum": 20,
+      "returned_pattern_satisfies_48_line_rules": true
+    },
+    {
+      "tag": "highs_K19_wlog_presolveoff_seed7",
+      "solver": "HiGHS 1.16.1",
+      "status": "Infeasible",
+      "objective": Infinity,
+      "dual_bound": Infinity,
+      "gap": Infinity,
+      "nodes": 3,
+      "seconds": 1.781,
+      "nvars": 304,
+      "rows": 434,
+      "nz": 1392,
+      "fix0": true,
+      "out_nonzero": true,
+      "cap": 19,
+      "seed": 7,
+      "presolve": "off"
+    }
+  ],
+  "cpsat": [
+    {
+      "tag": "cpsat_free_wlog",
+      "solver": "OR-Tools CP-SAT 9.15.6755",
+      "status": "OPTIMAL",
+      "seconds": 0.894,
+      "fix0": true,
+      "objective": 20.0,
+      "best_bound": 20.0,
+      "layer_weights": [
+        4,
+        16,
+        4,
+        16
+      ],
+      "endpoint_sum": 20
+    },
+    {
+      "tag": "cpsat_free_wlog_outnonzero",
+      "solver": "OR-Tools CP-SAT 9.15.6755",
+      "status": "OPTIMAL",
+      "seconds": 0.808,
+      "fix0": true,
+      "out_nonzero": true,
+      "objective": 20.0,
+      "best_bound": 20.0,
+      "layer_weights": [
+        8,
+        12,
+        3,
+        12
+      ],
+      "endpoint_sum": 20
+    },
+    {
+      "tag": "cpsat_free_nowlog_innonzero",
+      "solver": "OR-Tools CP-SAT 9.15.6755",
+      "status": "OPTIMAL",
+      "seconds": 1.361,
+      "in_nonzero": true,
+      "objective": 20.0,
+      "best_bound": 20.0,
+      "layer_weights": [
+        12,
+        8,
+        2,
+        8
+      ],
+      "endpoint_sum": 20
+    },
+    {
+      "tag": "cpsat_K19_wlog",
+      "solver": "OR-Tools CP-SAT 9.15.6755",
+      "status": "INFEASIBLE",
+      "seconds": 0.901,
+      "fix0": true,
+      "cap": 19,
+      "proof": "CP-SAT concluded INFEASIBLE after complete search (its own explanation/proof not exported)"
+    },
+    {
+      "tag": "cpsat_K19_wlog_outnonzero",
+      "solver": "OR-Tools CP-SAT 9.15.6755",
+      "status": "INFEASIBLE",
+      "seconds": 1.008,
+      "fix0": true,
+      "out_nonzero": true,
+      "cap": 19,
+      "proof": "CP-SAT concluded INFEASIBLE after complete search (its own explanation/proof not exported)"
+    },
+    {
+      "tag": "cpsat_K19_wlog_zlsum",
+      "solver": "OR-Tools CP-SAT 9.15.6755",
+      "status": "INFEASIBLE",
+      "seconds": 1.256,
+      "fix0": true,
+      "cap": 19,
+      "z_le_sum": true,
+      "proof": "CP-SAT concluded INFEASIBLE after complete search (its own explanation/proof not exported)"
+    },
+    {
+      "tag": "cpsat_K19_nowlog_innonzero",
+      "solver": "OR-Tools CP-SAT 9.15.6755",
+      "status": "INFEASIBLE",
+      "seconds": 1.234,
+      "in_nonzero": true,
+      "cap": 19,
+      "proof": "CP-SAT concluded INFEASIBLE after complete search (its own explanation/proof not exported)"
+    },
+    {
+      "tag": "cpsat_K19_nowlog_outnonzero",
+      "solver": "OR-Tools CP-SAT 9.15.6755",
+      "status": "INFEASIBLE",
+      "seconds": 4.279,
+      "out_nonzero": true,
+      "cap": 19,
+      "proof": "CP-SAT concluded INFEASIBLE after complete search (its own explanation/proof not exported)"
+    }
+  ],
+  "pulp_available_solvers": [
+    "CPSAT",
+    "GLOP",
+    "HiGHS"
+  ],
+  "cbc": [
+    {
+      "note": "CBC not available: PuLP 4.4.0 Rust build lists only its own backends; two independent solvers (HiGHS and CP-SAT) were used instead."
+    }
+  ],
+  "evidence_audit": {
+    "branch_code": {
+      "activity_ilp_result.json": {
+        "status": "Optimal",
+        "objective": 20.0,
+        "mip_dual_bound": 20.0,
+        "mip_gap": 0.0,
+        "nodes": 3,
+        "rows": 433,
+        "cols": 304,
+        "cap": null,
+        "wlog_a0_0_eq_1": true
+      },
+      "activity_ilp_nowlog_result.json": {
+        "status": "Optimal",
+        "objective": 20.0,
+        "mip_dual_bound": 20.0,
+        "mip_gap": 0.0,
+        "nodes": 1,
+        "rows": 433,
+        "cols": 304,
+        "cap": null,
+        "wlog_a0_0_eq_1": false
+      },
+      "activity_ilp_K19_result.json": {
+        "status": "Infeasible",
+        "objective": Infinity,
+        "mip_dual_bound": Infinity,
+        "mip_gap": Infinity,
+        "nodes": 5,
+        "rows": 434,
+        "cols": 304,
+        "cap": 19,
+        "wlog_a0_0_eq_1": true
+      },
+      "activity_ilp_K20_result.json": {
+        "status": "Optimal",
+        "objective": 20.0,
+        "mip_dual_bound": 20.0,
+        "mip_gap": 0.0,
+        "nodes": 5,
+        "rows": 434,
+        "cols": 304,
+        "cap": 20,
+        "wlog_a0_0_eq_1": true
+      }
+    },
+    "branch_milp": {
+      "b_byte_K19_test.json": {
+        "status": "Infeasible",
+        "objective": Infinity,
+        "mip_dual_bound": Infinity,
+        "mip_gap": Infinity,
+        "mip_node_count": 3,
+        "solve_time_s": 1.8965206146240234,
+        "num_vars": 304,
+        "num_rows": 482,
+        "num_nz": 1569
+      },
+      "b_byte_K19_nonzero_nofix.json": {
+        "status": "Infeasible",
+        "objective": Infinity,
+        "mip_dual_bound": Infinity,
+        "mip_gap": Infinity,
+        "mip_node_count": 3,
+        "solve_time_s": 1.6465749740600586,
+        "num_vars": 304,
+        "num_rows": 482,
+        "num_nz": 1632
+      },
+      "b_byte_K20.json": {
+        "status": "Optimal",
+        "objective": 20.0,
+        "mip_dual_bound": 20.0,
+        "mip_gap": 0.0,
+        "mip_node_count": 3,
+        "solve_time_s": 1.4746546745300293,
+        "num_vars": 304,
+        "num_rows": 482,
+        "num_nz": 1569
+      },
+      "b_byte_freeopt.json": {
+        "status": "Optimal",
+        "objective": 20.0,
+        "mip_dual_bound": 20.0,
+        "mip_gap": 0.0,
+        "mip_node_count": 1,
+        "solve_time_s": 1.3781766891479492,
+        "num_vars": 304,
+        "num_rows": 481,
+        "num_nz": 1441
+      },
+      "b_bit_ub34_lb20.json": {
+        "status": "Time limit reached",
+        "objective": Infinity,
+        "mip_dual_bound": 20.00000000052494,
+        "mip_gap": Infinity,
+        "mip_node_count": 4515,
+        "solve_time_s": 483.70621061325073,
+        "num_vars": 1536,
+        "num_rows": 515,
+        "num_nz": 73472
+      },
+      "b_bit_cell_relaxation.json": {
+        "status": "Optimal",
+        "objective": 19.99999999999952,
+        "mip_dual_bound": 19.99999999999952,
+        "mip_gap": 0.0,
+        "mip_node_count": null,
+        "solve_time_s": null,
+        "num_vars": 560,
+        "num_rows": 1041,
+        "num_nz": 2897
+      }
+    },
+    "sat_round1": {
+      "n_jobs": 13,
+      "observed_counts": {
+        "TIMEOUT": 12,
+        "NO_RESULT": 1
+      }
+    },
+    "sat_round2": {
+      "n_jobs": 16,
+      "observed_counts": {
+        "TIMEOUT": 16
+      }
+    },
+    "sat_result_json_outside_INVALID": [
+      "selfcheck_K100.result.json",
+      "selfcheck_cms_K100.result.json",
+      "selfcheck_zline_K100.result.json"
+    ],
+    "sat_proof_files_outside_INVALID": [],
+    "INVALID_dir_files": [
+      "INVALID_r2_cadical153_zline_totalizer_fix0.cnf",
+      "INVALID_r2_cadical153_zline_totalizer_fix0.result.json",
+      "INVALID_r2_cadical153_zline_totalizer_fix0.stdout.log",
+      "INVALID_r2_cadical195_zline_cardnetwrk_fix0.cnf",
+      "INVALID_r2_cadical195_zline_cardnetwrk_fix0.result.json",
+      "INVALID_r2_cadical195_zline_cardnetwrk_fix0.stdout.log",
+      "INVALID_r2_cadical195_zline_kmtotalizer_fix0.cnf",
+      "INVALID_r2_cadical195_zline_kmtotalizer_fix0.result.json",
+      "INVALID_r2_cadical195_zline_kmtotalizer_fix0.stdout.log",
+      "INVALID_r2_cadical195_zline_seqcounter_fix0.cnf",
+      "INVALID_r2_cadical195_zline_seqcounter_fix0.result.json",
+      "INVALID_r2_cadical195_zline_seqcounter_fix0.stdout.log",
+      "INVALID_r2_cadical195_zline_totalizer_fix0.cnf",
+      "INVALID_r2_cadical195_zline_totalizer_fix0.drup",
+      "INVALID_r2_cadical195_zline_totalizer_fix0.result.json",
+      "INVALID_r2_cadical195_zline_totalizer_fix0.stdout.log",
+      "INVALID_r2_cadical300_zline_totalizer_fix0.cnf",
+      "INVALID_r2_cadical300_zline_totalizer_fix0.result.json",
+      "INVALID_r2_cadical300_zline_totalizer_fix0.stdout.log",
+      "INVALID_r2_cms_totalizer_t1_fix0.cnf",
+      "INVALID_r2_cms_totalizer_t1_fix0.stdout.log",
+      "INVALID_r2_cms_totalizer_t4_fix0.cnf",
+      "INVALID_r2_cms_totalizer_t4_fix0.stdout.log",
+      "INVALID_r2_cms_zline_seqcounter_t1_fix0.cnf",
+      "INVALID_r2_cms_zline_seqcounter_t1_fix0.result.json",
+      "INVALID_r2_cms_zline_seqcounter_t1_fix0.stdout.log",
+      "INVALID_r2_cms_zline_totalizer_t1_fix0.cnf",
+      "INVALID_r2_cms_zline_totalizer_t1_fix0.result.json",
+      "INVALID_r2_cms_zline_totalizer_t1_fix0.stdout.log",
+      "INVALID_r2_cms_zline_totalizer_t4_fix0.cnf",
+      "INVALID_r2_cms_zline_totalizer_t4_fix0.result.json",
+      "INVALID_r2_cms_zline_totalizer_t4_fix0.stdout.log",
+      "INVALID_r2_glucose42_zline_totalizer_fix0.cnf",
+      "INVALID_r2_glucose42_zline_totalizer_fix0.result.json",
+      "INVALID_r2_glucose42_zline_totalizer_fix0.stdout.log",
+      "INVALID_r2_lingeling_zline_totalizer_fix0.cnf",
+      "INVALID_r2_lingeling_zline_totalizer_fix0.result.json",
+      "INVALID_r2_lingeling_zline_totalizer_fix0.stdout.log",
+      "INVALID_r2_maplechrono_zline_totalizer_fix0.cnf",
+      "INVALID_r2_maplechrono_zline_totalizer_fix0.result.json",
+      "INVALID_r2_maplechrono_zline_totalizer_fix0.stdout.log",
+      "INVALID_r2_maplesat_zline_totalizer_fix0.cnf",
+      "INVALID_r2_maplesat_zline_totalizer_fix0.result.json",
+      "INVALID_r2_maplesat_zline_totalizer_fix0.stdout.log",
+      "INVALID_r2_mergesat3_zline_totalizer_fix0.cnf",
+      "INVALID_r2_mergesat3_zline_totalizer_fix0.result.json",
+      "INVALID_r2_mergesat3_zline_totalizer_fix0.stdout.log"
+    ],
+    "INVALID_dir_result_json_count": 14,
+    "invalid_mentions_in_reports": {
+      "G3.3_CODE.md": {
+        "mentions_INVALID_unconditional_zline": false,
+        "mentions_INVALID_overconstrained": false
+      },
+      "G3.3_MILP.md": {
+        "mentions_INVALID_unconditional_zline": false,
+        "mentions_INVALID_overconstrained": false
+      },
+      "G3.3_SAT.md": {
+        "mentions_INVALID_unconditional_zline": true,
+        "mentions_INVALID_overconstrained": false
+      },
+      "G3.3_BIT.md": {
+        "mentions_INVALID_unconditional_zline": false,
+        "mentions_INVALID_overconstrained": false
+      }
+    },
+    "referee2_corrected_K19_result": {
+      "experiment": "referee2/corrected_activity_cnf.py 19 cadical195",
+      "description": "Proper sequential activity relaxation: layer l -> l+1 uses only mode l (48 line groups, 7776 blocking clauses), a0[0]=1, endpoint byte activity <=19.",
+      "result": "UNKNOWN",
+      "reason": "No SAT/UNSAT answer and no proof produced within the referee time limit; solver process was cancelled. This experiment is not used for the verdict.",
+      "started_local": "2026-12-25 19:30:19",
+      "stopped_local": "2026-12-25 19:37:32",
+      "approx_wall_seconds": 433,
+      "conclusion": "No repaired lower bound is claimed. The proper relaxation may be hard; its outcome does not repair A's certificate."
+    }
+  },
+  "finished_utc": "2026-12-25T14:34:16Z"
+}

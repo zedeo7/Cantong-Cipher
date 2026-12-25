@@ -1,0 +1,19 @@
+{
+ "P_T_commuting_candidates": {
+  "tested": 367,
+  "hits": []
+ },
+ "rank_I_plus_L_reference": {
+  "Lambda": 504,
+  "Lambda^-1": 504,
+  "sigma": 504,
+  "T(0,2)": 256,
+  "bytescalar*2": 512
+ },
+ "g_conjugated_commuting_candidates": [],
+ "sanity_C20": {
+  "C20_commutes_T02": true,
+  "C20_commutes_Lambda": false
+ },
+ "elapsed_s": 0.569
+}

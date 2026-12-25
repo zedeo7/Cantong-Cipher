@@ -1,0 +1,22 @@
+{
+  "source": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\bit2\\cms_k32_byte20_only.json",
+  "x_hex": "080e00020e0a02000002080e02000e0a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "y_hex": "00000000000000000000020006000000000000000000000000000600040000000000000000000000000004000200000000000000000000000000020002000000",
+  "bit_model.py": {
+    "y_recomputed_equal": true,
+    "wt_bit_x": 22,
+    "wt_bit_y": 10,
+    "sum": 32,
+    "wt_byte_x": 12,
+    "wt_byte_y": 8
+  },
+  "lambda_independent.py": {
+    "y_recomputed_equal": true,
+    "wt_bit_x": 22,
+    "wt_bit_y": 10,
+    "sum": 32,
+    "wt_byte_x": 12,
+    "wt_byte_y": 8
+  },
+  "pass": true
+}

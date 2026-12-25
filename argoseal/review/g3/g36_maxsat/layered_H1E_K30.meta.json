@@ -1,0 +1,14 @@
+{
+  "tag": "layered_H1E_K30",
+  "src_wcnf": "layered_H1E.wcnf",
+  "src_wcnf_sha256": "45b064b8bbcdd23e97dc0ad005ed5b09820d01d6e3c167e958d9b26210f1f703",
+  "K": 30,
+  "card_encoding": "totalizer",
+  "n_card_clauses": 534017,
+  "n_hard": 82673,
+  "n_clauses_total": 616690,
+  "nv": 32992,
+  "cnf_sha256": "5dda53515ec75bb46adcbe9f538c45725cbc0b7273f4a6bdec1c0abeb9234b78",
+  "endpoint_bits": "layer0 vars 1..512 + layer3 vars 1537..2048",
+  "seconds": 2.83
+}

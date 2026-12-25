@@ -1,0 +1,28 @@
+{
+  "tag": "cms_k32_byte20_only",
+  "k": 32,
+  "solver": "pycryptosat 5.19.0 native XOR",
+  "encoding": "totalizer",
+  "threads": 4,
+  "seed": 1,
+  "options": [],
+  "extra_redundant_constraints": [
+    "byte20"
+  ],
+  "lowbit_case": null,
+  "build_seconds": 0.288,
+  "nvars": 12290,
+  "extra_card_clauses": 543042,
+  "wlog": "x_byte0 != 0 via cyclic tensor-axis shifts (weight-preserving); optional exhaustive lowbit case split",
+  "proof": "pycryptosat Python binding exposes no DRUP/proof export",
+  "seconds": 15.528,
+  "result": "SAT",
+  "x_hex": "080e00020e0a02000002080e02000e0a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "y_hex": "00000000000000000000020006000000000000000000000000000600040000000000000000000000000004000200000000000000000000000000020002000000",
+  "wt_bit_x": 22,
+  "wt_bit_y": 10,
+  "sum": 32,
+  "wt_byte_x": 12,
+  "wt_byte_y": 8,
+  "selfcheck": true
+}

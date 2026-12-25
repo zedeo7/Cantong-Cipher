@@ -1,0 +1,26 @@
+{
+  "tag": "flat_D0E",
+  "variant": "FLATE",
+  "created": "2026-12-26T00:09:54",
+  "builder": "review/g3/g36_maxsat/build_wcnf.py",
+  "encoding": "flat direct matrix",
+  "nv": 71424,
+  "n_hard": 282624,
+  "n_soft": 1024,
+  "top": 1025,
+  "counts": {
+    "xor_eq": 513,
+    "xor_gates": 70399,
+    "row_weight_min": 103,
+    "row_weight_max": 181,
+    "even_parity": true
+  },
+  "soft_meaning": "1024 unit soft clauses on NEGATED bit literals [-(bit)], weight 1: layer0 bits (x) and layer3 bits (sigma^-1(y)) (FLAT: x bits then y bits). A soft clause is unsatisfied iff the bit is 1, so MaxSAT cost = wt_bit(x)+wt_bit(Lambda x).",
+  "wlog": "OR_k b[0][0][k]  (x_byte0 != 0), justified by G3.3_BIT 1.1 cyclic-axis symmetry",
+  "strong_redundancies": false,
+  "even_parity_constraint": true,
+  "soft_lits_sha256": "ec79892717cf3d2041c14769e08e1ff4c4824d4cc167c36dee80e19c08e5f414",
+  "wcnf_sha256": "4e70740a170688bec991e01f33f9dc79075abf35ace4326ce66d7f2b4903fd44",
+  "file_bytes": 6228034,
+  "build_seconds": 4.37
+}

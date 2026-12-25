@@ -1,0 +1,15 @@
+{
+  "A_old_vs_new_entries_differing": 0,
+  "row_ones_min": 103,
+  "row_ones_max": 181,
+  "total_ones": 69888,
+  "max_k_needed": 90,
+  "model_k_upper_bound": 256,
+  "vectors_tested": 201,
+  "k_min_observed": 0,
+  "k_max_observed": 60,
+  "equation_and_parity_ok": true,
+  "witness32_k_max": 8,
+  "argument": "y-S+2k=0 with y in {0,1}: modulo 2 gives y = S mod 2, so y is forced; then k=(S-y)/2 is a nonnegative integer <= S/2 <= 90 < 256. Conversely for binary x the parity y and k=(S-y)/2 satisfy the row. Hence the old MILP is an exact model of the GF(2) map (no encoding error found).",
+  "old_model_line_integrity": "b_bit_milp.py build_bit_model: x,y bounds [0,1], all 1536 cols kInteger; rows y_j - sum A x + 2k_j = 0; sum x>=1; optional lb/ub on sum(x)+sum(y)."
+}

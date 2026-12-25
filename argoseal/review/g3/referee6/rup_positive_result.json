@@ -1,0 +1,16 @@
+{
+  "cnf": "review/g3/referee6/rup_positive_control.cnf",
+  "proof": "review/g3/referee6/rup_positive_proof.drup",
+  "nvars": 2,
+  "base_clauses": 4,
+  "base_ok": true,
+  "lines_read": 1,
+  "additions": 1,
+  "deletions_ignored": 0,
+  "rup_checked": 1,
+  "empty_clause_derived": true,
+  "error": null,
+  "seconds": 0.0,
+  "unsat_by_unit_propagation": true,
+  "pass": true
+}

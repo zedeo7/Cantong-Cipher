@@ -1,0 +1,4 @@
+efde78b4b00a69721f673fbcaf0804f8487a5fd63852cdd98efed5ee56f5984d  review/G3.5_EM_THEORY.md
+e222904295cc1d80e9edadef718fb28da533818275ca29a73b9f1867dc304784  review/g3/em2/em2_theory_checks.py
+1fe77d5f0b3db2cce6816f1e3c9c48489bee876978093f78789bfe26d0dc38a6  review/g3/em2/em2_theory_checks.json
+f1a49d1c4a92d433695d05e94d8c63e8084b6df050545726d8182b26c55ef64a  review/g3/em2/em2_theory_checks.log

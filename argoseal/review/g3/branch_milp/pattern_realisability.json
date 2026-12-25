@@ -1,0 +1,15 @@
+{
+  "b_byte_freeopt.json": {
+    "pattern_layer_weights": [
+      12,
+      48,
+      12,
+      8
+    ],
+    "nullspace_dim": 0,
+    "nullspace_basis_hex": [],
+    "max_enum": 4194304,
+    "realisable": false,
+    "reason": "nullspace {0}: only x=0 fits the prescribed zero positions"
+  }
+}

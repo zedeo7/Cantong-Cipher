@@ -1,0 +1,16 @@
+{
+  "cnf": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\g36_sat\\w2a_k31_w7_s1_cadical_proof.cnf",
+  "proof": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\\u8bf7\u5047\u4fa0\\argoseal\\review\\g3\\g36_sat\\w2a_k31_w7_s1_cadical_proof.drup",
+  "nvars": 172050,
+  "base_clauses": 281170,
+  "base_ok": true,
+  "lines_read": 66490,
+  "additions": 62314,
+  "deletions_ignored": 4176,
+  "rup_checked": 62314,
+  "empty_clause_derived": true,
+  "error": null,
+  "seconds": 1.32,
+  "unsat_by_unit_propagation": true,
+  "pass": true
+}

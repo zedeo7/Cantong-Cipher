@@ -1,0 +1,16 @@
+{
+  "tag": "smoke2_h1_cadical195",
+  "wcnf": "review\\g3\\g36_maxsat\\layered_H1.wcnf",
+  "solver": "cadical195",
+  "adapt": false,
+  "exhaust": false,
+  "minz": false,
+  "trim": 0,
+  "time_limit_s": 45.0,
+  "started": "2026-12-25T23:59:26",
+  "status": "STARTED",
+  "n_hard": 78578,
+  "n_soft": 1024,
+  "nv": 21728,
+  "wall_s": 0.02
+}

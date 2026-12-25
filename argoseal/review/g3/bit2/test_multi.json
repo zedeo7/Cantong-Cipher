@@ -1,0 +1,19 @@
+{
+  "tag": "test_multi",
+  "k": 31,
+  "solver": "pycryptosat 5.19.0 native XOR",
+  "encoding": "totalizer",
+  "threads": 1,
+  "seed": null,
+  "options": [],
+  "extra_redundant_constraints": [
+    "byte20",
+    "multi11"
+  ],
+  "lowbit_case": null,
+  "build_seconds": 1.391,
+  "nvars": 13315,
+  "extra_card_clauses": 552067,
+  "wlog": "x_byte0 != 0 via cyclic tensor-axis shifts (weight-preserving); optional exhaustive lowbit case split",
+  "proof": "pycryptosat Python binding exposes no DRUP/proof export"
+}

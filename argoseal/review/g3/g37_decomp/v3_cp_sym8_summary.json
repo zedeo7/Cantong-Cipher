@@ -1,0 +1,20 @@
+{
+  "tag": "v3_cp_sym8",
+  "final": "STOPPED_BY_LEAD_AT_LAST_CHECKPOINT",
+  "iters": 200,
+  "elapsed_s": 366.4,
+  "seed_rows": 13067,
+  "rows_total": 16827,
+  "new_rows": 3760,
+  "new_base_cuts": 470,
+  "kinds": {
+    "minw_03": 23,
+    "minw_013": 23,
+    "minw_023": 23,
+    "minw_0123": 23,
+    "rank_zero_02": 136,
+    "rank_zero_03": 177,
+    "rank_zero_13": 65
+  },
+  "stopped_note": "forced stop by lead; cuts are exactly the last checkpoint"
+}

@@ -1,0 +1,9 @@
+{
+  "M_transpose_eq_J_M_J": true,
+  "A_transpose_eq_J3_A_J3": true,
+  "Lambda_eq_Sigma_A": true,
+  "Lambda_transpose_eq_transposeA_transposeSigma": true,
+  "identity_LambdaT_eq_J3_A_J3_SigmaT": true,
+  "random_200_weight_identity_checks": true,
+  "conclusion": "B_lin = min_x wt(x)+wt(Lambda^T x) = min_y wt(y)+wt(A y) = B_byte (algebraic identity verified)."
+}

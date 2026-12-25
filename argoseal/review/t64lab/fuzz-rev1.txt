@@ -1,0 +1,10 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/11 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 11/11 completed, now fuzzing with 4 workers
+fuzz: elapsed: 3s, execs: 7068 (2356/sec), new interesting: 0 (total: 11)
+fuzz: elapsed: 6s, execs: 7068 (0/sec), new interesting: 0 (total: 11)
+fuzz: elapsed: 9s, execs: 7068 (0/sec), new interesting: 0 (total: 11)
+fuzz: elapsed: 12s, execs: 7068 (0/sec), new interesting: 0 (total: 11)
+fuzz: elapsed: 15s, execs: 7068 (0/sec), new interesting: 0 (total: 11)
+fuzz: elapsed: 16s, execs: 7068 (0/sec), new interesting: 0 (total: 11)
+PASS
+ok  	argoseal	16.030s

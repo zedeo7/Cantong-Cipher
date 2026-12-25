@@ -1,0 +1,14 @@
+{
+  "tag": "w2_cadical195_cnf31_byte20_s1",
+  "k": 31,
+  "solver": "CaDiCaL 1.9.5 via PySAT",
+  "cnf": "bit2_k31_byte20.cnf",
+  "encoding": "Tseitin XOR chain CNF + totalizer (bit2 builder) + redundant byte20",
+  "timeout_s": 600.0,
+  "result": "UNKNOWN",
+  "seconds": 734.7,
+  "nvars": 81665,
+  "nclauses": 822723,
+  "proof": "none: no SAT/UNSAT result and no proof file produced",
+  "note": "solve_limited did not return after the 600 s interrupt; the solver process was terminated externally at 734.7 s wall. No conclusion can be drawn."
+}

@@ -1,0 +1,16 @@
+{
+  "tag": "k20_seqcounter",
+  "k": 20,
+  "encoding": "seqcounter",
+  "result": "SAT",
+  "seconds": 3.301180601119995,
+  "nvars": 3312,
+  "card_clauses": 4408,
+  "solver": "pycryptosat 5.19.0",
+  "proof": "none (pycryptosat Python binding exposes no proof object)",
+  "x_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d532b6702db6a8b9a970b9996fd52da9",
+  "y_hex": "000000000000000000000000006c0000000000000000000000000000006c000000000000000000000000000000b4000000000000000000000000000000d80000",
+  "wt_x": 16,
+  "wt_y": 4,
+  "branch_sum": 20
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "argoseal-v1-kat-1",
+  "description": "Known-answer vector for the ArgoSeal v1 KDF. Outputs are hard-coded in kat.go and checked by the Go tests and the selftest path (which calls runKAT). The full header template is shown with wrapped_dek and header_tag zeroed because neither is a KDF input.",
+  "format": {
+    "name": "ArgoSeal-A1",
+    "version": 1,
+    "suite_id": 1,
+    "kdf_id": 1,
+    "flags": 0,
+    "payload_kind": 1,
+    "reserved0": 0,
+    "header_len": 134,
+    "chunk_size": 1048576,
+    "memory_kib": 64,
+    "time": 1,
+    "threads": 1,
+    "reserved1": 0,
+    "rom_rounds": 8,
+    "salt_hex": "000102030405060708090a0b0c0d0e0f",
+    "nonce_prefix_hex": "101112131415161718191a1b1c1d1e1f"
+  },
+  "password": "correct horse battery staple",
+  "password_utf8_hex": "636f727265637420686f727365206261747465727920737461706c65",
+  "password_nfc_hex": "636f727265637420686f727365206261747465727920737461706c65",
+  "password_codepoints": 28,
+  "keyfile_utf8": "ARGOSEAL1-test-keyfile",
+  "keyfile_hex": "4152474f5345414c312d746573742d6b657966696c65",
+  "keyfile_present": true,
+  "flag_byte": 1,
+  "kctx_hex": "4152475345414c31000100010001000001000000008600100000000000400000000101000008000102030405060708090a0b0c0d0e0f",
+  "header_template_hex": "4152475345414c31000100010001000001000000008600100000000000400000000101000008000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "outputs": {
+    "p0_hex": "02a5ffe03a3265a673a923c2a4940aceab03b1f62f3c1d760182398d0fea004e70005a74acea9ccf2b8b3480319d124805de2646d69da86fab55eadbdd9e8732",
+    "p1_hex": "83a13c227a4693f125b13027366777584e100b8927ef5d4c2ae516e99af7165174957b88b0ff0237acd8ebb404abb90d0603ebeef8e855701720e9b1e18efd55",
+    "argon2_output_hex": "d5187a6e036c2170fe0679311c57bb62f67fe7bf862b2ab98e8e30c954e8df3e",
+    "kek_hex": "355ffa1c562bfa16832bb627052779fd8bd198cea73087d338655ee70ea09b1c"
+  }
+}

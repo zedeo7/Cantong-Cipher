@@ -1,0 +1,8 @@
+2026-12-25T10:40:25Z G3 structure script start; Python 3.12.14; numpy 2.3.5; cwd=C:\Users\Administrator\Documents\deepseek-harness\default-workspace\请假侠\argoseal
+2026-12-25T10:40:25Z seed=0x47332d5354525543 N_EXCHANGE=4096 N_BIAS=8192 N_AVALANCHE_PER_WEIGHT=2048
+2026-12-25T10:40:34Z structure: main candidates=280, AGL=1536
+2026-12-25T10:40:34Z structure part done 8.82s
+2026-12-25T10:40:50Z statistics part done 24.77s
+2026-12-25T10:40:50Z review: all_boolean_checks_pass=True
+2026-12-25T10:40:50Z review part done 24.80s
+2026-12-25T10:40:50Z wrote C:\Users\Administrator\Documents\deepseek-harness\default-workspace\请假侠\argoseal\review\g3\structure\g3_structure_results.json in 24.82s

@@ -1,0 +1,7 @@
+[
+ {"tag": "pilot2_k32_w1_s12_t8_cms", "backend": "cms", "K": 32, "time": 150, "threads": 2, "w0": 1, "s": 12, "t": 8},
+ {"tag": "pilot2_k31_w1_s1_cadical_proof", "backend": "cadical", "K": 31, "time": 90, "threads": 1, "w0": 1, "s": 1, "proof": true},
+ {"tag": "pilot2_k31_w1_s1_cms", "backend": "cms", "K": 31, "time": 30, "threads": 1, "w0": 1, "s": 1},
+ {"tag": "pilot2_k31_w1_s2_cadical_proof", "backend": "cadical", "K": 31, "time": 90, "threads": 1, "w0": 1, "s": 2, "proof": true},
+ {"tag": "pilot2_k31_w1_s3_cadical_proof", "backend": "cadical", "K": 31, "time": 90, "threads": 1, "w0": 1, "s": 3, "proof": true}
+]

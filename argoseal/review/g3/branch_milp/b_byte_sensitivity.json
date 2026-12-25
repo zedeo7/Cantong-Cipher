@@ -1,0 +1,26 @@
+{
+  "K19_seed7_1thread": {
+    "status": "Infeasible",
+    "objective": Infinity,
+    "dual_bound": Infinity,
+    "gap": Infinity,
+    "nodes": 1,
+    "time_s": 2.3583123683929443,
+    "threads": 1,
+    "seed": 7,
+    "presolve": null,
+    "model": "same as b_byte_milp.build(K=19, fix0=True)"
+  },
+  "K19_presolve_off": {
+    "status": "Infeasible",
+    "objective": Infinity,
+    "dual_bound": Infinity,
+    "gap": Infinity,
+    "nodes": 5,
+    "time_s": 1.9432268142700195,
+    "threads": 1,
+    "seed": 0,
+    "presolve": "off",
+    "model": "same as b_byte_milp.build(K=19, fix0=True)"
+  }
+}

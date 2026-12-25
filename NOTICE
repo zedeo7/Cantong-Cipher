@@ -1,0 +1,11 @@
+Cantong Cipher (参同密码)
+Copyright 2026 Cantong Cipher contributors
+
+This repository is licensed under the Apache License, Version 2.0.
+
+It includes third-party Go modules under argoseal/vendor/ and historical research
+reports and release archives. Third-party components remain under their own
+licenses; their license files are retained in the vendor tree and release
+archives. The names "ArgoSeal", "A2-S", "A2-X" and related legacy identifiers
+appear only for compatibility and historical context and do not indicate a
+current external certification or endorsement.
