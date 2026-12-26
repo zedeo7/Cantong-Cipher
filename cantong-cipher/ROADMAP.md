@@ -44,6 +44,8 @@
 - **全轮迹（NEGATIVE / OPEN）**：E1 逐位代数次数上界传播在第 1 轮即饱和到 512（平凡上界）；E2 26 个 cube、约 6.9M 次求值，无 all-zero cube；E3 有限差分/线性/旋转/重量筛选无信号。全部阴性样本不构成 20 轮 trail/差分/线性界；仍无严格全轮结果。建议停止扩展随机 cube/spot 搜索，下一最小路线是先做可验证的小轮 ARX-SAT/MILP 基准并才考虑扩到全轮。
 - **结论不变**：G3 仍 PARTIAL/OPEN、G4 NO-GO；T64-2 为 suite 5 实验线、默认关闭。没有新 B_bit 界、区分器用于实际 AEAD 或可用非线性对称。
 
+**G3.9 研究计划（小步、可证伪、可落地）**：[CANTONG-X-G3.9-PLAN.md](design/CANTONG-X-G3.9-PLAN.md)。优先级为 EM 白化密钥熵修复方案 → 缩轮可校准 trail 基准 → 一次有界的仿射/非线性延伸 → 只有过 G4 才进入新 suite；每个工作包都有预算、交付物与停止条件。
+
 ## 2A. 高压缩工作流（2026-12-26 后续，独立于 G3）
 
 - **设计**：[CANTONG-7Z-DESIGN.md](design/CANTONG-7Z-DESIGN.md) 已梳理 7z 的 LZMA2 solid、BCJ/BCJ2、Delta、PPMd、BZip2、DEFLATE、zstd 的取舍；建议第一阶段只采用 **LZMA2 solid**（保留 raw/DEFLATE/zstd），BCJ x86/ARM64 只作为后续可选过滤器，PPMd/BZip2/Delta/BCJ2 不进入首版 v4；不采用 7z AES/容器。设计还给出独立 **CANTONG4/version4/suite6** 草案（加密 manifest、逻辑内容流、块级格式），**未冻结、未实现**。

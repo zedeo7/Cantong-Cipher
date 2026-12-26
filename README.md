@@ -66,6 +66,7 @@ Cantong-X 的公开结果与证据保存在 [`argoseal/review/`](argoseal/review
 - [浏览器图形界面](cantong-cipher/GUI.md) · [CTZIP 互操作夹具](cantong-cipher/design/CTZIP-INTEROP-NOTES.md) · [代码签名](cantong-cipher/SIGNING.md)
 - [独立复核](cantong-cipher/CTZIP-REVIEW.md) · [GUI 与加固复核](cantong-cipher/CTZIP-GUI-REVIEW.md) · [原生桌面复核](cantong-cipher/CTZIP-NATIVE-REVIEW.md)
 - [G3.8 仿射/非线性对称](argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 全轮迹](argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 Even–Mansour](argoseal/review/G3.8_EM_FIXED_PT.md) · [G3.8 复核](argoseal/review/G3.8_REFEREE.md)
+- [Cantong-X G3.9 研究计划](cantong-cipher/design/CANTONG-X-G3.9-PLAN.md)
 - [A2 规范](argoseal/docs/SPEC-A2.md) · [参考实现与构建说明](argoseal/README.md)
 
 ### 仓库结构
@@ -141,6 +142,7 @@ Public results and evidence for Cantong-X are collected under [`argoseal/review/
 - [Browser GUI](cantong-cipher/GUI.md) · [Interop fixtures](cantong-cipher/design/CTZIP-INTEROP-NOTES.md) · [Code signing](cantong-cipher/SIGNING.md)
 - [Independent review](cantong-cipher/CTZIP-REVIEW.md) · [GUI and hardening review](cantong-cipher/CTZIP-GUI-REVIEW.md) · [Native desktop review](cantong-cipher/CTZIP-NATIVE-REVIEW.md)
 - [G3.8 affine/nonlinear symmetry](argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 full-round trails](argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 Even–Mansour](argoseal/review/G3.8_EM_FIXED_PT.md) · [G3.8 referee](argoseal/review/G3.8_REFEREE.md)
+- [Cantong-X G3.9 research plan](cantong-cipher/design/CANTONG-X-G3.9-PLAN.md)
 - [A2 specification](argoseal/docs/SPEC-A2.md) · [Reference implementation](argoseal/README.md)
 
 ### Repository layout
