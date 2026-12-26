@@ -5,6 +5,7 @@ package main
 // construction, validation, result handling and Bridge Key state lifetime.
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"strings"
@@ -15,8 +16,28 @@ const (
 	nativeActionExtract  = "extract"
 	nativeActionExport   = "export_portable"
 	nativeActionUnlock   = "unlock"
+	nativeActionLens     = "lens"
 	nativeBridgeModeDir  = 0
 	nativeBridgeModeCtar = 1
+
+	// nativeLensMode* are the three Lens modes offered by the native UI. They
+	// map to --query/--list/--show respectively; mode-specific flags are only
+	// emitted for the mode that uses them.
+	nativeLensModeSearch = 0
+	nativeLensModeList   = 1
+	nativeLensModeRead   = 2
+
+	// Lens output is read straight into memory for the result TextEdit. The
+	// writers below keep that bounded independently of how much the CLI emits;
+	// bytes beyond the limit are counted, discarded, and reported as a warning.
+	nativeLensOutputLimit = 4 << 20
+	nativeLensErrorLimit  = 1 << 20
+
+	nativeLensDefaultMaxHits = "1000"
+	// 0 means "no limit" in `ctzip lens --max-hits`; the UI still bounds the
+	// captured result with nativeLensOutputLimit.
+	nativeLensMaxHitsMin = 0
+	nativeLensMaxHitsMax = 1000000
 )
 
 type nativeOptions struct {
@@ -89,6 +110,86 @@ type nativeUnlockForm struct {
 	Vault          string
 	PassphraseFile string
 	Reveal         bool
+}
+
+// nativeLensForm is the complete input to `ctzip lens`. It deliberately has
+// no free-form argv field: the query is the only user-controlled text and is
+// always passed as the value of --query=, never as an executable option.
+type nativeLensForm struct {
+	Archive        string
+	Vault          string
+	PassphraseFile string
+	Mode           int
+	Query          string
+	Path           string
+	Regex          bool
+	CaseSensitive  bool
+	MaxHits        string
+}
+
+func nativeLensMaxHitsValid(raw string) bool {
+	if raw == "" || len(raw) > 7 {
+		return false
+	}
+	n := 0
+	for _, r := range raw {
+		if r < '0' || r > '9' {
+			return false
+		}
+		n = n*10 + int(r-'0')
+	}
+	return n >= nativeLensMaxHitsMin && n <= nativeLensMaxHitsMax
+}
+
+// nativeLensArgs builds the argv for `ctzip lens` for the chosen mode.
+// Irrelevant mode fields are ignored (and therefore never reach argv), the
+// archive is the single positional argument after "--", and option values
+// that can begin with "-" are attached with "=" rather than passed as a
+// separate argv element.
+func nativeLensArgs(f nativeLensForm) ([]string, string) {
+	if strings.TrimSpace(f.Archive) == "" {
+		return nil, "err.lens.archive.required"
+	}
+	if !strings.HasSuffix(strings.ToLower(strings.TrimSpace(f.Archive)), ".ctar") {
+		return nil, "err.lens.archive.ext"
+	}
+	if strings.TrimSpace(f.Vault) == "" {
+		return nil, "err.lens.vault.required"
+	}
+	if strings.TrimSpace(f.PassphraseFile) == "" {
+		return nil, "err.lens.pass.required"
+	}
+	args := []string{"lens", "--vault=" + f.Vault, "--passphrase-file=" + f.PassphraseFile}
+	switch f.Mode {
+	case nativeLensModeSearch:
+		if strings.TrimSpace(f.Query) == "" {
+			return nil, "err.lens.query.required"
+		}
+		if f.MaxHits != "" && !nativeLensMaxHitsValid(f.MaxHits) {
+			return nil, "err.lens.maxhits"
+		}
+		args = append(args, "--query="+f.Query)
+		if f.Regex {
+			args = append(args, "--regex")
+		}
+		if f.CaseSensitive {
+			args = append(args, "--case-sensitive")
+		}
+		if f.MaxHits != "" {
+			args = append(args, "--max-hits="+f.MaxHits)
+		}
+	case nativeLensModeList:
+		args = append(args, "--list")
+	case nativeLensModeRead:
+		if strings.TrimSpace(f.Path) == "" {
+			return nil, "err.lens.path.required"
+		}
+		args = append(args, "--show="+f.Path)
+	default:
+		return nil, "err.lens.mode"
+	}
+	args = append(args, "--", f.Archive)
+	return args, ""
 }
 
 func nativeRecipients(raw string) []string {
@@ -287,6 +388,112 @@ func nativeBuildResult(action string, code int, stdout, stderr string, reveal bo
 			res.Output = guiCombineOutput(stdout, stderr)
 		}
 	}
+	return res
+}
+
+// nativeCappedBuffer is an io.Writer that retains at most limit bytes and
+// silently counts/discards everything past the limit. It always reports the
+// full write as accepted so run()/fmt.Fprint never sees a short write (which
+// could turn a successfully truncated result into an I/O failure).
+type nativeCappedBuffer struct {
+	buf     bytes.Buffer
+	limit   int
+	dropped int64
+}
+
+func newNativeCappedBuffer(limit int) *nativeCappedBuffer {
+	if limit < 0 {
+		limit = 0
+	}
+	return &nativeCappedBuffer{limit: limit}
+}
+
+func (b *nativeCappedBuffer) Write(p []byte) (int, error) {
+	if len(p) == 0 {
+		return 0, nil
+	}
+	room := b.limit - b.buf.Len()
+	if room <= 0 {
+		b.dropped += int64(len(p))
+		return len(p), nil
+	}
+	if len(p) <= room {
+		_, _ = b.buf.Write(p)
+		return len(p), nil
+	}
+	_, _ = b.buf.Write(p[:room])
+	b.dropped += int64(len(p) - room)
+	return len(p), nil
+}
+
+func (b *nativeCappedBuffer) String() string  { return b.buf.String() }
+func (b *nativeCappedBuffer) Truncated() bool { return b.dropped > 0 }
+func (b *nativeCappedBuffer) Dropped() int64  { return b.dropped }
+
+func nativeFormatByteCount(n int64) string {
+	switch {
+	case n >= 1<<20:
+		return fmt.Sprintf("%.1f MiB", float64(n)/float64(1<<20))
+	case n >= 1<<10:
+		return fmt.Sprintf("%.1f KiB", float64(n)/float64(1<<10))
+	default:
+		return fmt.Sprintf("%d B", n)
+	}
+}
+
+func nativeLensTruncationNotice(stdoutDropped, stderrDropped int64, lang string) string {
+	text := nativeStrings(lang)
+	var parts []string
+	if stdoutDropped > 0 {
+		parts = append(parts, fmt.Sprintf(text["lens.truncatedStdoutFmt"], nativeFormatByteCount(nativeLensOutputLimit), stdoutDropped))
+	}
+	if stderrDropped > 0 {
+		parts = append(parts, fmt.Sprintf(text["lens.truncatedStderrFmt"], nativeFormatByteCount(nativeLensErrorLimit), stderrDropped))
+	}
+	return strings.Join(parts, "\r\n")
+}
+
+// nativeLensBuildResult turns the captured Lens streams into the text shown
+// in the result box. Success shows stdout (plus any stderr diagnostics);
+// failure shows the exit code and stderr. Truncation is always surfaced.
+// Only the command output is used: the passphrase file contents are never
+// read, copied, or echoed here.
+func nativeLensBuildResult(code int, stdout, stderr string, stdoutDropped, stderrDropped int64, lang string) nativeResult {
+	text := nativeStrings(lang)
+	res := nativeResult{Code: code, Action: nativeActionLens}
+	warning := nativeLensTruncationNotice(stdoutDropped, stderrDropped, lang)
+	if code != 0 {
+		msg := strings.TrimSpace(stderr)
+		if msg == "" {
+			msg = fmt.Sprintf(text["lens.noDiagFmt"], code)
+		}
+		body := fmt.Sprintf(text["lens.failureFmt"], code, msg)
+		if out := strings.TrimSpace(stdout); out != "" {
+			body += "\n\n" + out
+		}
+		if warning != "" {
+			body += "\n\n" + warning
+		}
+		res.Message = body
+		res.Output = body
+		return res
+	}
+	res.OK = true
+	body := strings.TrimSpace(stdout)
+	if e := strings.TrimSpace(stderr); e != "" {
+		if body != "" {
+			body += "\n" + e
+		} else {
+			body = e
+		}
+	}
+	if body == "" {
+		body = text["lens.empty"]
+	}
+	if warning != "" {
+		body += "\n\n" + warning
+	}
+	res.Output = body
 	return res
 }
 

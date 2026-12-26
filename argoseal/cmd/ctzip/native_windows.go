@@ -103,6 +103,17 @@ type nativeUI struct {
 	keyState    nativeKeyState
 	keyCopy     *walk.PushButton
 
+	lensArchive    *walk.LineEdit
+	lensVault      *walk.LineEdit
+	lensPassphrase *walk.LineEdit
+	lensMode       *walk.ComboBox
+	lensQuery      *walk.LineEdit
+	lensPath       *walk.LineEdit
+	lensMaxHits    *walk.LineEdit
+	lensRegex      *walk.CheckBox
+	lensCase       *walk.CheckBox
+	lensResult     *walk.TextEdit
+
 	busyButtons []*walk.PushButton
 }
 
@@ -179,6 +190,10 @@ func runNativeUI(initialLang string) error {
 		keyCtkeyLabel, keyPortableLabel, keyVaultLabel, keyPassLabel, keyValueLabel           *walk.Label
 		keyCtkeyBrowse, keyPortableBrowse, keyVaultBrowse, keyPassBrowse                      *walk.PushButton
 		keyVerify, keyReveal, keyCopy, keyClear                                               *walk.PushButton
+		lensArchiveLabel, lensVaultLabel, lensPassLabel, lensModeLabel, lensQueryLabel        *walk.Label
+		lensPathLabel, lensMaxHitsLabel                                                       *walk.Label
+		lensArchiveBrowse, lensVaultBrowse, lensPassBrowse, lensRun, lensClear                *walk.PushButton
+		lensIntro, lensHelp                                                                   *walk.TextEdit
 		langZh, langEn                                                                        *walk.PushButton
 		statusLabel, footerNative, footerPortable, footerVersion                              *walk.Label
 		progress                                                                              *walk.ProgressBar
@@ -187,8 +202,8 @@ func runNativeUI(initialLang string) error {
 	if err := (MainWindow{
 		AssignTo: &mw,
 		Title:    u.tr("app.title"),
-		Size:     Size{Width: 1040, Height: 820},
-		MinSize:  Size{Width: 900, Height: 700},
+		Size:     Size{Width: 1060, Height: 900},
+		MinSize:  Size{Width: 940, Height: 820},
 		Layout:   VBox{Margins: Margins{Left: 12, Top: 10, Right: 12, Bottom: 10}, Spacing: 6, Alignment: AlignHNearVNear},
 		Children: []Widget{
 			Composite{
@@ -348,6 +363,46 @@ func runNativeUI(initialLang string) error {
 							},
 						},
 					},
+					{
+						Title:  nativeEscapeMenuText(u.tr("tab.lens")),
+						Layout: VBox{Margins: Margins{Left: 10, Top: 10, Right: 10, Bottom: 10}, Spacing: 6},
+						Children: []Widget{
+							u.infoBox("lens.intro", &lensIntro, 40),
+							u.infoBox("lens.help", &lensHelp, 40),
+							u.pathRow("lens.archive.label", &lensArchiveLabel, &u.lensArchive, &lensArchiveBrowse, func() { u.browseOpen("dlg.lens.archive", "ctar", u.lensArchive) }),
+							u.pathRow("lens.vault.label", &lensVaultLabel, &u.lensVault, &lensVaultBrowse, func() { u.browseOpen("dlg.vault", "all", u.lensVault) }),
+							u.pathRow("lens.passphrase.label", &lensPassLabel, &u.lensPassphrase, &lensPassBrowse, func() { u.browseOpen("dlg.passphrase", "all", u.lensPassphrase) }),
+							Composite{
+								Layout: HBox{MarginsZero: true, Spacing: 6},
+								Children: []Widget{
+									Label{AssignTo: &lensModeLabel, Text: u.tr("lens.mode.label")},
+									ComboBox{AssignTo: &u.lensMode, Model: []string{u.tr("lens.mode.search"), u.tr("lens.mode.list"), u.tr("lens.mode.read")}, CurrentIndex: nativeLensModeSearch, MinSize: Size{Width: 200}},
+									CheckBox{AssignTo: &u.lensRegex, Text: u.tr("lens.regex")},
+									CheckBox{AssignTo: &u.lensCase, Text: u.tr("lens.case")},
+									HSpacer{},
+								},
+							},
+							u.textRow("lens.query.label", &lensQueryLabel, &u.lensQuery),
+							u.textRow("lens.path.label", &lensPathLabel, &u.lensPath),
+							Composite{
+								Layout: HBox{MarginsZero: true, Spacing: 6},
+								Children: []Widget{
+									Label{AssignTo: &lensMaxHitsLabel, Text: u.tr("lens.maxhits.label")},
+									LineEdit{AssignTo: &u.lensMaxHits, Text: nativeLensDefaultMaxHits, MinSize: Size{Width: 110}, MaxSize: Size{Width: 110}},
+									HSpacer{},
+								},
+							},
+							Composite{
+								Layout: HBox{MarginsZero: true, Spacing: 8},
+								Children: []Widget{
+									PushButton{AssignTo: &lensRun, Text: u.tr("lens.run"), MinSize: Size{Width: 160, Height: 30}, MaxSize: Size{Width: 160}, OnClicked: u.onLensRun},
+									PushButton{AssignTo: &lensClear, Text: u.tr("common.clear"), MinSize: Size{Width: 92, Height: 30}, MaxSize: Size{Width: 92}, OnClicked: u.clearLens},
+									HSpacer{},
+								},
+							},
+							TextEdit{AssignTo: &u.lensResult, ReadOnly: true, VScroll: true, StretchFactor: 1, MinSize: Size{Height: 110}},
+						},
+					},
 				},
 			},
 			Composite{
@@ -377,6 +432,9 @@ func runNativeUI(initialLang string) error {
 	u.resultBox = resultBox
 	u.progress = progress
 	u.footerVersion = footerVersion
+	// The capture writer already bounds stdout/stderr; make sure the Win32
+	// edit control can hold the largest possible result plus its warning.
+	u.lensResult.SetMaxLength(nativeLensOutputLimit + nativeLensErrorLimit + 64<<10)
 
 	u.bind("pack.recipients.label", packRecipLabel.SetText)
 	u.bind("pack.profile.label", packProfileLabel.SetText)
@@ -384,6 +442,10 @@ func runNativeUI(initialLang string) error {
 	u.bind("bridge.type.label", bridgeTypeLabel.SetText)
 	u.bind("bridge.recipients.label", bridgeRecipLabel.SetText)
 	u.bind("key.value.label", keyValueLabel.SetText)
+	u.bind("lens.mode.label", lensModeLabel.SetText)
+	u.bind("lens.maxhits.label", lensMaxHitsLabel.SetText)
+	u.bind("lens.regex", u.lensRegex.SetText)
+	u.bind("lens.case", u.lensCase.SetText)
 	u.bind("footer.native", footerNative.SetText)
 	u.bind("footer.portable", footerPortable.SetText)
 	u.bind("footer.versionFmt", func(format string) error { return footerVersion.SetText(fmt.Sprintf(format, ctzipVersion)) })
@@ -400,6 +462,8 @@ func runNativeUI(initialLang string) error {
 	u.bindButton("key.reveal", keyReveal, true)
 	u.bindButton("key.copy", keyCopy, false)
 	u.bindButton("key.clear", keyClear, false)
+	u.bindButton("lens.run", lensRun, true)
+	u.bindButton("common.clear", lensClear, true)
 
 	u.busyButtons = append(u.busyButtons,
 		packSrcBrowse, packOutBrowse, packAddKeys, packCreate, packClear,
@@ -409,6 +473,7 @@ func runNativeUI(initialLang string) error {
 		bridgePassBrowse, bridgeOutBrowse, bridgeExport, bridgeClear,
 		keyCtkeyBrowse, keyPortableBrowse, keyVaultBrowse, keyPassBrowse,
 		keyVerify, keyReveal,
+		lensArchiveBrowse, lensVaultBrowse, lensPassBrowse, lensRun, lensClear,
 	)
 	u.keyCopy = keyCopy
 	_ = langZh
@@ -416,6 +481,7 @@ func runNativeUI(initialLang string) error {
 
 	tabs.CurrentIndexChanged().Attach(func() { u.clearKey() })
 	u.bridgeType.CurrentIndexChanged().Attach(func() { u.syncBridgeMode() })
+	u.lensMode.CurrentIndexChanged().Attach(func() { u.syncLensMode() })
 	for _, edit := range []*walk.LineEdit{u.keyCtkey, u.keyPortable, u.keyVault, u.keyPass} {
 		edit.TextChanged().Attach(func() { u.clearKey() })
 	}
@@ -465,13 +531,14 @@ func (u *nativeUI) applyLanguage(lang string) {
 		_ = b.set(u.tr(b.key))
 	}
 	_ = u.mw.SetTitle(u.tr("app.title"))
-	for i, key := range []string{"tab.pack", "tab.extract", "tab.bridge", "tab.key"} {
+	for i, key := range []string{"tab.pack", "tab.extract", "tab.bridge", "tab.key", "tab.lens"} {
 		if page := u.tabs.Pages().At(i); page != nil {
 			_ = page.SetTitle(nativeEscapeMenuText(u.tr(key)))
 		}
 	}
 	u.refreshCombos()
 	u.syncBridgeMode()
+	u.syncLensMode()
 	u.renderStatus()
 }
 
@@ -484,10 +551,36 @@ func (u *nativeUI) refreshCombos() {
 	if mode != nativeBridgeModeCtar {
 		mode = nativeBridgeModeDir
 	}
+	lensMode := u.lensMode.CurrentIndex()
+	if lensMode < nativeLensModeSearch || lensMode > nativeLensModeRead {
+		lensMode = nativeLensModeSearch
+	}
 	_ = u.packProfile.SetModel([]string{u.tr("pack.profile.fast"), u.tr("pack.profile.balanced"), u.tr("pack.profile.max")})
 	_ = u.packProfile.SetCurrentIndex(profile)
 	_ = u.bridgeType.SetModel([]string{u.tr("bridge.type.dir"), u.tr("bridge.type.ctar")})
 	_ = u.bridgeType.SetCurrentIndex(mode)
+	_ = u.lensMode.SetModel([]string{u.tr("lens.mode.search"), u.tr("lens.mode.list"), u.tr("lens.mode.read")})
+	_ = u.lensMode.SetCurrentIndex(lensMode)
+}
+
+// syncLensMode enables only the controls that apply to the selected Lens
+// mode. Switching modes never clears the fields or the previous result.
+func (u *nativeUI) syncLensMode() {
+	if u.lensMode == nil {
+		return
+	}
+	mode := u.lensMode.CurrentIndex()
+	search := mode == nativeLensModeSearch
+	read := mode == nativeLensModeRead
+	if u.lensQuery != nil {
+		u.lensQuery.SetEnabled(search)
+		u.lensRegex.SetEnabled(search)
+		u.lensCase.SetEnabled(search)
+		u.lensMaxHits.SetEnabled(search)
+	}
+	if u.lensPath != nil {
+		u.lensPath.SetEnabled(read)
+	}
 }
 
 func (u *nativeUI) syncBridgeMode() {
@@ -604,6 +697,20 @@ func (u *nativeUI) beginAction(action string, args []string, reveal bool, epoch 
 }
 
 func (u *nativeUI) finishAction(action string, res nativeResult, reveal bool, epoch uint64, out, ctkey string) {
+	if action == nativeActionLens {
+		// Lens output lives only in the read-only result box on the Lens tab;
+		// the shared status box just shows the completion/failure state.
+		if u.lensResult != nil {
+			_ = u.lensResult.SetText(res.Output)
+		}
+		if !res.OK {
+			u.setStatus(nativeStatus{kind: "failure", code: res.Code, detail: res.Message, errorKey: res.ErrorKey})
+		} else {
+			u.setStatus(nativeStatus{kind: "success"})
+		}
+		u.setBusy(false)
+		return
+	}
 	if action == nativeActionUnlock && res.OK && res.Revealed {
 		if u.keyState.Accept(epoch, res.Key, reveal, u.tabs.CurrentIndex() == 3) {
 			_ = u.keyEdit.SetText(res.Key)
@@ -650,6 +757,52 @@ func (u *nativeUI) onExtractRun() {
 	}
 	u.clearKey()
 	u.beginAction(nativeActionExtract, args, false, 0, form.Out, "")
+}
+
+func (u *nativeUI) onLensRun() {
+	if u.busy {
+		u.setStatus(nativeStatus{kind: "infoKey", infoKey: "status.busy"})
+		return
+	}
+	form := nativeLensForm{
+		Archive: u.lensArchive.Text(), Vault: u.lensVault.Text(), PassphraseFile: u.lensPassphrase.Text(),
+		Mode: u.lensMode.CurrentIndex(), Query: u.lensQuery.Text(), Path: u.lensPath.Text(),
+		Regex: u.lensRegex.Checked(), CaseSensitive: u.lensCase.Checked(), MaxHits: strings.TrimSpace(u.lensMaxHits.Text()),
+	}
+	args, key := nativeLensArgs(form)
+	if key != "" {
+		u.validation(key)
+		if u.lensResult != nil {
+			_ = u.lensResult.SetText(u.tr(key))
+		}
+		return
+	}
+	u.startLens(args)
+}
+
+// startLens runs `ctzip lens` through the same in-process run() entry point as
+// the other tabs, with bounded writers so a large result can never grow
+// memory without limit. The query and result are never logged or persisted.
+func (u *nativeUI) startLens(args []string) {
+	if u.busy {
+		u.setStatus(nativeStatus{kind: "infoKey", infoKey: "status.busy"})
+		return
+	}
+	if u.lensResult != nil {
+		_ = u.lensResult.SetText("")
+	}
+	u.setBusy(true)
+	u.setStatus(nativeStatus{kind: "working"})
+	lang := u.lang
+	go func() {
+		stdout := newNativeCappedBuffer(nativeLensOutputLimit)
+		stderr := newNativeCappedBuffer(nativeLensErrorLimit)
+		code := run(args, stdout, stderr)
+		res := nativeLensBuildResult(code, stdout.String(), stderr.String(), stdout.Dropped(), stderr.Dropped(), lang)
+		if u.mw != nil {
+			u.mw.Synchronize(func() { u.finishAction(nativeActionLens, res, false, 0, "", "") })
+		}
+	}()
 }
 
 func (u *nativeUI) onBridgeExport() {
@@ -752,6 +905,21 @@ func (u *nativeUI) clearKeyTab() {
 		_ = edit.SetText("")
 	}
 	u.clearKey()
+	u.setStatus(nativeStatus{kind: "cleared"})
+}
+
+func (u *nativeUI) clearLens() {
+	for _, edit := range []*walk.LineEdit{u.lensArchive, u.lensVault, u.lensPassphrase, u.lensQuery, u.lensPath, u.lensMaxHits} {
+		_ = edit.SetText("")
+	}
+	_ = u.lensMaxHits.SetText(nativeLensDefaultMaxHits)
+	u.lensRegex.SetChecked(false)
+	u.lensCase.SetChecked(false)
+	_ = u.lensMode.SetCurrentIndex(nativeLensModeSearch)
+	u.syncLensMode()
+	if u.lensResult != nil {
+		_ = u.lensResult.SetText("")
+	}
 	u.setStatus(nativeStatus{kind: "cleared"})
 }
 

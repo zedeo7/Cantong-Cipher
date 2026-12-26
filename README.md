@@ -18,15 +18,15 @@ Cantong Cipher（参同密码）是一套开放源码的归档加密研究项目
 
 Windows 用户可下载便携发行包并直接双击 `CTZIP.exe`：
 
-[**下载 CTZIP 0.4.0 原生版**](cantong-cipher/release/CTZIP-0.4.0-windows-x64.zip)
+[**下载 CTZIP 0.5.0 文献透镜版**](cantong-cipher/release/CTZIP-0.5.0-windows-x64.zip)
 
 - 单文件原生 Win32 界面（Walk 控件），无需浏览器、WebView、外部运行时或控制台窗口。
 - 中文与 English 可实时切换，覆盖标签、按钮、选项、对话框与状态文本。
-- 四个工作区：安全归档、打开与解压、WinRAR 便携导出、Bridge Key / 兼容口令。
+- 五个工作区：安全归档、打开与解压、WinRAR 便携导出、Bridge Key / 兼容口令、文献检索（Literature Lens）。
 - 原生文件与文件夹对话框、后台执行与进度提示、显式确认后显示 Bridge Key、切换或编辑时清除。
 - Windows 可执行文件附有项目自签开发证书的 Authenticode 签名（SHA-256 + 时间戳）。该证书未列入 Windows 公开信任根，SmartScreen 仍可能提示未知发布者；详情与验证方式见 [SIGNING.md](cantong-cipher/SIGNING.md)。
 
-![CTZIP 原生 Windows 界面](cantong-cipher/screenshots/native-zh.png)
+![CTZIP 文献透镜原生 Windows 界面](cantong-cipher/screenshots/native-lens-zh.png)
 
 Linux 与统信 UOS 目前提供纯 Go 命令行与本地浏览器模式 `ctzip gui`。预编译目标覆盖 amd64、arm64、loong64、mips64le；这些目标只完成了交叉编译与构建检查，尚需真实 Linux/UOS 机器验收。
 
@@ -35,6 +35,7 @@ Linux 与统信 UOS 目前提供纯 Go 命令行与本地浏览器模式 `ctzip 
 - **原生 `.ctar` 归档**：A2-S 信封内的 CTP1 头与单一 xz/LZMA2 solid 流，整个 tar 使用同一字典窗口，实现跨文件压缩。容器同时提供严格的元数据、解码上限、私有暂存与原子提交。
 - **多格式解压**：结构化识别 `.ctar`、`.zip`、`.tar`、`.7z` 与 RAR4/RAR5；支持常见 WinZip AES ZIP、加密 7z 与加密 RAR。ZipCrypto、混合加密/明文 ZIP 与不安全的路径会被拒绝。
 - **WinRAR 兼容便携副本**：显式导出 `*.portable.zip`（WinZip AES-256 AE-2）与 `*.portable.ctkey`（A2-S 封装的 256 位 Bridge Key 与清单）。接收者用 Vault 显示 Key 后可在 WinRAR 中打开便携副本。该副本采用标准归档加密，安全强度低于原生 `.ctar`。
+- **文献透镜（CTZIP Lens）**：面向 `.ctar` 中纯文本文档的加密文献检索。通过 Vault 在内存中流式认证与读取文本，提供全文检索、列出文本文件和直接读取指定文件，支持 UTF-8 与 GBK/GB18030 自动识别、子串/正则与大小写选项。归档成员不会解压到磁盘，结果只在整份归档的 Footer、xz 流与 tar 全部验证通过后输出。
 - **跨平台核心**：纯 Go、CGO-free 的核心可交叉编译到 Windows 与 Linux 多种架构；没有第三方压缩器运行时依赖。
 
 ### 研究进展
@@ -58,6 +59,8 @@ Cantong-X 的公开结果与证据保存在 [`argoseal/review/`](argoseal/review
 
 - [项目预印本（PDF）](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.pdf) · [路线图](cantong-cipher/ROADMAP.md) · [安全策略](SECURITY.md)
 - [CTZIP Windows 原生桌面版](cantong-cipher/DESKTOP.md) · [CTZIP 架构与格式设计](cantong-cipher/design/CTZIP-DESIGN.md) · [CTZIP 实现记录](cantong-cipher/CTZIP-P0-IMPLEMENTATION.md)
+- [CTZIP 文献透镜（Lens）](cantong-cipher/LENS.md) · [原生文献检索页签](cantong-cipher/LENS-GUI.md)
+- [CTZIP Lens 独立复核](cantong-cipher/CTZIP-LENS-REVIEW.md)
 - [浏览器图形界面](cantong-cipher/GUI.md) · [CTZIP 互操作夹具](cantong-cipher/design/CTZIP-INTEROP-NOTES.md) · [代码签名](cantong-cipher/SIGNING.md)
 - [独立复核](cantong-cipher/CTZIP-REVIEW.md) · [GUI 与加固复核](cantong-cipher/CTZIP-GUI-REVIEW.md) · [原生桌面复核](cantong-cipher/CTZIP-NATIVE-REVIEW.md)
 - [G3.8 仿射/非线性对称](argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 全轮迹](argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 Even–Mansour](argoseal/review/G3.8_EM_FIXED_PT.md) · [G3.8 复核](argoseal/review/G3.8_REFEREE.md)
@@ -88,11 +91,11 @@ Cantong Cipher is an open-source research project working toward high-security, 
 
 Windows users can download the portable package and open `CTZIP.exe` directly:
 
-[**Download CTZIP 0.4.0 native**](cantong-cipher/release/CTZIP-0.4.0-windows-x64.zip)
+[**Download CTZIP 0.5.0 Literature Lens**](cantong-cipher/release/CTZIP-0.5.0-windows-x64.zip)
 
 - A single native Win32 application (Walk controls), with no browser, WebView, external runtime, or console window.
 - Live switching between 中文 and English across labels, buttons, options, dialogs, and status text.
-- Four workspaces: Secure archive, Open & Extract, WinRAR bridge, and Bridge Key / passphrase.
+- Five workspaces: Secure archive, Open & Extract, WinRAR bridge, Bridge Key / passphrase, and Literature Lens.
 - Native file and folder dialogs, background execution with progress and busy protection, explicit confirmation before showing a Bridge Key, and clearing when switching or editing.
 - The Windows executables carry an Authenticode signature made with the project's self-signed development certificate (SHA-256 + timestamp). The certificate is not in the public Windows trust roots, so SmartScreen may still show an unknown-publisher warning; see [SIGNING.md](cantong-cipher/SIGNING.md) for details and verification.
 
@@ -105,6 +108,7 @@ Linux and UOS currently have a pure-Go command-line tool and a local browser mod
 - **Native `.ctar` archives**: an A2-S envelope containing a CTP1 header and a single xz/LZMA2 solid stream. The whole tar shares one dictionary window, giving cross-file compression. The container provides strict metadata, decode limits, private staging, and atomic commit.
 - **Multi-format extraction**: structural detection of `.ctar`, `.zip`, `.tar`, `.7z`, and RAR4/RAR5, including common WinZip AES ZIP, encrypted 7z, and encrypted RAR archives. ZipCrypto, mixed encrypted/plain ZIPs, and unsafe paths are rejected.
 - **WinRAR-compatible portable copies**: explicit export of `*.portable.zip` (WinZip AES-256 AE-2) and `*.portable.ctkey` (an A2-S-wrapped 256-bit Bridge Key and manifest). After revealing the key with the Vault, the recipient can open the portable copy in WinRAR. This copy uses standard archive encryption and offers lower assurance than native `.ctar`.
+- **Literature Lens (CTZIP Lens)**: encrypted literature search for plain-text documents in `.ctar` archives. With a Vault, CTZIP streams authentication and reads text in memory, offering full-text search, listing text files, and reading a selected file, with automatic UTF-8 and GBK/GB18030 decoding, substring/regex matching, and case options. Archive members are never extracted to disk, and results appear only after the Footer, xz stream, and tar have been fully verified.
 - **Portable core**: the pure-Go, CGO-free core cross-compiles to multiple Windows and Linux architectures and requires no third-party compressor at runtime.
 
 ### Research status
@@ -128,6 +132,8 @@ Public results and evidence for Cantong-X are collected under [`argoseal/review/
 
 - [Preprint (PDF)](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.pdf) · [Roadmap](cantong-cipher/ROADMAP.md) · [Security policy](SECURITY.md)
 - [CTZIP Windows desktop](cantong-cipher/DESKTOP.md) · [CTZIP design](cantong-cipher/design/CTZIP-DESIGN.md) · [CTZIP implementation](cantong-cipher/CTZIP-P0-IMPLEMENTATION.md)
+- [CTZIP Literature Lens](cantong-cipher/LENS.md) · [Native Lens workspace](cantong-cipher/LENS-GUI.md)
+- [CTZIP Lens independent review](cantong-cipher/CTZIP-LENS-REVIEW.md)
 - [Browser GUI](cantong-cipher/GUI.md) · [Interop fixtures](cantong-cipher/design/CTZIP-INTEROP-NOTES.md) · [Code signing](cantong-cipher/SIGNING.md)
 - [Independent review](cantong-cipher/CTZIP-REVIEW.md) · [GUI and hardening review](cantong-cipher/CTZIP-GUI-REVIEW.md) · [Native desktop review](cantong-cipher/CTZIP-NATIVE-REVIEW.md)
 - [G3.8 affine/nonlinear symmetry](argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 full-round trails](argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 Even–Mansour](argoseal/review/G3.8_EM_FIXED_PT.md) · [G3.8 referee](argoseal/review/G3.8_REFEREE.md)

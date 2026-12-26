@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -422,5 +423,382 @@ func TestNativeWorkflowEndToEnd(t *testing.T) {
 	}
 	if revealRes.Key == fixtureWrongKey {
 		t.Fatal("unexpected fixture key")
+	}
+}
+
+func TestNativeLensDictionaryCoverage(t *testing.T) {
+	zh, en := nativeStrings("zh"), nativeStrings("en")
+	keys := []string{
+		"tab.lens", "dlg.lens.archive",
+		"lens.intro", "lens.help", "lens.archive.label", "lens.vault.label", "lens.passphrase.label",
+		"lens.mode.label", "lens.mode.search", "lens.mode.list", "lens.mode.read",
+		"lens.query.label", "lens.path.label", "lens.regex", "lens.case", "lens.maxhits.label",
+		"lens.run", "lens.empty", "lens.failureFmt", "lens.noDiagFmt",
+		"lens.truncatedStdoutFmt", "lens.truncatedStderrFmt",
+		"err.lens.archive.required", "err.lens.archive.ext", "err.lens.vault.required",
+		"err.lens.pass.required", "err.lens.query.required", "err.lens.path.required",
+		"err.lens.maxhits", "err.lens.mode",
+	}
+	for _, key := range keys {
+		if zh[key] == "" {
+			t.Errorf("zh lacks Lens string %q", key)
+		}
+		if en[key] == "" {
+			t.Errorf("en lacks Lens string %q", key)
+		}
+	}
+	for _, key := range []string{
+		"tab.lens", "lens.intro", "lens.help", "lens.archive.label", "lens.vault.label",
+		"lens.passphrase.label", "lens.mode.label", "lens.mode.search", "lens.mode.list",
+		"lens.mode.read", "lens.query.label", "lens.path.label", "lens.regex", "lens.case",
+		"lens.maxhits.label", "lens.run", "err.lens.query.required", "err.lens.path.required",
+	} {
+		if zh[key] == en[key] {
+			t.Errorf("Lens string %q is identical in zh and en", key)
+		}
+	}
+	if !strings.Contains(zh["lens.help"], "不解压") && !strings.Contains(zh["lens.intro"], "无需解压") {
+		t.Error("zh Lens intro/help does not explain that no extraction is needed")
+	}
+	if !strings.Contains(strings.ToLower(en["lens.intro"]), "without extracting") {
+		t.Error("en Lens intro does not explain that no extraction is needed")
+	}
+	for _, formatKey := range []string{"lens.failureFmt", "lens.truncatedStdoutFmt", "lens.truncatedStderrFmt"} {
+		if strings.Count(zh[formatKey], "%") < 2 || strings.Count(en[formatKey], "%") < 2 {
+			t.Errorf("Lens format string %q lost its placeholders", formatKey)
+		}
+	}
+}
+
+func TestNativeLensArgs(t *testing.T) {
+	base := nativeLensForm{
+		Archive: `C:\归档\my notes.ctar`, Vault: `C:\k\v.avlt`, PassphraseFile: `C:\k\pass phrase.txt`,
+		Mode: nativeLensModeSearch, Query: "--need -le needle", Regex: true, CaseSensitive: true, MaxHits: "250",
+	}
+	args, errKey := nativeLensArgs(base)
+	if errKey != "" {
+		t.Fatalf("unexpected validation error %q", errKey)
+	}
+	want := []string{
+		"lens", `--vault=C:\k\v.avlt`, `--passphrase-file=C:\k\pass phrase.txt`,
+		"--query=--need -le needle", "--regex", "--case-sensitive", "--max-hits=250", "--",
+		`C:\归档\my notes.ctar`,
+	}
+	if strings.Join(args, "\x00") != strings.Join(want, "\x00") {
+		t.Fatalf("search args = %q, want %q", args, want)
+	}
+
+	// A query that looks like another mode's flag stays an attached value.
+	inject := base
+	inject.Query, inject.Regex, inject.CaseSensitive, inject.MaxHits = "--list", false, false, ""
+	args, errKey = nativeLensArgs(inject)
+	if errKey != "" {
+		t.Fatal(errKey)
+	}
+	want = []string{"lens", `--vault=C:\k\v.avlt`, `--passphrase-file=C:\k\pass phrase.txt`, "--query=--list", "--", `C:\归档\my notes.ctar`}
+	if strings.Join(args, "\x00") != strings.Join(want, "\x00") {
+		t.Fatalf("flag-like query args = %q, want %q", args, want)
+	}
+	joined := strings.Join(args, " ")
+	if strings.Contains(joined, "--max-hits") || strings.Contains(joined, "--regex") || strings.Contains(joined, "--case-sensitive") || strings.Contains(joined, "--show") {
+		t.Fatalf("default search leaked irrelevant options: %q", args)
+	}
+
+	// List mode ignores every search/read field, including stale UI values.
+	list := nativeLensForm{
+		Archive: `C:\a\b.ctar`, Vault: "v", PassphraseFile: "p", Mode: nativeLensModeList,
+		Query: "stale query", Path: "stale/path.txt", Regex: true, CaseSensitive: true, MaxHits: "999",
+	}
+	args, errKey = nativeLensArgs(list)
+	if errKey != "" {
+		t.Fatal(errKey)
+	}
+	want = []string{"lens", "--vault=v", "--passphrase-file=p", "--list", "--", `C:\a\b.ctar`}
+	if strings.Join(args, "\x00") != strings.Join(want, "\x00") {
+		t.Fatalf("list args = %q, want %q", args, want)
+	}
+
+	// Read mode only emits --show; query/regex/case/max-hits are never sent.
+	read := nativeLensForm{
+		Archive: `C:\a\b.ctar`, Vault: "v", PassphraseFile: "p", Mode: nativeLensModeRead,
+		Query: "stale query", Path: "docs/notes.txt", Regex: true, CaseSensitive: true, MaxHits: "999",
+	}
+	args, errKey = nativeLensArgs(read)
+	if errKey != "" {
+		t.Fatal(errKey)
+	}
+	want = []string{"lens", "--vault=v", "--passphrase-file=p", "--show=docs/notes.txt", "--", `C:\a\b.ctar`}
+	if strings.Join(args, "\x00") != strings.Join(want, "\x00") {
+		t.Fatalf("read args = %q, want %q", args, want)
+	}
+	read.Path = "-leading-dash.txt"
+	args, errKey = nativeLensArgs(read)
+	if errKey != "" || !strings.Contains(strings.Join(args, "\x00"), "--show=-leading-dash.txt") {
+		t.Fatalf("dash-prefixed --show path args=%q err=%q", args, errKey)
+	}
+
+	valid := nativeLensForm{Archive: "a.CTAR", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeSearch, Query: "q"}
+	for _, mh := range []string{"", "0", "1", "1000", "1000000", "0001"} {
+		valid.MaxHits = mh
+		if _, got := nativeLensArgs(valid); got != "" {
+			t.Errorf("valid max hits %q rejected: %q", mh, got)
+		}
+	}
+	valid.MaxHits = ""
+
+	cases := []struct {
+		name string
+		form nativeLensForm
+		key  string
+	}{
+		{"missing archive", nativeLensForm{Vault: "v", PassphraseFile: "p", Mode: nativeLensModeList}, "err.lens.archive.required"},
+		{"blank archive", nativeLensForm{Archive: "  ", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeList}, "err.lens.archive.required"},
+		{"not ctar", nativeLensForm{Archive: "a.zip", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeList}, "err.lens.archive.ext"},
+		{"missing vault", nativeLensForm{Archive: "a.ctar", PassphraseFile: "p", Mode: nativeLensModeList}, "err.lens.vault.required"},
+		{"missing passphrase", nativeLensForm{Archive: "a.ctar", Vault: "v", Mode: nativeLensModeList}, "err.lens.pass.required"},
+		{"unknown mode", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: 3}, "err.lens.mode"},
+		{"negative mode", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: -1}, "err.lens.mode"},
+		{"empty query", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeSearch}, "err.lens.query.required"},
+		{"blank query", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeSearch, Query: " \t "}, "err.lens.query.required"},
+		{"bad max hits text", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeSearch, Query: "q", MaxHits: "1.5"}, "err.lens.maxhits"},
+		{"signed max hits", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeSearch, Query: "q", MaxHits: "+5"}, "err.lens.maxhits"},
+		{"negative max hits", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeSearch, Query: "q", MaxHits: "-1"}, "err.lens.maxhits"},
+		{"max hits overflow", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeSearch, Query: "q", MaxHits: "1000001"}, "err.lens.maxhits"},
+		{"empty read path", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeRead}, "err.lens.path.required"},
+		{"blank read path", nativeLensForm{Archive: "a.ctar", Vault: "v", PassphraseFile: "p", Mode: nativeLensModeRead, Path: "  "}, "err.lens.path.required"},
+	}
+	for _, tc := range cases {
+		if args, got := nativeLensArgs(tc.form); got != tc.key || args != nil {
+			t.Errorf("%s: nativeLensArgs(%+v) = (%q, %q), want (nil, %q)", tc.name, tc.form, args, got, tc.key)
+		}
+	}
+}
+
+func TestNativeCappedBufferBounds(t *testing.T) {
+	b := newNativeCappedBuffer(8)
+	if n, err := b.Write([]byte("hello")); err != nil || n != 5 {
+		t.Fatalf("first write n=%d err=%v", n, err)
+	}
+	if n, err := b.Write([]byte(" world!!")); err != nil || n != 8 {
+		t.Fatalf("second write n=%d err=%v", n, err)
+	}
+	if b.String() != "hello wo" || b.Dropped() != 5 || !b.Truncated() {
+		t.Fatalf("after over-limit write: %q dropped=%d truncated=%v", b.String(), b.Dropped(), b.Truncated())
+	}
+	for i := 0; i < 1000; i++ {
+		if n, err := b.Write([]byte("0123456789")); err != nil || n != 10 {
+			t.Fatalf("bulk write %d: n=%d err=%v", i, n, err)
+		}
+	}
+	if b.String() != "hello wo" || b.Dropped() != 5+10000 {
+		t.Fatalf("bulk writes grew the buffer: len=%d dropped=%d", len(b.String()), b.Dropped())
+	}
+
+	// Exactly filling the limit is not truncation; the next non-empty write is.
+	exact := newNativeCappedBuffer(5)
+	_, _ = exact.Write([]byte("hello"))
+	_, _ = exact.Write(nil)
+	if exact.Truncated() || exact.Dropped() != 0 || exact.String() != "hello" {
+		t.Fatalf("exact fit reported truncation: dropped=%d truncated=%v", exact.Dropped(), exact.Truncated())
+	}
+	_, _ = exact.Write([]byte("!"))
+	if !exact.Truncated() || exact.Dropped() != 1 || exact.String() != "hello" {
+		t.Fatalf("overflow after exact fit: dropped=%d truncated=%v", exact.Dropped(), exact.Truncated())
+	}
+
+	zero := newNativeCappedBuffer(0)
+	if n, _ := zero.Write([]byte("abc")); n != 3 || zero.String() != "" || zero.Dropped() != 3 || !zero.Truncated() {
+		t.Fatalf("zero-limit buffer: %q dropped=%d", zero.String(), zero.Dropped())
+	}
+}
+
+func TestNativeLensBuildResult(t *testing.T) {
+	zh, en := nativeStrings("zh"), nativeStrings("en")
+
+	ok := nativeLensBuildResult(0, "docs/notes.txt:2: needle here\n", "", 0, 0, "zh")
+	if !ok.OK || ok.Action != nativeActionLens || !strings.Contains(ok.Output, "docs/notes.txt:2: needle here") {
+		t.Fatalf("search success result = %+v", ok)
+	}
+	if ok.Key != "" || ok.Revealed || ok.Message != "" {
+		t.Fatalf("search success carried unexpected fields: %+v", ok)
+	}
+
+	// No hits and no diagnostics: a localized placeholder, not an empty box.
+	if empty := nativeLensBuildResult(0, "", "", 0, 0, "zh"); !empty.OK || empty.Output != zh["lens.empty"] {
+		t.Fatalf("zh empty result = %+v", empty)
+	}
+	if empty := nativeLensBuildResult(0, " \r\n", "", 0, 0, "en"); !empty.OK || empty.Output != en["lens.empty"] {
+		t.Fatalf("en empty result = %+v", empty)
+	}
+
+	// Hits truncated by the CLI: the warning is on stderr but must stay visible.
+	withDiag := nativeLensBuildResult(0, "a.txt:1: x\n", "hits truncated at 1000\n", 0, 0, "en")
+	if !withDiag.OK || !strings.Contains(withDiag.Output, "a.txt:1: x") || !strings.Contains(withDiag.Output, "hits truncated at 1000") {
+		t.Fatalf("stdout+stderr success result = %+v", withDiag)
+	}
+
+	// Failure always carries the exit code and stderr; stdout cannot masquerade as success.
+	fail := nativeLensBuildResult(exitAuth, "", "ctzip: authentication failed: bad passphrase\n", 0, 0, "zh")
+	if fail.OK || fail.Code != exitAuth || fail.ErrorKey != "" {
+		t.Fatalf("auth failure result = %+v", fail)
+	}
+	if !strings.Contains(fail.Message, "退出码 3") || !strings.Contains(fail.Message, "bad passphrase") || fail.Output != fail.Message {
+		t.Fatalf("auth failure message = %q", fail.Message)
+	}
+	noDiag := nativeLensBuildResult(exitResource, "", "", 0, 0, "en")
+	if noDiag.OK || !strings.Contains(noDiag.Message, "exit code 7") || !strings.Contains(noDiag.Message, fmt.Sprintf(en["lens.noDiagFmt"], exitResource)) {
+		t.Fatalf("no-diagnostic failure = %+v", noDiag)
+	}
+	withOut := nativeLensBuildResult(exitFormat, "partial output\n", "ctzip: text target not found\n", 0, 0, "en")
+	if withOut.OK || !strings.Contains(withOut.Output, "partial output") || !strings.Contains(withOut.Output, "text target not found") || !strings.Contains(withOut.Output, "exit code 4") {
+		t.Fatalf("failure with stdout = %+v", withOut)
+	}
+
+	// GUI capture limits: a 4 MiB prefix plus a localized warning, never more.
+	huge := strings.Repeat("a", nativeLensOutputLimit)
+	warned := nativeLensBuildResult(0, huge, "", 987654321, 0, "zh")
+	if !warned.OK || !strings.Contains(warned.Output, "显示已截断") || !strings.Contains(warned.Output, "987654321") {
+		t.Fatalf("stdout truncation warning missing")
+	}
+	if len(warned.Output) > nativeLensOutputLimit+4096 {
+		t.Fatalf("truncated result grew to %d bytes", len(warned.Output))
+	}
+	enWarn := nativeLensBuildResult(0, "ok\n", "", 4096, 0, "en")
+	if !enWarn.OK || !strings.Contains(enWarn.Output, "Display truncated") || !strings.Contains(enWarn.Output, "4.0 MiB") || !strings.Contains(enWarn.Output, "4096 more bytes") {
+		t.Fatalf("en truncation warning = %q", enWarn.Output)
+	}
+	errWarn := nativeLensBuildResult(exitAuth, "", "denied", 0, 200, "zh")
+	if errWarn.OK || !strings.Contains(errWarn.Output, "错误输出已截断") || !strings.Contains(errWarn.Output, "200") || !strings.Contains(errWarn.Output, "退出码 3") {
+		t.Fatalf("stderr truncation warning = %q", errWarn.Output)
+	}
+}
+
+// TestNativeLensWorkflowEndToEnd drives the exact argv produced by the Lens
+// tab through run(): pack a .ctar with text and binary files, then search,
+// list, read, apply regex/case flags, and confirm a wrong passphrase fails
+// without writing anything to stdout. It performs no extraction to disk.
+func TestNativeLensWorkflowEndToEnd(t *testing.T) {
+	env := newTestEnv(t, t.TempDir(), testPassphrase)
+	src := filepath.Join(env.dir, "lens-source")
+	const notes = "Alpha beta gamma\nsecond line needs a needle here\n"
+	writeTreeFile(t, src, "docs/notes.txt", []byte(notes))
+	writeTreeFile(t, src, "docs/other.md", []byte("another markdown needle\n"))
+	writeTreeFile(t, src, "binary.bin", []byte{0x00, 0x01, 0x02, 0x03})
+	ctar := filepath.Join(env.dir, "lens.ctar")
+
+	args, errKey := nativePackArgs(nativePackForm{SourceDir: src, RecipientsRaw: env.recipient, Out: ctar, ProfileIndex: 0})
+	if errKey != "" {
+		t.Fatalf("pack validation: %s", errKey)
+	}
+	if code, _, stderr := runCTZIP(args...); code != 0 {
+		t.Fatalf("pack for Lens failed: code=%d stderr=%s", code, stderr)
+	}
+	packed, _ := os.ReadFile(ctar)
+	before := len(packed)
+
+	runLens := func(f nativeLensForm) (int, nativeResult) {
+		t.Helper()
+		args, errKey := nativeLensArgs(f)
+		if errKey != "" {
+			t.Fatalf("lens validation for %+v: %s", f, errKey)
+		}
+		stdout := newNativeCappedBuffer(nativeLensOutputLimit)
+		stderr := newNativeCappedBuffer(nativeLensErrorLimit)
+		code := run(args, stdout, stderr)
+		res := nativeLensBuildResult(code, stdout.String(), stderr.String(), stdout.Dropped(), stderr.Dropped(), "zh")
+		if res.OK != (code == 0) {
+			t.Fatalf("result OK=%v disagrees with code=%d for %q", res.OK, code, args)
+		}
+		return code, res
+	}
+	base := nativeLensForm{Archive: ctar, Vault: env.vault, PassphraseFile: env.passFile, Mode: nativeLensModeSearch, Query: "needle", MaxHits: nativeLensDefaultMaxHits}
+
+	code, res := runLens(base)
+	if code != 0 || !strings.Contains(res.Output, "needle") {
+		t.Fatalf("search failed: code=%d out=%q", code, res.Output)
+	}
+	if !strings.Contains(res.Output, "docs/notes.txt") || !strings.Contains(res.Output, "docs/other.md") {
+		t.Fatalf("search did not report both text hits: %q", res.Output)
+	}
+	if strings.Contains(res.Output, "binary.bin") {
+		t.Fatalf("search output mentioned the binary file: %q", res.Output)
+	}
+
+	regex := base
+	regex.Query = "^second line"
+	regex.Regex = true
+	code, res = runLens(regex)
+	if code != 0 || !strings.Contains(res.Output, "second line needs a needle here") || strings.Contains(res.Output, "docs/other.md") {
+		t.Fatalf("regex search: code=%d out=%q", code, res.Output)
+	}
+
+	upper := base
+	upper.Query = "ALPHA"
+	var uncased nativeResult
+	code, uncased = runLens(upper)
+	if code != 0 || !strings.Contains(uncased.Output, "Alpha beta gamma") {
+		t.Fatalf("case-insensitive default search: code=%d out=%q", code, uncased.Output)
+	}
+	sensitive := upper
+	sensitive.CaseSensitive = true
+	code, res = runLens(sensitive)
+	if code != 0 || strings.Contains(res.Output, "Alpha beta gamma") || res.Output != nativeStrings("zh")["lens.empty"] {
+		t.Fatalf("case-sensitive search should not match ALPHA: code=%d out=%q", code, res.Output)
+	}
+
+	list := nativeLensForm{Archive: ctar, Vault: env.vault, PassphraseFile: env.passFile, Mode: nativeLensModeList}
+	code, res = runLens(list)
+	if code != 0 || !strings.Contains(res.Output, "docs/notes.txt") || !strings.Contains(res.Output, "docs/other.md") || strings.Contains(res.Output, "binary.bin") {
+		t.Fatalf("list text files: code=%d out=%q", code, res.Output)
+	}
+
+	read := nativeLensForm{Archive: ctar, Vault: env.vault, PassphraseFile: env.passFile, Mode: nativeLensModeRead, Path: "docs/notes.txt"}
+	code, res = runLens(read)
+	if code != 0 || !strings.Contains(res.Output, "Alpha beta gamma") || !strings.Contains(res.Output, "second line needs a needle here") {
+		t.Fatalf("read text file: code=%d out=%q", code, res.Output)
+	}
+	missing := read
+	missing.Path = "docs/missing.txt"
+	code, res = runLens(missing)
+	if code == 0 || res.OK || res.Output == "" {
+		t.Fatalf("missing read target should fail with a diagnostic: code=%d out=%q", code, res.Output)
+	}
+
+	// Wrong passphrase: non-zero exit, nothing on stdout, no passphrase contents echoed.
+	const wrongSecret = "definitely-the-wrong-lens-passphrase"
+	wrongPass := filepath.Join(env.dir, "wrong-pass.txt")
+	if err := os.WriteFile(wrongPass, []byte(wrongSecret), 0600); err != nil {
+		t.Fatal(err)
+	}
+	wrong := base
+	wrong.PassphraseFile = wrongPass
+	args, errKey = nativeLensArgs(wrong)
+	if errKey != "" {
+		t.Fatal(errKey)
+	}
+	stdout := newNativeCappedBuffer(nativeLensOutputLimit)
+	stderr := newNativeCappedBuffer(nativeLensErrorLimit)
+	code = run(args, stdout, stderr)
+	if code == 0 {
+		t.Fatalf("wrong passphrase unexpectedly succeeded: %q", stdout.String())
+	}
+	if stdout.String() != "" {
+		t.Fatalf("wrong passphrase wrote to stdout: %q", stdout.String())
+	}
+	res = nativeLensBuildResult(code, stdout.String(), stderr.String(), stdout.Dropped(), stderr.Dropped(), "zh")
+	if res.OK || !strings.Contains(res.Output, fmt.Sprintf("%d", code)) || !strings.Contains(res.Output, "退出码") || !strings.Contains(res.Output, strings.TrimSpace(stderr.String())) {
+		t.Fatalf("wrong-passphrase failure result: %+v", res)
+	}
+	if strings.Contains(res.Output, wrongSecret) {
+		t.Fatal("the passphrase file contents were echoed into the result")
+	}
+	if strings.Contains(strings.Join(args, " "), wrongSecret) {
+		t.Fatal("the passphrase contents leaked into argv")
+	}
+
+	// Search must not have modified the archive (nothing was extracted or rewritten).
+	after, err := os.ReadFile(ctar)
+	if err != nil || len(after) != before {
+		t.Fatalf("Lens changed the archive: before=%d after=%d err=%v", before, len(after), err)
 	}
 }

@@ -1,7 +1,7 @@
 # CTZIP public code-signing certificate
 
 `CTZIP-Dev-CodeSigning.cer` is the public certificate for the **self-signed
-development** Authenticode signature on the CTZIP 0.4.0 Windows executables.
+development** Authenticode signature on the CTZIP 0.5.0-lens Windows executables.
 
 - Subject: `CN=CTZIP Development Code Signing, O=Cantong Cipher Project, C=CN`
 - SHA-1 thumbprint: `EB4D106DA58F0B4B9301B584ECF2DE68BA48F110`

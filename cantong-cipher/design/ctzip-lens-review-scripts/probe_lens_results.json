@@ -1,0 +1,185 @@
+{
+  "pack": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": "",
+    "sha256": "ab8b6abdd7a73047652fd5679dca6756a512683de9c2c7acfd4f4f54cbe0c25f"
+  },
+  "query_utf8_auto": {
+    "rc": 0,
+    "stdout_len": 65,
+    "stdout": "gbk.txt:1: 中文文献检索\nzh.txt:1: 第一行：文献检索\n",
+    "stderr": "",
+    "stdout_has_plaintext": true,
+    "stderr_has_plaintext": false
+  },
+  "query_json": {
+    "rc": 0,
+    "stdout_len": 532,
+    "stdout": "{\"archive\":\"C:\\\\Users\\\\Administrator\\\\Documents\\\\deepseek-harness\\\\default-workspace\\\\请假侠\\\\cantong-cipher\\\\design\\\\ctzip-lens-review-scripts\\\\_work\\\\lens\\\\work\\\\review.ctar\",\"mode\":\"query\",\"query\":\"文献\",\"regex\":false,\"case_sensitive\":false,\"encoding\":\"auto\",\"files_scanned\":3,\"text_files\":2,\"files_matched\":2,\"hits\":[{\"path\":\"gbk.txt\",\"line\":1,\"text\":\"中文文献检索\",\"line_truncated\":false},{\"path\":\"zh.txt\",\"line\":1,\"text\":\"第一行：文献检索\",\"line_truncated\":false}],\"hits_truncated\":false,\"truncated\":false}\n",
+    "stderr": "",
+    "stdout_has_plaintext": true,
+    "stderr_has_plaintext": false,
+    "parsed": {
+      "archive": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\请假侠\\cantong-cipher\\design\\ctzip-lens-review-scripts\\_work\\lens\\work\\review.ctar",
+      "mode": "query",
+      "query": "文献",
+      "regex": false,
+      "case_sensitive": false,
+      "encoding": "auto",
+      "files_scanned": 3,
+      "text_files": 2,
+      "files_matched": 2,
+      "hits": [
+        {
+          "path": "gbk.txt",
+          "line": 1,
+          "text": "中文文献检索",
+          "line_truncated": false
+        },
+        {
+          "path": "zh.txt",
+          "line": 1,
+          "text": "第一行：文献检索",
+          "line_truncated": false
+        }
+      ],
+      "hits_truncated": false,
+      "truncated": false
+    }
+  },
+  "list": {
+    "rc": 0,
+    "stdout_len": 21,
+    "stdout": "gbk.txt\t20\nzh.txt\t62\n",
+    "stderr": "",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "show_gbk": {
+    "rc": 0,
+    "stdout_len": 27,
+    "stdout": "中文文献检索\nGBK 行\n",
+    "stderr": "",
+    "stdout_has_plaintext": true,
+    "stderr_has_plaintext": false,
+    "equals_expected_utf8": true
+  },
+  "show_utf8": {
+    "rc": 0,
+    "stdout_len": 62,
+    "stdout": "第一行：文献检索\nSecond Line ALPHA\n第三行：中文\n",
+    "stderr": "",
+    "stdout_has_plaintext": true,
+    "stderr_has_plaintext": false
+  },
+  "regex_case_insensitive": {
+    "rc": 0,
+    "stdout_len": 28,
+    "stdout": "zh.txt:2: Second Line ALPHA\n",
+    "stderr": "",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "case_sensitive_no_hit": {
+    "rc": 0,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "max_hits_1": {
+    "rc": 0,
+    "stdout_len": 30,
+    "stdout": "gbk.txt:1: 中文文献检索\n",
+    "stderr": "ctzip: 提示: 命中数达到 --max-hits 1，更多匹配未输出（已完整扫描并验证整个归档）\n",
+    "stdout_has_plaintext": true,
+    "stderr_has_plaintext": false
+  },
+  "max_output_small": {
+    "rc": 7,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 资源上限: argoseal: resource limit exceeded: A2 total decoded output would exceed limit 74\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "show_binary_not_found": {
+    "rc": 4,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 格式错误: 归档中未找到可读文本成员 binary.txt\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "tamper_footer_query": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: Vault 口令错误，或归档未通过 A2 认证／与本 Vault 不匹配\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "tamper_footer_list": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: Vault 口令错误，或归档未通过 A2 认证／与本 Vault 不匹配\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "tamper_footer_show": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: Vault 口令错误，或归档未通过 A2 认证／与本 Vault 不匹配\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "tamper_footer_json": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: Vault 口令错误，或归档未通过 A2 认证／与本 Vault 不匹配\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "tamper_footer_maxhits1": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: Vault 口令错误，或归档未通过 A2 认证／与本 Vault 不匹配\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "truncate_last_query": {
+    "rc": 4,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 格式错误: argoseal: truncated archive: truncated A2 footer\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "wrong_pass_query": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: Vault 口令错误，或归档未通过 A2 认证／与本 Vault 不匹配\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "wrong_pass_show": {
+    "rc": 3,
+    "stdout_len": 0,
+    "stdout": "",
+    "stderr": "ctzip: 认证失败: Vault 口令错误，或归档未通过 A2 认证／与本 Vault 不匹配\n",
+    "stdout_has_plaintext": false,
+    "stderr_has_plaintext": false
+  },
+  "work_files_before": [
+    "review.ctar"
+  ],
+  "work_files_after_excluding_mutants": [],
+  "archive_sha256_after": "ab8b6abdd7a73047652fd5679dca6756a512683de9c2c7acfd4f4f54cbe0c25f"
+}

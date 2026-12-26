@@ -1,21 +1,23 @@
-# CTZIP Windows 原生桌面版（`CTZIP.exe`，版本 `0.4.0-native`）
+# CTZIP Windows 原生桌面版（`CTZIP.exe`，版本 `0.5.0-lens`）
 
 > 日期：2026-12-26。状态：**内部/实验性 Windows 原生桌面发行版**。界面是 Walk/Win32 原生控件，不是浏览器、
 > 不是 WebView2，也没有 HTTP 服务。未经外部安全审计；Windows 可执行文件使用项目自签开发证书做了 Authenticode 签名（非公开可信 CA），无安装器。`.ctar` 仍是 Cantong-S（A2-S）
 > 高安全原生格式；`.portable.zip` 仍只是兼容 WinRAR 的显式降级副本。浏览器版 `ctzip gui` 的位置/安全模型见
 > [GUI.md](GUI.md)，本文件记录原生桌面版以及它取代的 0.3.0 浏览器壳修复。
 
+> **0.5.0-lens 更新（2026-12-26 更晚）**：本版新增第 5 个原生页签“文献检索 / Literature Lens”，版本为 `0.5.0-lens`；Windows 二进制已重新构建并附同一自签开发证书签名。当前哈希与发行包以 `SIGNING.md`、`bin/SHA256SUMS-ctzip.txt` 以及 [LENS.md](LENS.md)、[LENS-GUI.md](LENS-GUI.md) 为准。下文关于真实窗口、CUA 与测试的详细记录主要来自 `0.4.0-native`（四页签）构建；新增文献检索页签的接口、逻辑测试与限制见 LENS-GUI.md。
+
 ## 0. 交付摘要
 
 | 项目 | 结果 |
 |---|---|
 | 桌面程序 | `CTZIP.exe`，Windows x64 GUI-subsystem，**双击打开 Win32 原生窗口**；不启动 Edge/Chrome、WebView2 或任何子进程 |
-| 版本 | `0.4.0-native`（`ctzip --version`、`/api/state.version`、原生页脚） |
+| 版本 | `0.5.0-lens`（`ctzip --version`） |
 | 原生框架 | `github.com/lxn/walk`（`v0.0.0-20210112085537-c389da54e794`）+ `github.com/lxn/win` + `gopkg.in/Knetic/govaluate.v3 v3.0.0`（间接）；纯 Go，**CGO_ENABLED=0** |
-| 运行方式 | 单个 `CTZIP.exe` 进程；四个原生 Tab；直接调用 `run(args, &stdout, &stderr)`；**无 HTTP 监听、无浏览器、无 `%TEMP%` 临时浏览器 profile** |
+| 运行方式 | 单个 `CTZIP.exe` 进程；五个原生 Tab（含文献检索）；直接调用 `run(args, &stdout, &stderr)`；**无 HTTP 监听、无浏览器、无 `%TEMP%` 临时浏览器 profile** |
 | 界面截图 | 下方两张：由最终原生构建真实启动后用 Win32 `PrintWindow` 捕获的本进程窗口，不是 mockup |
 | 图标/资源 | 复用原创新绘 ICO；manifest 增加 Common Controls v6 依赖 + DPI/asInvoker；`rsrc_windows_amd64.syso` 已重生成 |
-| 发行包 | `release/CTZIP-0.4.0-windows-x64.zip`：`CTZIP.exe`、`cli/ctzip.exe`、`certs/CTZIP-Dev-CodeSigning.cer`、`QUICKSTART.txt`、`LICENSE`、`SHA256SUMS.txt` |
+| 发行包 | `release/CTZIP-0.5.0-windows-x64.zip`：`CTZIP.exe`、`cli/ctzip.exe`、`certs/CTZIP-Dev-CodeSigning.cer`、`QUICKSTART.txt`、`LICENSE`、`SHA256SUMS.txt` |
 | 旧 0.3.0 | 其临时 profile 报错根因是 `%TEMP%` 不可写；该浏览器壳已整体移除，`release/CTZIP-0.3.0-windows-x64.zip` 已从工作树删除 |
 | 测试 | 无 tag 全仓测试/vet、带 `ctzip_desktop` tag 的 `./cmd/ctzip` 测试/vet 均 exit 0；真实窗口已启动、切语言、切 Tab、关闭验证 |
 | 未完成/限制 | 无安装器/自动更新/托盘/文件关联/单实例/语言持久化；代码签名为**自签开发证书**（无公开 CA 信任）；未外部审计；UOS/Linux 仍无原生桌面 exe |
@@ -247,8 +249,8 @@ bin/ctzip-windows-amd64.exe:   machine=0x8664, PE32+, Subsystem=3 (WINDOWS_CUI)
 
 | 文件（`cantong-cipher/bin/`） | 字节 | SHA-256 |
 |---|---:|---|
-| `CTZIP.exe` | 14,922,784 | `8f6fd30d1380743c5f538dcec9c65b562841130f76ae0d44a77d1bf45073c99e` |
-| `ctzip-windows-amd64.exe` | 10,508,320 | `4d715ecdbc938e27fc67dbbf678d034748fce877627a6ad175452b121657a6c9` |
+| `CTZIP.exe` | 15,266,336 | `2a7bcd15117da32693cb9f0598b66535e136091ecbdbb71a5ad47475f2c34bdf` |
+| `ctzip-windows-amd64.exe` | 10,691,104 | `586c0b810bd82ad3702727089226c5b1fb7ac7d7b216d9989f5556ddaba2a98b` |
 | `ctzip-linux-amd64` | 10,125,472 | `f8b3d3d448127a949dcc906ab1e68087d74bd45aeb737c0da23388170c4f6e50` |
 | `ctzip-linux-arm64` | 9,371,808 | `fa592426960a5d4520ef1b5272f9e9b3d466be6d3f480b726e3bed39bbc9d05c` |
 | `ctzip-linux-loong64` | 9,896,096 | `9c10724ad7b94965a0c545969aa6c31ca98c14282350cfaad148d5ca02c450c5` |
@@ -265,8 +267,8 @@ bin/ctzip-windows-amd64.exe:   machine=0x8664, PE32+, Subsystem=3 (WINDOWS_CUI)
 
 ### 8.4 Windows 发行 ZIP
 
-`release/CTZIP-0.4.0-windows-x64.zip`：**10,132,768 字节**，SHA-256
-**`0a477a050c1eeb216da048e04d04177c953c1545fbbd2e440b3e86d3ebe8c5ee`**。
+`release/CTZIP-0.5.0-windows-x64.zip`：**10,381,649 字节**，SHA-256
+**`761bfcf2b79962a1ae6c68a577342a581c6afd324b4d1b582fcd04dce2f41063`**。
 
 > 2026-12-26 后续签名更新：Windows 两个 exe 已附项目自签开发证书的 Authenticode 签名，`CTZIP.exe` 与 CLI 的字节/哈希随之变化；Linux 产物未变。发行 ZIP 新增 `certs/CTZIP-Dev-CodeSigning.cer` 并更新签名说明和内部哈希。证书与限制详见 [SIGNING.md](SIGNING.md)。
 
@@ -284,12 +286,12 @@ SHA256SUMS.txt      # 包内其它 5 个成员的 SHA-256
 
 | 成员 | 字节 | SHA-256 | 内层校验 |
 |---|---:|---|---|
-| `CTZIP.exe` | 14,922,784 | `8f6fd30d…c99e` | 一致；Subsystem=2；已签名 |
-| `cli/ctzip.exe` | 10,508,320 | `4d715ecd…a6c9` | 一致；Subsystem=3；已签名 |
+| `CTZIP.exe` | 15,266,336 | `2a7bcd15…4bdf` | 一致；Subsystem=2；已签名 |
+| `cli/ctzip.exe` | 10,691,104 | `586c0b81…a98b` | 一致；Subsystem=3；已签名 |
 | `certs/CTZIP-Dev-CodeSigning.cer` | 1,154 | `203e959a6792cccf9409c82b43223484c2963f82782ec27ad5cd12ff9c200e36` | 一致 |
-| `QUICKSTART.txt` | 5,727 | `4a7cb386f0cca84ced2381a885f29fede3bcb92321390228f53f5b98b8b17595` | 一致 |
+| `QUICKSTART.txt` | 4,657 | `18117af36b24f3f2b455c6418f44da221d290ac04f7152c07ed6a1409be65ec5` | 一致 |
 | `LICENSE` | 11,358 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` | 一致 |
-| `SHA256SUMS.txt` | 409 | `02df322f709627daecc2096fa36ce3f535130db934e50f993e2da713985b5609` | — |
+| `SHA256SUMS.txt` | 409 | `c5db2ee3b0213aedb87b55e8cceae247238899a3d80ee8859e9213bff1a087cd` | — |
 
 ZIP 内没有密钥、profile、构建缓存或日志；旧的 0.3.0 ZIP 已从 `release/` 移除（仅保留 0.4.0 发行包）。
 

@@ -15,7 +15,7 @@ import (
 	"argoseal/internal/cantong"
 )
 
-const ctzipVersion = "0.4.0-native"
+const ctzipVersion = "0.5.0-lens"
 
 const (
 	exitOK       = 0
@@ -97,6 +97,8 @@ func execute(args []string, stdout, stderr io.Writer) error {
 		return cmdUnpack(args[1:], stdout, stderr)
 	case "extract":
 		return cmdExtract(args[1:], stdout, stderr)
+	case "lens":
+		return cmdLens(args[1:], stdout, stderr)
 	case "export-portable":
 		return cmdExportPortable(args[1:], stdout, stderr)
 	case "key-unlock":
@@ -293,18 +295,32 @@ const mainHelp = `ctzip ` + ctzipVersion + ` — CTZIP P0：原生存档、显�
   ctzip pack   --to RECIPIENT [--to RECIPIENT ...] -o OUT.ctar [--profile fast|balanced|max | --level 1..9] INPUT_DIR
   ctzip unpack ARCHIVE.ctar -o NEWDIR --vault VAULT [--passphrase-file FILE] [--max-output SIZE]
   ctzip extract ARCHIVE -o NEWDIR [--vault VAULT --passphrase-file FILE] [--password-file FILE] [--max-output SIZE]
+  ctzip lens ARCHIVE --vault VAULT [--passphrase-file FILE] (--query TEXT | --list | --show PATH) [OPTIONS]
   ctzip export-portable INPUT_DIR -o OUT.portable.zip --to RECIPIENT [--to ...]
   ctzip export-portable -i IN.ctar -o OUT.portable.zip --to RECIPIENT [--to ...] --vault VAULT [--passphrase-file FILE]
   ctzip key-unlock -i OUT.portable.ctkey --vault VAULT [--portable OUT.portable.zip] [--passphrase-file FILE] [--reveal | --verify-only]
   ctzip gui [--listen 127.0.0.1:0] [--no-open] [--lang zh|en]
   ctzip version | --version
-  ctzip --help | help [pack|unpack|extract|export-portable|key-unlock|gui]
+  ctzip --help | help [pack|unpack|extract|lens|export-portable|key-unlock|gui]
 
 原生存档 (pack/unpack):
   .ctar 是 A2-S suite=4 opaque + CTP1 v1 + 单 xz/LZMA2 solid tar。pack 写 CT-LZMA2
   codec=1。profile fast/balanced/max 映射 --level 1/5/9；CTP1 保留位仍全零。
   unpack 只接受原生 ARGSEAL3/CTP1，绝不把未知格式交给跨格式后端。
   --max-output 默认 8GiB；原生路径限制解压后的 tar 流总量。
+
+文献透镜 (lens):
+  lens 只接受原生 A2-S/CTP1 .ctar，用 Vault 解密后在内存中解 xz/tar 并读取文本；
+  不把成员写入磁盘、不创建提取目录、不调用外部工具。需要 --vault；--passphrase-file
+  省略时走终端交互口令。模式三选一：--query TEXT（子串，默认忽略大小写，可 --regex /
+  --case-sensitive）、--list（path<TAB>size）、--show PATH（仅输出该文本成员的 UTF-8）。
+  默认按文本扩展名选成员（--extensions/--ext 覆盖，--all-text 取消扩展名过滤）；
+  --encoding auto|utf-8|gb18030；--json 输出稳定结构化对象。
+  --max-hits 默认 1000（0 不限，上限 1000000）；达到后仍完整扫描并验证整个归档；
+  --max-line-bytes 默认 1MiB（超长行截断并标记）；--max-show-bytes 默认 8MiB；
+  --max-output 默认 8GiB，限 xz 解出的 tar 流总量（含头/填充）。
+  任何 stdout 结果都在 tar 结束、xz SingleStream 结束与 A2 Footer/EOF 验证成功后才输出；
+  认证/格式/限额失败时 stdout 为空。详见 cantong-cipher/LENS.md。
 
 显式跨格式 extract:
   先按结构化 magic/内容识别 ARGSEAL3(原生)、tar、zip、7z、rar，并在已知后缀与内容
@@ -346,6 +362,29 @@ var commandHelp = map[string]string{
 原生 .ctar 必须提供 --vault；标准加密包用 --password-file。ZIP 支持普通与 WinZip AES，
 不支持 ZipCrypto。7z/RAR 纯 Go 只读；不支持自动递归、SFX、分卷、链接/特殊文件。
 tar 的限额是 tar 字节流；zip/7z/rar 的限额是实际写入内容总量。默认 8GiB。`,
+	"lens": `用法: ctzip lens ARCHIVE --vault VAULT [--passphrase-file FILE] (--query TEXT | --list | --show PATH) [OPTIONS]
+只读原生 A2-S/CTP1 .ctar 的文本成员，全程在内存中解密、解 xz/tar 和扫描，不落盘、不调用外部工具。
+  ARCHIVE                    位置参数或 -i ARCHIVE
+  --vault VAULT              必填；--passphrase-file FILE 省略时使用终端交互口令
+  --query TEXT               全文检索：默认大小写不敏感普通子串；同一行多次匹配只输出一次
+  --regex                    --query 按 Go RE2 解释；编译失败为用法错误
+  --case-sensitive           区分大小写（普通子串与 --regex 均适用）
+  --list                     列出文本普通文件：path<TAB>size（archive 顺序）
+  --show PATH                只输出该文本成员解码后的 UTF-8 内容；路径按档案内路径规范化精确匹配
+  --extensions / --ext       覆盖默认文本扩展名，逗号分隔（如 .txt,.md）；两者不可同用
+  --all-text                 尝试所有普通文件（不看扩展名，仍按编码与控制字符判断文本/二进制）
+  --encoding                 auto（默认，按行 UTF-8 无效则 GB18030）| utf-8 | gb18030
+  --json                     只输出一个 JSON 对象（字段见 LENS.md）；错误信息在 stderr，截断由 JSON 字段表示
+  --max-hits N               仅 --query；默认 1000，0=不限制，最大 1000000；达到后继续全档验证
+  --max-line-bytes SIZE      默认 1MiB；超长行截断到限额后参与匹配，输出追加 " …[line truncated]"
+  --max-show-bytes SIZE      仅 --show；默认 8MiB，限制所选文件原始/解码后 UTF-8 字节数
+  --max-output SIZE          默认 8GiB；xz 解出的 tar 字节流总量（含头与填充）上限
+默认文本扩展名: .txt .text .md .markdown .rst .adoc .org .tex .bib .ris .nbib .csv .tsv .json .jsonl
+  .yaml .yml .xml .html .htm .log .ini .toml（大小写不敏感）。非候选或被判定为二进制的成员静默跳过。
+query 每条命中一行 path:line: text（CR 去除；行号按 LF 计，支持 CRLF）。命中被 --max-hits 截断时
+  stdout 保持纯命中行，stderr 提示截断；JSON 中 hits_truncated=true。未找到 --show 目标/目标非文本 exit 4。
+仅在 tar 结束、xz SingleStream/CRC64、A2 逐记录标签、Footer/EOF 及所有限额全部验证成功后统一输出；
+  任何错误（包括末尾 Footer 被篡改）stdout 必为空。详见 cantong-cipher/LENS.md。`,
 	"export-portable": `用法: ctzip export-portable INPUT_DIR -o OUT.portable.zip --to RECIPIENT [...] [--max-output SIZE]
        ctzip export-portable -i IN.ctar -o OUT.portable.zip --to RECIPIENT [...] --vault VAULT [--passphrase-file FILE]
 从经审计的目录遍历或完整认证的原生 .ctar 解包结果导出 WinZip AES-256 AE-2 ZIP（AE 版本 2、

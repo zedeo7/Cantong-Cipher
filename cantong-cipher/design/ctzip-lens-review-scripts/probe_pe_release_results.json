@@ -1,0 +1,256 @@
+{
+  "pe": {
+    "CTZIP.exe": {
+      "bytes": 15266336,
+      "sha256": "2a7bcd15117da32693cb9f0598b66535e136091ecbdbb71a5ad47475f2c34bdf",
+      "machine": "0x8664",
+      "optional_magic": "0x20b",
+      "subsystem": 2,
+      "section_count": 9,
+      "resource_dir": {
+        "rva": 49192960,
+        "size": 33024
+      },
+      "resource_tree": {
+        "offset": 15225344,
+        "size": 33024,
+        "top_level_named": 0,
+        "top_level_ids": 3,
+        "top_level_ids_or_names": [
+          3,
+          14,
+          24
+        ]
+      },
+      "rsrc_section": {
+        "name": ".rsrc",
+        "vsize": 33024,
+        "va": 49192960,
+        "rsize": 33280,
+        "roff": 15225344
+      },
+      "manifest_tokens": {
+        "PerMonitorV2": true,
+        "asInvoker": true,
+        "longPathAware": true,
+        "Microsoft.Windows.Common-Controls": true,
+        "6.0.0.0": true,
+        "6595b64144ccf1df": true
+      },
+      "source_ico_frames": 6,
+      "source_ico_frame_sizes": [
+        {
+          "width": 16,
+          "height": 16,
+          "bpp": 32,
+          "size": 751
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "bpp": 32,
+          "size": 1667
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "bpp": 32,
+          "size": 2676
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "bpp": 32,
+          "size": 3655
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "bpp": 32,
+          "size": 7741
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bpp": 32,
+          "size": 14510
+        }
+      ],
+      "source_ico_png_payloads_fully_present_in_pe": 6,
+      "source_ico_png_payloads_fully_present_in_rsrc_or_pe": 6
+    },
+    "ctzip-windows-amd64.exe": {
+      "bytes": 10691104,
+      "sha256": "586c0b810bd82ad3702727089226c5b1fb7ac7d7b216d9989f5556ddaba2a98b",
+      "machine": "0x8664",
+      "optional_magic": "0x20b",
+      "subsystem": 3,
+      "section_count": 9,
+      "resource_dir": {
+        "rva": 44613632,
+        "size": 33024
+      },
+      "resource_tree": {
+        "offset": 10650112,
+        "size": 33024,
+        "top_level_named": 0,
+        "top_level_ids": 3,
+        "top_level_ids_or_names": [
+          3,
+          14,
+          24
+        ]
+      },
+      "rsrc_section": {
+        "name": ".rsrc",
+        "vsize": 33024,
+        "va": 44613632,
+        "rsize": 33280,
+        "roff": 10650112
+      },
+      "manifest_tokens": {
+        "PerMonitorV2": true,
+        "asInvoker": true,
+        "longPathAware": true,
+        "Microsoft.Windows.Common-Controls": true,
+        "6.0.0.0": true,
+        "6595b64144ccf1df": true
+      },
+      "source_ico_frames": 6,
+      "source_ico_frame_sizes": [
+        {
+          "width": 16,
+          "height": 16,
+          "bpp": 32,
+          "size": 751
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "bpp": 32,
+          "size": 1667
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "bpp": 32,
+          "size": 2676
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "bpp": 32,
+          "size": 3655
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "bpp": 32,
+          "size": 7741
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "bpp": 32,
+          "size": 14510
+        }
+      ],
+      "source_ico_png_payloads_fully_present_in_pe": 6,
+      "source_ico_png_payloads_fully_present_in_rsrc_or_pe": 6
+    }
+  },
+  "icon_source_sha256": "0b7236466fdbd699f0fc58f6b9511e8deeea299e33dbffbc189bff01197b22ee",
+  "syso_sha256": "f4676e990a1c105ed1d4c696b51a486a117b001240a1b76ea6b1f8c78af406ae",
+  "zip": {
+    "sha256": "761bfcf2b79962a1ae6c68a577342a581c6afd324b4d1b582fcd04dce2f41063",
+    "bytes": 10381649,
+    "testzip_bad_member": null,
+    "members": [
+      {
+        "name": "CTZIP.exe",
+        "bytes": 15266336,
+        "compressed": 5886763,
+        "crc32": "0x136dba3f"
+      },
+      {
+        "name": "cli/ctzip.exe",
+        "bytes": 10691104,
+        "compressed": 4486376,
+        "crc32": "0x888491e2"
+      },
+      {
+        "name": "QUICKSTART.txt",
+        "bytes": 4657,
+        "compressed": 2544,
+        "crc32": "0xae6fbf2f"
+      },
+      {
+        "name": "LICENSE",
+        "bytes": 11358,
+        "compressed": 3949,
+        "crc32": "0x86e2b4b4"
+      },
+      {
+        "name": "certs/CTZIP-Dev-CodeSigning.cer",
+        "bytes": 1154,
+        "compressed": 1072,
+        "crc32": "0x53336626"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 409,
+        "compressed": 291,
+        "crc32": "0x5ef9ae79"
+      }
+    ],
+    "duplicate_names": 0,
+    "unsafe_or_unwanted_names": [],
+    "content_checks": {
+      "CTZIP.exe": {
+        "matches_bin": true,
+        "sha256": "2a7bcd15117da32693cb9f0598b66535e136091ecbdbb71a5ad47475f2c34bdf"
+      },
+      "cli/ctzip.exe": {
+        "matches_bin": true,
+        "sha256": "586c0b810bd82ad3702727089226c5b1fb7ac7d7b216d9989f5556ddaba2a98b"
+      },
+      "QUICKSTART.txt": {
+        "sha256": "18117af36b24f3f2b455c6418f44da221d290ac04f7152c07ed6a1409be65ec5",
+        "bytes": 4657
+      },
+      "LICENSE": {
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358
+      },
+      "SHA256SUMS.txt": {
+        "text": "2a7bcd15117da32693cb9f0598b66535e136091ecbdbb71a5ad47475f2c34bdf  CTZIP.exe\n586c0b810bd82ad3702727089226c5b1fb7ac7d7b216d9989f5556ddaba2a98b  cli/ctzip.exe\n18117af36b24f3f2b455c6418f44da221d290ac04f7152c07ed6a1409be65ec5  QUICKSTART.txt\ncfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE\n203e959a6792cccf9409c82b43223484c2963f82782ec27ad5cd12ff9c200e36  certs/CTZIP-Dev-CodeSigning.cer\n"
+      }
+    },
+    "secret_marker_hits": {
+      "fixture_bridge_key": false,
+      "fixture_vault_pass": false,
+      "review_throwaway": false,
+      "pem_private_key": false,
+      "ctzip_taskkey": true,
+      "vault_ext": false
+    },
+    "sums_entries_match": {
+      "CTZIP.exe": true,
+      "cli/ctzip.exe": true,
+      "QUICKSTART.txt": true,
+      "LICENSE": true,
+      "certs/CTZIP-Dev-CodeSigning.cer": true
+    },
+    "sums_parsed_names": [
+      "CTZIP.exe",
+      "LICENSE",
+      "QUICKSTART.txt",
+      "certs/CTZIP-Dev-CodeSigning.cer",
+      "cli/ctzip.exe"
+    ],
+    "quickstart_mentions": {
+      "untrusted_warning_or_signature": true,
+      "portable_downgrade": true
+    }
+  }
+}

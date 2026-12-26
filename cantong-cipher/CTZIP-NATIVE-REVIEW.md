@@ -1,7 +1,7 @@
 # CTZIP 原生 Windows 桌面版（P3 `0.4.0-native`）独立复核报告
 
 > 复核日期：2026-12-26（Asia/Shanghai）。复核者：`ctzip-verify`，未参与实现；**不是外部安全审计**。
-> 对象：[DESKTOP.md](DESKTOP.md)、`argoseal/cmd/ctzip/native_{windows,logic,i18n}.go` / `native_logic_test.go`、资源与依赖，以及 **`CTZIP.exe` SHA-256 `ae2d6ab3ecfe147f9e330183ed665282701da2c2662e2da6c966035b4c05d151`**、Windows CLI `ctzip-windows-amd64.exe` SHA-256 `e807841c04f4a97d2242da23444b6c0146296aa9f5836743673c3ed4180866fa`、[发行 ZIP](release/CTZIP-0.4.0-windows-x64.zip) SHA-256 `6ee3fc53888d7a443e0cf51d20713cd6f14a23f587a69b907121283064f8de99`。
+> 对象（0.4.0-native 历史快照）：[DESKTOP.md](DESKTOP.md)、`argoseal/cmd/ctzip/native_{windows,logic,i18n}.go` / `native_logic_test.go`、资源与依赖，以及 **`CTZIP.exe` SHA-256 `ae2d6ab3ecfe147f9e330183ed665282701da2c2662e2da6c966035b4c05d151`**、Windows CLI `ctzip-windows-amd64.exe` SHA-256 `e807841c04f4a97d2242da23444b6c0146296aa9f5836743673c3ed4180866fa`、[发行 ZIP（历史 tag `ctzip-0.4.0-signed`，主分支已更新为 0.5.0）](https://github.com/zedeo7/Cantong-Cipher/blob/ctzip-0.4.0-signed/cantong-cipher/release/CTZIP-0.4.0-windows-x64.zip) SHA-256 `6ee3fc53888d7a443e0cf51d20713cd6f14a23f587a69b907121283064f8de99`。
 > 仅写本报告与 [ctzip-native-review-scripts](design/ctzip-native-review-scripts/) 下的探针/日志/自有重建；未改生产代码、文档、旧报告、发行包或缓存。根目录无 `.git`，结论绑定此快照与哈希。
 
 ## 0. 结论
