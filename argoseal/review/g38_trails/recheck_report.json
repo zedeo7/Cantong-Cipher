@@ -1,0 +1,16 @@
+{
+ "random_64_P_T_matches_ref": true,
+ "random_64_C20c_matches_ref": true,
+ "d8_cubes_rechecked": 12,
+ "d8_cubes_ok": 12,
+ "d8_cubes_bad": [],
+ "prob1_filter_spot_recheck": {
+  "const_01": {
+   "distinct_output_diffs_with_fresh_sample": 64
+  },
+  "bit_0": {
+   "distinct_output_diffs_with_fresh_sample": 64
+  }
+ },
+ "wall_seconds": 0.29
+}

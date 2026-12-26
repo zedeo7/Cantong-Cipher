@@ -1,104 +1,145 @@
-# Cantong Cipher（参同密码）
+# Cantong Cipher · 参同密码
 
-> **A dual-plane archive-encryption research program: Vault-bound hybrid recipients, framed compression, and an experimental Even–Mansour tensor layer.**
->
-> Research snapshot · 2026-12-26 · **Not peer reviewed and not externally audited.**
+**面向高安全、高压缩与可审计归档的开放研究项目。**
 
-**Cantong Cipher** is the public name of this project (Chinese: **参同密码**). `Cantong` comes from the classical Chinese term *cantong* (“参同”): bringing different systems into one coherent whole. The name reflects the project’s two-plane design—a stable plane and an experimental tensor plane—and its combination of classical and post-quantum hybrid recipients.
+[中文](#中文) | [English](#english)
 
-GitHub repository name uses a hyphen because repository names cannot contain spaces: **`Cantong-Cipher`**.
+## 中文
 
-## Start here
+Cantong Cipher（参同密码）是一套开放源码的归档加密研究项目，围绕认证加密、混合后量子接收者、高压缩归档以及与现有工具的互操作性展开。项目包含一个可用的稳定归档线、一个处于密码分析阶段的实验线，以及面向最终用户的 CTZIP 桌面与命令行软件。
 
-- **[Cantong Cipher research preprint (PDF, 13 pages)](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.pdf)** · [Markdown source](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.md) · [DOCX](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.docx)
-  - The preprint compiles the design, byte-level specification, A2-S/A2-X implementation, G3.1–G3.7 cryptanalysis, formal results, evidence grades, limitations, and roadmap.
-- **[Cantong Cipher program overview](cantong-cipher/README.md)** · [Naming rationale](cantong-cipher/NAMING.md) · [Roadmap](cantong-cipher/ROADMAP.md)
-- **[Reference implementation and full usage guide](argoseal/README.md)** — the ArgoSeal v3.0.0 codebase and historical evidence. Legacy code/format identifiers (`argoseal`, `ARGSEAL3`, `ARGVAULT`, `a2*`) are retained for byte-level compatibility; the public project name is now Cantong Cipher.
-- **[Specification](argoseal/docs/SPEC-A2.md)** · [Examples](argoseal/examples/README.md) · [Tests and results](argoseal/test-results/README.md)
+### 项目组成
 
-## What is in this repository?
+- **Cantong-S / A2-S** — 稳定归档线。保险库口令经 Argon2id 解锁本地 Vault；每个归档使用独立的随机 Archive Key；接收者槽使用 X-Wing（X25519 + ML-KEM-768）；载荷使用 XChaCha20-Poly1305、分块认证与带认证的 Footer。规范、KAT、Go 参考实现与 v3.0.0 验证证据位于 [`argoseal/`](argoseal/README.md)。
+- **Cantong-X / T64-2** — 实验算法线。在相同信封内研究 64 字节宽的公开置换 `P_T` 与 Even–Mansour 外壳。该线处于 G3 密码分析阶段，默认关闭，尚未经过 G4/G5，未进入默认产品路径。
+- **CTZIP** — 开源加密压缩软件。提供 Windows 原生桌面客户端和命令行工具，支持原生 `.ctar` 归档、常见归档格式解压，以及通过 `.ctkey` 胶囊交付的 WinRAR 兼容便携副本。
 
-### 7z-inspired compression prototype: `cantong` 0.1.0
+### Windows 客户端
 
-A first, low-risk compression front-end is now included (2026-12-26 follow-up):
+Windows 用户可下载便携发行包并直接双击 `CTZIP.exe`：
 
-- **[Design study: Cantong 7z compression](cantong-cipher/design/CANTONG-7Z-DESIGN.md)** — what to learn from 7-Zip (LZMA2 solid blocks; optional BCJ later; no 7z container/AES/PPMd in the first cut), a v4 draft with an encrypted manifest and block-level codecs, and a UOS architecture matrix.
-- **[Prototype implementation and verification](cantong-cipher/PROTOTYPE.md)** — `cantong pack/unpack` in `argoseal/cmd/cantong/` (pure Go, CGO-free; prebuilt binaries in `cantong-cipher/bin/`). A `.ctar` file is still an **A2-S suite-4 archive**: its encrypted opaque payload is `CTP1(10 B) || single xz/LZMA2 stream(deterministic tar)`. The whole tar is one solid LZMA2 stream, so the dictionary crosses the old 1 MiB frame boundaries and file boundaries.
-- **[Independent prototype review](cantong-cipher/PROTOTYPE-REVIEW.md)** — no open Blocker/High/Medium after the F-01 error-precedence fix; remaining Low is weak reproducibility of the single-run benchmark, plus an Info note. Not production/audited software.
+[**下载 CTZIP 0.4.0 原生版**](cantong-cipher/release/CTZIP-0.4.0-windows-x64.zip)
 
-Quick usage (Vault and recipient bundle are created by the existing `argoseal` CLI):
+- 单文件原生 Win32 界面（Walk 控件），无需浏览器、WebView、外部运行时或控制台窗口。
+- 中文与 English 可实时切换，覆盖标签、按钮、选项、对话框与状态文本。
+- 四个工作区：安全归档、打开与解压、WinRAR 便携导出、Bridge Key / 兼容口令。
+- 原生文件与文件夹对话框、后台执行与进度提示、显式确认后显示 Bridge Key、切换或编辑时清除。
+- Windows 可执行文件附有项目自签开发证书的 Authenticode 签名（SHA-256 + 时间戳）。该证书未列入 Windows 公开信任根，SmartScreen 仍可能提示未知发布者；详情与验证方式见 [SIGNING.md](cantong-cipher/SIGNING.md)。
 
-```powershell
-cantong pack   --to me.recipient.json -o docs.ctar --level 5 DIR
-cantong unpack -i docs.ctar -o DIR.restored --vault me.avlt --passphrase-file pass.txt
+![CTZIP 原生 Windows 界面](cantong-cipher/screenshots/native-zh.png)
+
+Linux 与统信 UOS 目前提供纯 Go 命令行与本地浏览器模式 `ctzip gui`。预编译目标覆盖 amd64、arm64、loong64、mips64le；这些目标只完成了交叉编译与构建检查，尚需真实 Linux/UOS 机器验收。
+
+### 主要能力
+
+- **原生 `.ctar` 归档**：A2-S 信封内的 CTP1 头与单一 xz/LZMA2 solid 流，整个 tar 使用同一字典窗口，实现跨文件压缩。容器同时提供严格的元数据、解码上限、私有暂存与原子提交。
+- **多格式解压**：结构化识别 `.ctar`、`.zip`、`.tar`、`.7z` 与 RAR4/RAR5；支持常见 WinZip AES ZIP、加密 7z 与加密 RAR。ZipCrypto、混合加密/明文 ZIP 与不安全的路径会被拒绝。
+- **WinRAR 兼容便携副本**：显式导出 `*.portable.zip`（WinZip AES-256 AE-2）与 `*.portable.ctkey`（A2-S 封装的 256 位 Bridge Key 与清单）。接收者用 Vault 显示 Key 后可在 WinRAR 中打开便携副本。该副本采用标准归档加密，安全强度低于原生 `.ctar`。
+- **跨平台核心**：纯 Go、CGO-free 的核心可交叉编译到 Windows 与 Linux 多种架构；没有第三方压缩器运行时依赖。
+
+### 研究进展
+
+Cantong-X 的公开结果与证据保存在 [`argoseal/review/`](argoseal/review/)。当前主要结论如下：
+
+- `B_byte(Λ) = B_lin(Λ) = 20` 已由双求解器 MILP 认证；`B_bit(Λ)` 仍为 `20 ≤ B ≤ 32` 的开放问题。
+- 全空间 GF(2)-线性中心化子与线性不变子空间已经闭合；G3.8 将仿射对称研究推进到仿射超平面与一个 12 维自然平移候选空间，并对该候选空间做了穷尽检验，排除了其中的非平凡交换与反演候选。全空间仿射与非线性对称仍开放。
+- 全轮 trail 方向仍无严格的 20 轮界；G3.8 的代数次数传播、积分 cube 与有限样本差分/线性筛选给出阴性结果，相关样本结果不能当作安全性证明。
+- G3.8 给出了固定公开 Header 下的 2-query 支持集区分器（输入密钥支持集至多 2^256，离线约 2^256 工作量）。在“随机置换 + 密钥独立”的条件归约中，KI 项下界为 1−2^-256，使 2-query 条件上界在 2^256 工作量下失去具体内容：真实世界必接受，理想随机置换下假接受概率 ≤2^256/(2^512−1)，优势 >1−2^-255。该区分器需要裸 EM 访问，未构成对 CTZIP 外层 AEAD 的实际攻击，也未优于 256 位 Archive Key 穷举；T64-2 仍为实验线并默认关闭，实际全轮 EM/PRP 安全仍开放，进入默认路径需要新的 G4/G5。
+
+### 安全边界
+
+- 本项目属于研究软件，尚未经过同行评审或外部安全审计。
+- Cantong-X / T64-2 仍处于 G3，默认关闭；其 G4 状态为 NO-GO。当前安全产品路径只使用 Cantong-S。
+- 压缩能够减小密文体积、简化资源管理并支持认证元数据与限额；密码学强度来自经过评审的原语与构造。压缩长度侧信道、Vault 单点、缺乏静态前向保密等已知边界仍然适用。
+- CTZIP 的 7z 读取对 LZMA1/LZMA2 字典设有 64 MiB/coder 上限；AES ZIP 对单个成员的声明压缩大小设有 256 MiB 上限。PPMd、聚合内存、solid CPU 与 AES ZIP 整段缓冲等残余资源风险仍在，当前版本属于内部实验原型。
+- Windows 代码签名使用项目自签开发证书，尚未取得公开可信 CA 的签名证书；SmartScreen 可能继续提示。
+
+### 文档入口
+
+- [项目预印本（PDF）](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.pdf) · [路线图](cantong-cipher/ROADMAP.md) · [安全策略](SECURITY.md)
+- [CTZIP Windows 原生桌面版](cantong-cipher/DESKTOP.md) · [CTZIP 架构与格式设计](cantong-cipher/design/CTZIP-DESIGN.md) · [CTZIP 实现记录](cantong-cipher/CTZIP-P0-IMPLEMENTATION.md)
+- [浏览器图形界面](cantong-cipher/GUI.md) · [CTZIP 互操作夹具](cantong-cipher/design/CTZIP-INTEROP-NOTES.md) · [代码签名](cantong-cipher/SIGNING.md)
+- [独立复核](cantong-cipher/CTZIP-REVIEW.md) · [GUI 与加固复核](cantong-cipher/CTZIP-GUI-REVIEW.md) · [原生桌面复核](cantong-cipher/CTZIP-NATIVE-REVIEW.md)
+- [G3.8 仿射/非线性对称](argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 全轮迹](argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 Even–Mansour](argoseal/review/G3.8_EM_FIXED_PT.md) · [G3.8 复核](argoseal/review/G3.8_REFEREE.md)
+- [A2 规范](argoseal/docs/SPEC-A2.md) · [参考实现与构建说明](argoseal/README.md)
+
+### 仓库结构
+
+```text
+cantong-cipher/   项目文档、预印本、CTZIP 界面/格式/设计、截图、发行包与证书
+argoseal/         A2/T1 参考实现、规范、测试、评审、G3 研究与小型证据
 ```
 
-On the 570-file / 9.13 MB repeated-source test corpus, `cantong` level 5 produced 705,454 B vs `a2pack --compress auto/zstd` 2,874,763 B and `deflate` 3,382,523 B; on a 1.52 MB non-repeated source tree it was 2.8% smaller than `a2pack auto` (single-run observations, not a benchmark guarantee). T64-2/Cantong-X is deliberately **not** used in this stable compression path. UOS notes: pure-Go amd64/arm64 are the primary targets; loong64 needs ABI 2.0/kernel 5.19+ (older ABI 1.0 UOS needs a different toolchain/real-machine test); mips64le is a secondary port; sw64 is not a Go architecture. No real UOS/Linux execution has been done yet.
+### 许可与引用
 
-### CTZIP P0: runnable experimental prototype
+项目以 **Apache License 2.0** 发布，见 [LICENSE](LICENSE)。引用信息见 [CITATION.cff](CITATION.cff)。研究预印本提供了完整的构造、参数、实验与局限说明。
 
-Design: [CTZIP architecture](cantong-cipher/design/CTZIP-DESIGN.md) · [compression/security boundaries](cantong-cipher/design/CTZIP-COMPRESSION.md) · [WinRAR/backend feasibility](cantong-cipher/design/CTZIP-FEASIBILITY.md). Implementation and evidence: [CTZIP P0 implementation](cantong-cipher/CTZIP-P0-IMPLEMENTATION.md) · [independent review](cantong-cipher/CTZIP-REVIEW.md) · [interop fixtures](cantong-cipher/design/CTZIP-INTEROP-NOTES.md).
+## English
 
-**WinRAR cannot read ARGSEAL3/A2-S and has no custom decryption plugin.** The only honest way for WinRAR to directly recover plaintext is a **separate portable copy** in a standard encrypted format. The implemented two-track design:
+Cantong Cipher is an open-source research project working toward high-security, high-compression and auditable archive encryption. It combines authenticated encryption, hybrid post-quantum recipients, solid compression, and interoperability with established archive tools. The repository includes a usable stable archive line, an experimental cryptanalysis line, and the CTZIP desktop and command-line software.
 
-- default native `.ctar` stays A2-S + CTP1/LZMA2 solid (X-Wing/Vault/XChaCha20-Poly1305 remain the last line of defence);
-- explicit `ctzip export-portable` creates `name.portable.zip` (WinZip AES-256 AE-2) plus `name.portable.ctkey` (a 256-bit random Bridge Key + manifest wrapped with A2-S to recipients). `ctzip key-unlock --reveal` displays the 64-character hex key for WinRAR; default and `--verify-only` do not reveal it. `.portable.7z` is only a design fallback and is **not implemented**. AES ZIP has an 80-bit per-file authentication tag, plaintext names and a different threat model; **it is not equivalent to A2-S**.
-- `ctzip pack/unpack` keep native `.ctar`; `ctzip extract` handles native A2-S or explicitly cross-format tar/zip/7z/RAR4/5, including WinZip AES ZIP and password-protected 7z/RAR, while rejecting ZipCrypto and mixed encrypted/plain ZIPs. It is a pure-Go, CGO-free experiment; prebuilt binaries are in `cantong-cipher/bin/`.
-- **Independent verification**: full Go tests and vet pass; 22/22 fixture probes pass (including a WinRAR 6.00 CLI-generated AES ZIP, encrypted 7z/RAR5, BCJ 7z, ZipCrypto rejection); 7-Zip 21.07 can read our exported `.portable.zip`; **WinRAR 6.00 CLI `t`/`x` opened a CTZIP-exported `.portable.zip` with exit 0, recovering 9 files/9 dirs/2,315 B with all SHA-256 matching** (see [WinRAR CLI validation](cantong-cipher/design/CTZIP-WINRAR-CLI-VALIDATION.md)). WinRAR GUI/7.13+, UOS/Linux real-machine runs, fuzzing and external audit are not done. Independent review: 0 Blocker / 0 High; H-1 (7z CRC/wrong-password commit), M-1 (mixed ZIP injection), L-1/L-2 fixed. **Two Mediums remain**: 7z dictionary/KDF/memory has no full archive-level cap (M-2) and AES ZIP buffers the whole encrypted member before authentication (M-3). It is an internal experimental prototype, not a production/untrusted-archive security sandbox. `inspect` is not implemented.
+### Components
 
-### CTZIP P1: bilingual GUI and resource hardening
+- **Cantong-S / A2-S** — the stable archive line. A Vault passphrase unlocks the local identity with Argon2id; each archive has an independent random Archive Key; recipient slots use X-Wing (X25519 + ML-KEM-768); payloads use XChaCha20-Poly1305 with block authentication, AAD-bound records, and an authenticated Footer. Specifications, KATs, a Go reference implementation, and v3.0.0 verification evidence live in [`argoseal/`](argoseal/README.md).
+- **Cantong-X / T64-2** — the experimental algorithm line. It studies a 64-byte public permutation `P_T` with an Even–Mansour wrapper inside the same envelope. This line is in G3 cryptanalysis, disabled by default, and has not passed G4/G5. It stays outside the default product path.
+- **CTZIP** — the open-source encrypted-compression software. It provides a native Windows desktop client and a command-line tool for native `.ctar` archives, common archive extraction, and WinRAR-compatible portable copies delivered through a `.ctkey` capsule.
 
-- **`ctzip gui`** (version `0.2.0-gui`) starts an embedded, pure-Go local Web UI on loopback with a per-session token. It has four workspaces — **Secure archive** (create `.ctar` from a folder and recipient keys), **Open & Extract** (native `.ctar` with Vault, or cross-format zip/tar/7z/RAR), **WinRAR bridge export** (folder or authenticated `.ctar` → `.portable.zip` + `.ctkey`), and **Bridge Key** (verify or explicitly reveal). The **中文 | English** switch updates labels, placeholders, help, buttons and status messages live and remembers the preference; form state is kept. No Qt/WebView/CDN/third-party UI dependency. See [GUI.md](cantong-cipher/GUI.md) and [independent GUI review](cantong-cipher/CTZIP-GUI-REVIEW.md).
-- Actual first-screen renders (headless Chrome against the local server): [中文](cantong-cipher/screenshots/gui-zh.png) · [English](cantong-cipher/screenshots/gui-en.png). Only the first screen was rendered for visual validation; full DOM/modal/keyboard/clipboard interaction acceptance is still outstanding.
-- Security: loopback-only listen plus Host/Origin/Sec-Fetch checks, 32-byte CSPRNG session token in constant-time comparison, strict CSP without inline script/eval/external resources, request size/field validation, action allowlist (`pack`, `extract`, `export_portable`, `unlock`), one operation at a time, path browser rejects traversal/control chars/symlinks, no shell, no key in output/default/verify-only, reveal only after explicit request and browser confirmation, key DOM cleared on hide/switch/edit/unload. The GUI requires a Vault passphrase file to avoid hanging HTTP handlers on terminal prompts. It is a local-browser UI, not a native window; the auto-open browser URL contains the session token briefly (can use `--no-open`); real-browser DOM/focus/clipboard/responsive验收 and UOS/Linux real runs are still **not done**.
-- Hardening (partial): local `sevenzip` fork enforces 64 MiB/coder LZMA1/LZMA2 dictionary caps (exit 7 before allocation); AES ZIP checks each member's declared compressed size against 256 MiB (exit 7 before buffering). Residual Mediums remain: 7z PPMd/other codecs, folder aggregate memory, solid CPU and aggregate KDF work still lack archive-level hard caps; AES ZIP is still whole-member buffered and has no process/archive total memory cap. P1 review: 0 Blocker / 0 High, 2 Low. Reports: [hardening](cantong-cipher/CTZIP-HARDENING.md), [GUI review](cantong-cipher/CTZIP-GUI-REVIEW.md).
+### Windows client
 
-### CTZIP Windows native desktop (`0.4.0-native`)
+Windows users can download the portable package and open `CTZIP.exe` directly:
 
-- **Portable download**: [`CTZIP-0.4.0-windows-x64.zip`](cantong-cipher/release/CTZIP-0.4.0-windows-x64.zip) — `CTZIP.exe` (native GUI), `cli/ctzip.exe` (CLI), `QUICKSTART.txt`, `LICENSE`, `SHA256SUMS.txt`. Windows is case-insensitive, so the CLI is in a subdirectory.
-- **`CTZIP.exe`** is a single Windows x64 **GUI-subsystem** executable (PE subsystem 2, no console) using **native Win32/Walk controls**. The full CTZIP backend runs in the same process via `run()`; there is **no browser, no Edge/Chrome, no WebView2, no local HTTP server, and no `%TEMP%` browser profile**. Double-click opens four native tabs — Secure archive, Open & Extract, WinRAR bridge, Bridge Key — with native file/folder dialogs, live **中文 | English** switching (including titles/tabs/buttons/options/status), progress/busy protection, explicit confirmation before revealing a Bridge Key, read-only key field, copy button and clearing on tab/edit/clear. `--lang zh|en` sets the initial language. A custom ICO and manifest (Common Controls v6, PerMonitorV2, asInvoker) are embedded.
-- **The failed previous browser wrapper has been removed** from the desktop path: it launched Edge/Chrome `--app` with a `%TEMP%` profile and produced `Access is denied` for the user. The desktop entry no longer imports HTTP/browser/temp-profile code. The HTML `ctzip gui` mode remains only for CLI/UOS/Linux/optional use.
-- **Verification**: untagged + tagged Go tests/vet pass; PE subsystem/resources/reproducible rebuilds/distribution ZIP hashes checked; independent review [CTZIP-NATIVE-REVIEW.md](cantong-cipher/CTZIP-NATIVE-REVIEW.md) — **0 Blocker / 0 High / 0 Medium**, no open product-security Low after the CLI build-id drift was fixed; one process/coverage note remains. Lead's root CUA run opened the final `CTZIP.exe` (1026×860 native window), switched it to English (title, all four tabs and visible controls changed while fields were preserved), closed it via the title-bar close button and confirmed no CTZIP process remained. Actual native screenshots: [中文](cantong-cipher/screenshots/native-zh.png) · [English](cantong-cipher/screenshots/native-en.png). **Not yet done**: manually clicking every file dialog/confirmation/clipboard/long-operation-close path, code signing (SmartScreen may warn), installer/auto-update/tray/file association/single instance/language persistence, UOS/Linux real runs. UOS/Linux still use `ctzip gui`. See [DESKTOP.md](cantong-cipher/DESKTOP.md); the old [CTZIP-DESKTOP-REVIEW.md](cantong-cipher/CTZIP-DESKTOP-REVIEW.md) is retained only as history for the removed browser wrapper.
+[**Download CTZIP 0.4.0 native**](cantong-cipher/release/CTZIP-0.4.0-windows-x64.zip)
 
-### Cantong-S (stable plane; suite 4)
+- A single native Win32 application (Walk controls), with no browser, WebView, external runtime, or console window.
+- Live switching between 中文 and English across labels, buttons, options, dialogs, and status text.
+- Four workspaces: Secure archive, Open & Extract, WinRAR bridge, and Bridge Key / passphrase.
+- Native file and folder dialogs, background execution with progress and busy protection, explicit confirmation before showing a Bridge Key, and clearing when switching or editing.
+- The Windows executables carry an Authenticode signature made with the project's self-signed development certificate (SHA-256 + timestamp). The certificate is not in the public Windows trust roots, so SmartScreen may still show an unknown-publisher warning; see [SIGNING.md](cantong-cipher/SIGNING.md) for details and verification.
 
-- A local **Vault** unlocks an X-Wing identity seed once with Argon2id; the seed is wrapped with XChaCha20-Poly1305.
-- Each archive has an independent random 256-bit Archive Key (AK), wrapped for 1–256 recipients using **X-Wing** (X25519 + ML-KEM-768; fixed vendored implementation).
-- Payloads use the T1 frame format: 1 MiB chunks, raw/DEFLATE/zstd selection, strict single-member decoding, and XChaCha20-Poly1305 with header/chain-bound AAD and an authenticated Footer. `a2pack/a2unpack` add deterministic tar + extraction safety rules.
-- Implemented in Go (module `argoseal`, v3.0.0), with a CLI, KATs, negative tests, and three independent CLI test suites. **No external human audit; no static forward secrecy; Vault is a single point; compression leaks length information.**
+[English native screenshot](cantong-cipher/screenshots/native-en.png).
 
-### Cantong-X (experimental plane; suite 5)
+Linux and UOS currently have a pure-Go command-line tool and a local browser mode (`ctzip gui`). Prebuilt CLI targets cover amd64, arm64, loong64, and mips64le; these have only been cross-compiled and build-checked, and still need validation on real Linux/UOS machines.
 
-- Same envelope as Cantong-S, with an inner **T64-2 / TEM-512 rev.1** layer: a 64-byte public permutation built from a 20-round ChaCha permutation with public constants, a three-mode AES-MDS tensor layer, and a two-key Even–Mansour wrapper.
-- Requires explicit `--experimental`; rejected by stable commands and must not be used for real high-value secrets.
-- **G3 is PARTIAL/OPEN, G4–G5 are not done, and T64-2 is not promoted to default.**
+### Capabilities
 
-### Current evidence in one paragraph
+- **Native `.ctar` archives**: an A2-S envelope containing a CTP1 header and a single xz/LZMA2 solid stream. The whole tar shares one dictionary window, giving cross-file compression. The container provides strict metadata, decode limits, private staging, and atomic commit.
+- **Multi-format extraction**: structural detection of `.ctar`, `.zip`, `.tar`, `.7z`, and RAR4/RAR5, including common WinZip AES ZIP, encrypted 7z, and encrypted RAR archives. ZipCrypto, mixed encrypted/plain ZIPs, and unsafe paths are rejected.
+- **WinRAR-compatible portable copies**: explicit export of `*.portable.zip` (WinZip AES-256 AE-2) and `*.portable.ctkey` (an A2-S-wrapped 256-bit Bridge Key and manifest). After revealing the key with the Vault, the recipient can open the portable copy in WinRAR. This copy uses standard archive encryption and offers lower assurance than native `.ctar`.
+- **Portable core**: the pure-Go, CGO-free core cross-compiles to multiple Windows and Linux architectures and requires no third-party compressor at runtime.
 
-`B_byte(Λ) = B_lin(Λ) = 20` is closed by a solver-certified MILP (HiGHS + OR-Tools CP-SAT, two independent solvers and independently rebuilt models). `B_bit(Λ)` is **OPEN** with `20 ≤ B_bit ≤ 32`; the code is even, so K=31 is equivalent to K≤30. G3.6 ran six parallel B_bit routes; G3.7 extended K≤30 cube coverage to **32/240** and still has no new lower bound or <32 witness. The full-space **GF(2)-linear** centralizer and invariant subspaces of C20c/P_T are closed by a 0-orbit spanning theorem. Affine/nonlinear symmetry, full-round trails, and an actual Even–Mansour reduction for fixed public P_T remain OPEN. See [G3.7](argoseal/review/G3.7_P1_S4.md) and [G3.6](argoseal/review/G3.6_REPORT.md) reports in the [preprint](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.pdf).
+### Research status
 
-## Repository scope and evidence curation
+Public results and evidence for Cantong-X are collected under [`argoseal/review/`](argoseal/review/). Highlights:
 
-This is a **curated public snapshot**:
+- `B_byte(Λ) = B_lin(Λ) = 20` is closed with a two-solver MILP certificate; `B_bit(Λ)` remains open with `20 ≤ B ≤ 32`.
+- The full-space GF(2)-linear centralizer and linear invariant subspaces are closed. G3.8 advances the affine study to affine hyperplane partitions and exhaustively tests a 12-dimensional natural translation candidate space, excluding its non-trivial translation and inversion candidates. Full-space affine and nonlinear symmetry remain open.
+- No strict full-round bound is known for trails. G3.8 supplies negative finite-sample and structural results from algebraic-degree propagation, integral cubes, and differential/linear screening; these observations are not security proofs.
+- G3.8 gives a two-query support-set distinguisher for a fixed public Header (the input-key support has size at most 2^256, with about 2^256 offline work). In the random-permutation + key-independence conditional reduction, the KI term has lower bound 1−2^-256, leaving no concrete content in the two-query bound at the 2^256 work level: acceptance always occurs in the real world, while an ideal random permutation accepts with probability ≤2^256/(2^512−1), giving advantage >1−2^-255. The distinguisher requires raw EM access, does not constitute a practical attack on CTZIP's outer AEAD, and does not beat exhaustive search over the 256-bit Archive Key. T64-2 remains experimental and disabled by default; full-round EM/PRP security remains open, and adoption would require a new G4/G5.
 
-- Included: source code, vendored Go dependencies, specifications, Markdown design/review reports, KATs, tests, examples, public demo files, release binaries/ZIPs, the preprint, and small reproducibility scripts/evidence from the analysis rounds.
-- Not included: ~6.6 GB of raw SAT/SMT inputs, DRUP proof files, giant console logs and rejected artifacts from `argoseal/review/g3/`. Those remain in the author's local archive; the published Markdown reports explain their generation and evidence status. Some links inside reports to those excluded large files will not resolve in this GitHub snapshot.
-- No real secrets are included. `argoseal/examples/demo.avlt` and the demo archives use the **public demo passphrase** printed in the examples; they must never be reused for real data.
+### Security boundaries
 
-## Quick verification
+- This is research software. It has not undergone peer review or an external security audit.
+- Cantong-X / T64-2 remains at G3 and is disabled by default; its G4 status is NO-GO. The current product path uses Cantong-S.
+- Compression reduces ciphertext size, simplifies resource management, and supports authenticated metadata and limits. Cryptographic strength comes from reviewed primitives and constructions. Known boundaries include compression length side channels, the Vault as a single point, and the absence of static forward secrecy.
+- CTZIP's 7z reader caps LZMA1/LZMA2 dictionaries at 64 MiB per coder; its AES ZIP path caps each member's declared compressed size at 256 MiB. Residual resource risks remain for PPMd, aggregate memory, solid-stream CPU use, and full-member AES ZIP buffering. This release is an internal experimental prototype.
+- The Windows code-signing certificate is self-signed and development-only; a publicly trusted CA certificate is still outstanding, so SmartScreen may warn.
 
-```powershell
-cd argoseal
-go test -mod=vendor -count=1 ./...
-go vet -mod=vendor ./...
-.\dist\argoseal.exe selftest
-python tests\test_a2_cli.py --exe .\dist\argoseal.exe --timeout 150
+### Documentation
+
+- [Preprint (PDF)](cantong-cipher/papers/Cantong-Cipher-Preprint-2026-12-26.pdf) · [Roadmap](cantong-cipher/ROADMAP.md) · [Security policy](SECURITY.md)
+- [CTZIP Windows desktop](cantong-cipher/DESKTOP.md) · [CTZIP design](cantong-cipher/design/CTZIP-DESIGN.md) · [CTZIP implementation](cantong-cipher/CTZIP-P0-IMPLEMENTATION.md)
+- [Browser GUI](cantong-cipher/GUI.md) · [Interop fixtures](cantong-cipher/design/CTZIP-INTEROP-NOTES.md) · [Code signing](cantong-cipher/SIGNING.md)
+- [Independent review](cantong-cipher/CTZIP-REVIEW.md) · [GUI and hardening review](cantong-cipher/CTZIP-GUI-REVIEW.md) · [Native desktop review](cantong-cipher/CTZIP-NATIVE-REVIEW.md)
+- [G3.8 affine/nonlinear symmetry](argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 full-round trails](argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 Even–Mansour](argoseal/review/G3.8_EM_FIXED_PT.md) · [G3.8 referee](argoseal/review/G3.8_REFEREE.md)
+- [A2 specification](argoseal/docs/SPEC-A2.md) · [Reference implementation](argoseal/README.md)
+
+### Repository layout
+
+```text
+cantong-cipher/   Project docs, preprint, CTZIP UI/format/design, screenshots, release package, certificate
+argoseal/         A2/T1 reference implementation, specs, tests, reviews, G3 research, and small evidence sets
 ```
 
-Requirements: Go 1.25+ (validated with Go 1.27.5) and Python 3 for the independent CLI suites. Dependency versions and reproduction details are in [argoseal/README.md](argoseal/README.md).
+### License and citation
 
-## License
-
-Project code and documentation are licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)). Vendored third-party dependencies retain their own licenses under `argoseal/vendor/` and their upstream modules.
-
-**No warranty; no security certification.** The material is a research snapshot, not a production-ready cryptographic standard. See [SECURITY.md](SECURITY.md) for scope and reporting.
+Released under the **Apache License 2.0**; see [LICENSE](LICENSE). Citation metadata is in [CITATION.cff](CITATION.cff). The preprint describes the constructions, parameters, experiments, and limitations in full.

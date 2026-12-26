@@ -1,0 +1,9 @@
+{
+ "condition": "XOR_{i in R_forward(P_T)}(P_T^{-i}(a) xor a)=0 for first 3 forward-orbit relations",
+ "tested_U_nonzero": 4095,
+ "tested_random": 1024,
+ "tested_total": 5119,
+ "survivor_U_indices": [],
+ "survivor_random_indices": [],
+ "elapsed_seconds": 70.82
+}

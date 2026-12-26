@@ -36,6 +36,14 @@
 
 **G3.7 首批快照（2026-12-26 更晚）**：P1 已把 s=4 的 8 个 WLOG cube 全部证为 UNSAT（DRUP 留证；RUP 未完成完整独立检查，因此证据等级为 solver/DRUP-produced，部分 RUP 支持），K≤30 的 `(w0,s)` 网格覆盖由 24/240 提升到 **32/240**，s≥5 未开始。P3 新割把并集提升到 23,993 行，主问题重放仍 Optimal 20，**B_bit 仍 OPEN [20,32]、无新下界、无 <32 见证**。这些是子智能体收尾报告，尚未经独立终审；不可比 G3.3/G3.4 的已闭合结论。
 
+## 2C. G3.8（2026-12-26 后续，`T64-2` 仍 EXPERIMENTAL、默认关闭）
+
+- 报告：[G3.8 仿射/非线性对称](../argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 全轮迹](../argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 固定公开 P_T 的 EM](../argoseal/review/G3.8_EM_FIXED_PT.md) · [独立复核](../argoseal/review/G3.8_REFEREE.md)。
+- **EM（proof，条件边界）**：固定公开 Header 时，`K_in` 的支持集至多 2^256；存在 2-query 支持集区分器（离线 ≤2^256 次 KDF + ≤2^257 次正向 P_T，真实世界必接受；理想随机置换下假接受 ≤2^256/(2^512−1)、优势 >1−2^-255）。这使“随机 P + KI”条件归约在 2^256 工作量下失去具体内容（KI 项 ≥1−2^-256），但不是对 A2-X 外层 AEAD 的实际攻击，也不优于 256-bit AK 穷举；实际全轮 EM/PRP 安全仍 OPEN。独立复核已确认证明与 toy 结果。
+- **仿射（proof 有限类）**：`h²`-轨道张成证书证明 `P_T`、`C20c` 没有保持或交换的仿射超平面划分（只覆盖余维 1）；自然 12 维平移候选 U 的全部 4095 个非零候选及 1024 随机样本中，q=1 交换子与 q=-1 反演子均 0 幸存；`a=0` 的线性反演由秩 511 证书排除。初版 q=-1 实现方向错误已作废并修正（`superseded_qm1_wrong/`、报告 §9）；全空间 `C_aff(P_T)`、一般仿射共轭/两侧等变与非线性对称仍 OPEN，未给出 `C_aff(P_T)={I}`。`Λ` 的 255 个仿射超平面划分保持性不能直接外推到 `P_T`。
+- **全轮迹（NEGATIVE / OPEN）**：E1 逐位代数次数上界传播在第 1 轮即饱和到 512（平凡上界）；E2 26 个 cube、约 6.9M 次求值，无 all-zero cube；E3 有限差分/线性/旋转/重量筛选无信号。全部阴性样本不构成 20 轮 trail/差分/线性界；仍无严格全轮结果。建议停止扩展随机 cube/spot 搜索，下一最小路线是先做可验证的小轮 ARX-SAT/MILP 基准并才考虑扩到全轮。
+- **结论不变**：G3 仍 PARTIAL/OPEN、G4 NO-GO；T64-2 为 suite 5 实验线、默认关闭。没有新 B_bit 界、区分器用于实际 AEAD 或可用非线性对称。
+
 ## 2A. 高压缩工作流（2026-12-26 后续，独立于 G3）
 
 - **设计**：[CANTONG-7Z-DESIGN.md](design/CANTONG-7Z-DESIGN.md) 已梳理 7z 的 LZMA2 solid、BCJ/BCJ2、Delta、PPMd、BZip2、DEFLATE、zstd 的取舍；建议第一阶段只采用 **LZMA2 solid**（保留 raw/DEFLATE/zstd），BCJ x86/ARM64 只作为后续可选过滤器，PPMd/BZip2/Delta/BCJ2 不进入首版 v4；不采用 7z AES/容器。设计还给出独立 **CANTONG4/version4/suite6** 草案（加密 manifest、逻辑内容流、块级格式），**未冻结、未实现**。

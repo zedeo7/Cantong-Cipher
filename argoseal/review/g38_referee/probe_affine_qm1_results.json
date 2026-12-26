@@ -1,0 +1,435 @@
+{
+ "relation_forward_P_T": [
+  {
+   "indices_count": 254,
+   "max_index": 512,
+   "index_list_tail": [
+    501,
+    505,
+    506,
+    507,
+    508,
+    509,
+    511,
+    512
+   ]
+  },
+  {
+   "indices_count": 257,
+   "max_index": 514,
+   "index_list_tail": [
+    487,
+    490,
+    492,
+    501,
+    502,
+    508,
+    513,
+    514
+   ]
+  },
+  {
+   "indices_count": 261,
+   "max_index": 515,
+   "index_list_tail": [
+    501,
+    503,
+    507,
+    508,
+    509,
+    510,
+    513,
+    515
+   ]
+  }
+ ],
+ "relation_inverse_P_T": [
+  {
+   "indices_count": 259,
+   "max_index": 510,
+   "index_list_tail": [
+    496,
+    500,
+    502,
+    503,
+    505,
+    507,
+    508,
+    510
+   ]
+  },
+  {
+   "indices_count": 264,
+   "max_index": 514,
+   "index_list_tail": [
+    498,
+    499,
+    504,
+    508,
+    509,
+    511,
+    512,
+    514
+   ]
+  },
+  {
+   "indices_count": 256,
+   "max_index": 515,
+   "index_list_tail": [
+    496,
+    498,
+    500,
+    504,
+    505,
+    506,
+    511,
+    515
+   ]
+  }
+ ],
+ "relations_equal": false,
+ "sample_rows": [
+  {
+   "a_hex": "0x0",
+   "code_qm1_residuals_zero": [
+    true,
+    true,
+    true
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xd3e48c9ec2f627a653372368848ffbebdb7483fd360967271be166d62e6ef685b103bde81dfd16c0d4744b3277e3332a62b4b39961f6a01a6b5d839f2c969224",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x40ea6d9c3e703524a6e1ec8a9a831f60b2f77dc3e263e4dd2533f2615ef5a2591e139bc732c86bc0c344234e9885980851ff8df8ff59d8d32f277fdc64d82c7a",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x7afe83a447a2dc94e82bc57b4674b467efbf415200c75762b83ad1d22c8a1167c5f2e9d470465dd372c70fb3fe3cf9440d821204688adef837e31aca5cafcaf2",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x635be8249bc1f1e91b786cd3f735e5fc40c6ea45b6da24d21277cb2ffd9c096d7b2ec07fb82de5e377729b4dcb8c026f6e724b2e999ed6a95048c7e414cdc49e",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xc9cd7ef087fea21c5088d7ad7a48e3a17692b555c3e360d4000bc855bd3b9c7092fd7f8db8e1e26ef12c1bf83609b0b99414b582c90023674c552eaa84f0aa68",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xbc362c5f3a64d3b6603b1b2d226d465aca8c7ac78810d89f043094589dc83742a398902d57096163ed5b626ac42bfec7a70b15c713b54852a9094acb4d67d82d",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x3d58fb64dfda1601bc196b0ccffc56636462bb13ca9a22829dd4e1ba05fedb22c448bc356286170bb9b62aebc488c7866ec94e5837df049858a659a20909b9d3",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x9be1ec93a2e34a206d3914ab2dae654fc7015e44777024201fca6d94ba7c313acf45d5012103444b2fc79209a56a0c718a4c80da7311b9953dfac3a002dad47c",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x4a8096d8487eb67588a79988f16b52d7aabdb0e8c04c59125a0bfc8600eb2e31263876529ce8de5b561a56c4e0770c6d11e08ce3b28f3729d88339787e0e274",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x8ea31f9097642b12a5cb6723236c9ad21198dbf2c9b0ee5cad9c35748982cc659c43f93c20b34b9d918661f455541183974a6ca04a220ee3e0bfbff1b56375a6",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x5613864a15badddf7e99879aaa1dc36c5e35164e842c5dbaa6bc5812f57c31b6aa39303bf6530de1508f24d9e5e96488661dd2a5c6a16f62ac579de6c7159adf",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x36ed75ddf1aa5e78b071c6061238961ef0dc5734039b7e054c254fcad0d31fa28d7dd1d748e67859cc297e4b17610fe7364c5016de65f99a2e9201a43d0fc80f",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xdfeafdba9d45fa3b15f50603e73c4e14cb2b43c6ef3f4534b3cbdec98ed8d02e3a2b15f1811bbaad21c6c5afdb33b1c4504c21eb0a3501a63bd4c07758d2f073",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xd822ba67137792ecb03d0ad3e6b9d9997cbb03953f52ce227b0767c134448f32f14356f00ff82177ce3e0d9987d56ebb6deb91e7279fcea9222f8b8d29d302c8",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xbbbb3a554c1079e285183a9e80cb31ee04aad22b0b827f5253025e0748b9623d2c13600d0f7bd624a8a0178155bc6c8425b6e85556b086ec02dce6a7a4ffc561",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x19ac27307ad8e79f0aa4f47d942e508e49c52baaeb58b6ca8ea14a839cd236ef347262d7728dc214a3d31be8f84b4e8f3928730ae5f0f50b586f22e7bda127c7",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xfe84701c6bf9570fb8aa8a882c0edbc9fbac311a41d550dd8074fb683e1bcd4489d89343bd3cda15a1d6a57789ebc10eda4c6d1b4d9e4f4529c4f0bb409c65fa",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xba2d3bcdafbaae2b06c0e8be50ebd0d00805738d013c63ae88d513c8f0246d592eeb517f1e917ac0389bbbecfda6dc70a70d72e18a2e0a781b439546ca41f628",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x58ab0a5946cd53caedabbac8f23920fe75e1e7cadcf9035122abefb9f1eb5849e8d0c229371ecb8bce520936c108e5f879b8b447efdcff81af8d4d11b3e202bb",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x9e9d6f9fc5e7477ed2b1e0eff9718cf582ed7215e3271ce2f843372e14c43efe365ce9dea3028237ad483615144b035e1aacbba5402466e5d7b95f30d7a682e6",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0xaeeec2b119f9b27fe738b9a664a5cbba884ff3bee30f9c6210aedf28754d99111c0dd024a7db46793d23c4fc061c6d728dc6878a1d771b95c90b5de606bc3d96",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x441fb41be6d0fe7cce1da85b2c4005788af4466ef13aaed7623c87a4c0bf9a5769de8190925880b84f77bf5ba188ec49e09ff38d8b2c938fe7b379ef98d0307e",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x420e530761f50f79ad34f611423634af911981640c87db473247109c7bf5752a54e4c47ef7c85fd3e1746122fa0242f13524218a5f4beca84e0ff1b18803d018",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "a_hex": "0x68666298679b37ba0be96aacbfe23f2cac6521d0836cf2d84e0516b763032c23154ef51396c978fd23dcfa967ff7cf3a4ead79188b8424a3f8d86cfeb2bb8edc",
+   "code_qm1_residuals_zero": [
+    false,
+    false,
+    false
+   ],
+   "correct_reverser_residuals_zero": [
+    false,
+    false,
+    false
+   ]
+  }
+ ],
+ "code_qm1_branch_equals_q1_centralizer_test_on_P_T_inverse": true,
+ "independent_saved_orbit_rank": {
+  "C20c": {
+   "points": 515,
+   "rank": 512,
+   "first_is_zero": true
+  },
+  "P_T": {
+   "points": 518,
+   "rank": 512,
+   "first_is_zero": true
+  }
+ },
+ "independent_saved_U_basis": {
+  "vectors": 12,
+  "rank": 12
+ }
+}

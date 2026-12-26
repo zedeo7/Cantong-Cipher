@@ -1,0 +1,298 @@
+{
+  "kat": {
+    "ak_bytes": 32,
+    "extract": "HMAC-SHA512(key=H_full, msg=AK); the public salt is the HMAC key",
+    "h_full_is_32_bytes": true,
+    "info_in_bytes": 39,
+    "info_out_bytes": 40,
+    "kat_schema": "argoseal-a2-t64-vectors-v1",
+    "kin_matches_kat": true,
+    "kout_matches_kat": true,
+    "labels_differ": true,
+    "one_expand_block_because_L_equals_64": true,
+    "revision": "rev.1"
+  },
+  "real_parameter_note": {
+    "M": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+    "claimed_real_advantage_lower": "1 - 2^256/(2^512-1) > 1 - 2^-255",
+    "ideal_accept_upper": "2^256/(2^512-1) < 2^-255",
+    "memory": "O(1) candidate scanning (store the two online outputs and one candidate state)",
+    "n": 512,
+    "not_an_archive_attack": "The E oracle is not exposed by A2-X; outer AEAD must be modeled separately",
+    "offline_KDF_evaluations": "at most 2^256",
+    "offline_P_evaluations": "at most 2 * 2^256 (forward only)",
+    "online_E_queries": 2
+  },
+  "schema": "g38-em-support-attack-v1",
+  "scope": "toy n=8,m=4 plus KAT derivation audit; no real T64-2 block was attacked",
+  "toy": {
+    "N": 256,
+    "delta_for_two_query_attack": 1,
+    "derived_support_attack_best_delta": {
+      "max_advantage": 0.9647058823529412,
+      "mean_advantage": 0.9616421568627451,
+      "mean_ideal_accept": 0.038357843137254904,
+      "min_advantage": 0.9607843137254902,
+      "number_of_random_P": 32,
+      "rows": [
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 0
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 1
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 2
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 3
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 4
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 5
+        },
+        {
+          "adv": 0.9647058823529412,
+          "delta": 127,
+          "ideal_accept": 0.03529411764705882,
+          "perm_seed": 6
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 7
+        },
+        {
+          "adv": 0.9647058823529412,
+          "delta": 127,
+          "ideal_accept": 0.03529411764705882,
+          "perm_seed": 8
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 9
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 10
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 11
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 12
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 13
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 14
+        },
+        {
+          "adv": 0.9647058823529412,
+          "delta": 127,
+          "ideal_accept": 0.03529411764705882,
+          "perm_seed": 15
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 16
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 17
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 18
+        },
+        {
+          "adv": 0.9647058823529412,
+          "delta": 127,
+          "ideal_accept": 0.03529411764705882,
+          "perm_seed": 19
+        },
+        {
+          "adv": 0.9647058823529412,
+          "delta": 127,
+          "ideal_accept": 0.03529411764705882,
+          "perm_seed": 20
+        },
+        {
+          "adv": 0.9647058823529412,
+          "delta": 127,
+          "ideal_accept": 0.03529411764705882,
+          "perm_seed": 21
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 22
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 23
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 24
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 25
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 26
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 27
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 28
+        },
+        {
+          "adv": 0.9647058823529412,
+          "delta": 127,
+          "ideal_accept": 0.03529411764705882,
+          "perm_seed": 29
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 30
+        },
+        {
+          "adv": 0.9607843137254902,
+          "delta": 127,
+          "ideal_accept": 0.0392156862745098,
+          "perm_seed": 31
+        }
+      ]
+    },
+    "derived_support_attack_delta_1": {
+      "checks": 512,
+      "note": "every nonempty support value yields an accepting real transcript",
+      "real_accept_on_all_16_roots_all_P": 1.0
+    },
+    "full_key_independent_uniform_q2_optimal_TV": {
+      "max_advantage": 0.6588235294117643,
+      "mean_advantage": 0.6460784313725486,
+      "min_advantage": 0.6352941176470585,
+      "note": "optimal two-query XOR-difference advantage for uniform 8-bit K_in; K_out cancels"
+    },
+    "h": 1,
+    "n": 8,
+    "root_bits": 4,
+    "same_16_candidate_budget_with_full_key_Kin": {
+      "max_advantage": 0.13221698835784312,
+      "mean_advantage": 0.11334324257046569,
+      "min_advantage": 0.0958362055759804,
+      "note": "illustrative fixed-subset membership test, not an upper bound on full-key attacks"
+    },
+    "support": [
+      25,
+      28,
+      62,
+      65,
+      96,
+      99,
+      102,
+      133,
+      136,
+      139,
+      170,
+      173,
+      207,
+      210,
+      244,
+      247
+    ],
+    "support_size": 16,
+    "theoretical_derived_attack": {
+      "ideal_accept_upper": 0.06274509803921569,
+      "note": "ideal acceptance is evaluated per P as |D_delta(S)|/(N-1)",
+      "real_accept": 1.0
+    },
+    "toy_KI_support_advantage": 0.9375
+  },
+  "toy_scaling": {
+    "N": 4096,
+    "delta": 1,
+    "derived_attack_advantage": {
+      "lower_bound_1_minus_M_over_N_minus_1": 0.9843711843711844,
+      "max": 0.9848595848595849,
+      "mean": 0.9845390720390721,
+      "min": 0.9843711843711844
+    },
+    "full_key_independent_uniform_q2_optimal_TV_at_delta": {
+      "max": 0.6100122100122096,
+      "mean": 0.6054945054945051,
+      "min": 0.5999999999999996
+    },
+    "n": 12,
+    "note": "finite observations only; the full-key figure reflects public full-codebook image membership at q_E=2",
+    "number_of_random_P": 16,
+    "root_bits": 6,
+    "support_size": 64
+  }
+}
