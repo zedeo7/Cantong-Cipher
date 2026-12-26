@@ -1,0 +1,356 @@
+{
+  "schema": "argoseal-a2-t64-vectors-v1",
+  "revision": "rev.1",
+  "status": "EXPERIMENTAL / research candidate only; these vectors are consistency checks, not a security claim",
+  "spec": "docs/SPEC-A2.md §3 step 6, §5 plus candidate revision rev.1 (public C20c constants)",
+  "source": "review/t64lab/t64v2_ref.py (independent Python standard-library reference)",
+  "revision_history": [
+    {
+      "revision": "rev.0",
+      "public_permutation": "C20(Lambda_tensor(C20(X)))",
+      "note": "Initial SPEC-A2 §5 candidate. Both implementations found C20(0)=0 (raw ChaCha permutation has no constants), Lambda(0)=0 and hence P_T(0)=0. Its KAT/output values are obsolete and must not be used for rev.1."
+    },
+    {
+      "revision": "rev.1",
+      "public_permutation": "C20c(Lambda_tensor(C20c(X))), C20c(X) = C20(X xor RC0) xor RC1",
+      "note": "Public constant masks added only to the public permutation. EM, frame semantics, P_t64, HKDF labels and hence K_in/K_out are unchanged; T64-2 output/KAT change."
+    }
+  ],
+  "algorithm": {
+    "name": "T64-2 / TEM-512",
+    "revision": "rev.1",
+    "block_bytes": 64,
+    "suite_id": 5,
+    "transform_id": 2,
+    "P_t64_hex": "0005000200010001",
+    "c20": {
+      "description": "raw ChaCha permutation, no constants/key/counter/feed-forward; kept as a public subcomponent",
+      "rounds": 20,
+      "double_rounds": 10,
+      "word_bits": 32,
+      "byte_order": "little-endian words",
+      "quarter_round": "a+=b; d^=a; d=rotl(d,16); c+=d; b^=c; b=rotl(b,12); a+=b; d^=a; d=rotl(d,8); c+=d; b^=c; b=rotl(b,7); additions mod 2^32",
+      "columns": [
+        [
+          0,
+          4,
+          8,
+          12
+        ],
+        [
+          1,
+          5,
+          9,
+          13
+        ],
+        [
+          2,
+          6,
+          10,
+          14
+        ],
+        [
+          3,
+          7,
+          11,
+          15
+        ]
+      ],
+      "diagonals": [
+        [
+          0,
+          5,
+          10,
+          15
+        ],
+        [
+          1,
+          6,
+          11,
+          12
+        ],
+        [
+          2,
+          7,
+          8,
+          13
+        ],
+        [
+          3,
+          4,
+          9,
+          14
+        ]
+      ]
+    },
+    "c20c": {
+      "description": "rev.1 wrapped public permutation",
+      "encrypt": "C20c(X) = C20(X xor RC0) xor RC1",
+      "decrypt": "C20c^{-1}(Y) = C20^{-1}(Y xor RC1) xor RC0",
+      "constant_domain_hex": "4152475345414c332f74656e736f7236342d76322f7065726d2d636f6e73742f763100",
+      "constant_definition": "RC = SHAKE256(ASCII label 'ARGSEAL3/tensor64-v2/perm-const/v1' || 0x00, 128 bytes); RC0=RC[0:64], RC1=RC[64:128]",
+      "rc0_hex": "9c48ee7bf84c0fdc102adeb835045152a0d26ebb6910ced948f77f320d04ca9ad4e4489ccde067ccef28789cec901d66268600a07438dcdbbd142723a67e9f4d",
+      "rc1_hex": "8d61a4dd7cb2355d1beb3a29b7f95a6464a9104e18663ba60265fb928fbac194869145fc2629b2a3daf6555cc1746c7adf4a47613cee4b8eaf9ba1255b93d32a"
+    },
+    "lambda_tensor": {
+      "field_polynomial": "x^8+x^4+x^3+x+1 (0x11B)",
+      "flat_index": "16*i+4*j+k",
+      "mds": [
+        [
+          2,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          1,
+          1,
+          2
+        ]
+      ],
+      "mds_inverse": [
+        [
+          14,
+          11,
+          13,
+          9
+        ],
+        [
+          9,
+          14,
+          11,
+          13
+        ],
+        [
+          13,
+          9,
+          14,
+          11
+        ],
+        [
+          11,
+          13,
+          9,
+          14
+        ]
+      ],
+      "mode_order": [
+        0,
+        1,
+        2
+      ],
+      "sigma": "sigma(n) = (5*n+17) mod 64; Y[sigma(n)] = X[n]",
+      "inverse_mode_order": [
+        2,
+        1,
+        0
+      ]
+    },
+    "p_t": "C20c(Lambda_tensor(C20c(X)))",
+    "p_t_inverse": "C20c^{-1}(Lambda_tensor^{-1}(C20c^{-1}(Y)))",
+    "em": {
+      "encrypt": "P_T(X xor K_in) xor K_out",
+      "decrypt": "P_T^{-1}(Y xor K_out) xor K_in",
+      "frame": "transform each complete 64-byte block in order; copy 1..63-byte tail verbatim"
+    },
+    "hkdf": {
+      "hash": "SHA-512",
+      "ikm": "AK (32 bytes)",
+      "salt": "H_full (32-byte SHA-256 of complete Header)",
+      "info": "label including trailing NUL byte, followed by P_t64 bytes",
+      "L": 64,
+      "key_in_label": "ARGSEAL3/tensor64-v2/key-in/v1\\x00",
+      "key_out_label": "ARGSEAL3/tensor64-v2/key-out/v1\\x00"
+    }
+  },
+  "kat": {
+    "name": "T64-2 KAT rev.1 (SPEC-A2 §5.2 inputs, revised public permutation)",
+    "ak_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "header_ascii": "ArgoSeal A2 T64-2 KAT header",
+    "h_full_definition": "SHA-256(ASCII(\"ArgoSeal A2 T64-2 KAT header\"))",
+    "h_full_hex": "ad8f47f077b2fe3dd61a3205018bb4981aec57810c55affec2f5ca18a2495d7b",
+    "p_t64_hex": "0005000200010001",
+    "info_in_hex": "4152475345414c332f74656e736f7236342d76322f6b65792d696e2f7631000005000200010001",
+    "info_out_hex": "4152475345414c332f74656e736f7236342d76322f6b65792d6f75742f7631000005000200010001",
+    "k_in_hex": "96d3084729de90d539573aa13cb86c5abe1f1ff20b7f1cafdd9faa4d8df98ff493130f2483d804b8a630cddc6139d1c4ea4b1c6eb473fd998b510c6b90aae456",
+    "k_out_hex": "be4062d3508e7fb5a81527c076c5c8334ceca4a98d1f84ab59ce009441d1e44e584c90dcd52ab90c4913c0c16ba5ccadb6e315804ba432cb2e572445e43d5c45",
+    "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "after_c20c_hex": "717d5cab7bda438d667ef5cf314864393573d897f5ca796282ca210bf29173ffb70600bbd21b462e170543a7d27852312be7c76426414d45f95112ac5cd41724",
+    "after_lambda_hex": "493ec38d59db9a56e5c5fe366c20bedac3e01b03ed89e639876e1c72f2c1010bdf79a73bc4dd160606ad26b7a6ae7977d3be9e8bf1a05f68b0e58ae1bcc55682",
+    "after_c20c_twice_hex": "51d05962a5c3d638f3a9a8ace6daa8acba2b195c4c6575452ee0845b57a793715bddae133c410062be0ff630506a748da64d224fc3d142e53b8edf9624b68b17",
+    "p_t_input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "p_t_output_hex": "51d05962a5c3d638f3a9a8ace6daa8acba2b195c4c6575452ee0845b57a793715bddae133c410062be0ff630506a748da64d224fc3d142e53b8edf9624b68b17",
+    "p_t_inverse_output_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "output_hex": "6d057983023a2bd04a086942fedfff04ea4ae244da1a2758dc9ab4a7073cf0639f5767dbc52f3a6cdfcef3b2a62d6439d0477e0f65e0c351068b58acfd295a8d",
+    "decrypt_output_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+  },
+  "public_permutation_vectors": [
+    {
+      "name": "zero",
+      "input_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "c20_raw_output_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "c20_raw_inverse_of_output_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "c20c_output_hex": "2259ed3143a49339eeecb398fa144fbd2059d21d6576124062e7b9cea1c987a894ec01944494b5862bba66184ca84de9ef015afd879c2efe4faa782d19369739",
+      "c20c_inverse_of_output_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "lambda_of_c20c_output_hex": "30b33afb52e83c223a18a683c9e494a24ec446e8f506f17a1d55f2be997e3c4d4835ff4a74436364cbfd6ff2eabf039504e262795b91599e30db43a99a0d0b46",
+      "lambda_inverse_of_lambda_of_c20c_output_hex": "2259ed3143a49339eeecb398fa144fbd2059d21d6576124062e7b9cea1c987a894ec01944494b5862bba66184ca84de9ef015afd879c2efe4faa782d19369739",
+      "p_t_output_hex": "696e15b8b41d8ca93948d13fac9c0b3a927ca99c70c600fa71d8e48524200297140b59535dcb1996c65f5637b8ed7b94cac516894cc0735de0ca06df95afd45c",
+      "p_t_inverse_of_p_t_output_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "all_ff",
+      "input_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "c20_raw_output_hex": "e8fb4c25e8fb4c25e8fb4c25e8fb4c258372a5448372a5448372a5448372a544aa039dd2aa039dd2aa039dd2aa039dd26f1f16176f1f16176f1f16176f1f1617",
+      "c20_raw_inverse_of_output_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "c20c_output_hex": "e96f4c889d86d25eb241780045d298f4e21ecef5dcb8237f355d54782818ae56eb9bcc759de51c808ff9e92d4692a735b6f71113629dc9b945a5d3ab5df1c283",
+      "c20c_inverse_of_output_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "lambda_of_c20c_output_hex": "1301a6797e67ff9bbbfcbf1e6814f0eef3f39f2e9ef93c28fc422501b05d5135a2735bd2e58f97e4564a425a22a358faed552b7a64617e0e000807200e1542df",
+      "lambda_inverse_of_lambda_of_c20c_output_hex": "e96f4c889d86d25eb241780045d298f4e21ecef5dcb8237f355d54782818ae56eb9bcc759de51c808ff9e92d4692a735b6f71113629dc9b945a5d3ab5df1c283",
+      "p_t_output_hex": "cac6a634fc238967a1a29582b4c6544902581c096872e7de9db1e4392a363d1acfe63490449ff3fa62f9c1ffc40d748f5c85d4a6a481f5d328acc306edede5be",
+      "p_t_inverse_of_p_t_output_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "name": "ascending",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "c20_raw_output_hex": "5a202083fb39462835f82bb5f456a601928a157ca5bede5f15ac4501c9a8fd346f4dc43b434be8c63a419527f982af01b9688ac19cb91075c9dc536df14f606c",
+      "c20_raw_inverse_of_output_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "c20c_output_hex": "717d5cab7bda438d667ef5cf314864393573d897f5ca796282ca210bf29173ffb70600bbd21b462e170543a7d27852312be7c76426414d45f95112ac5cd41724",
+      "c20c_inverse_of_output_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "lambda_of_c20c_output_hex": "493ec38d59db9a56e5c5fe366c20bedac3e01b03ed89e639876e1c72f2c1010bdf79a73bc4dd160606ad26b7a6ae7977d3be9e8bf1a05f68b0e58ae1bcc55682",
+      "lambda_inverse_of_lambda_of_c20c_output_hex": "717d5cab7bda438d667ef5cf314864393573d897f5ca796282ca210bf29173ffb70600bbd21b462e170543a7d27852312be7c76426414d45f95112ac5cd41724",
+      "p_t_output_hex": "51d05962a5c3d638f3a9a8ace6daa8acba2b195c4c6575452ee0845b57a793715bddae133c410062be0ff630506a748da64d224fc3d142e53b8edf9624b68b17",
+      "p_t_inverse_of_p_t_output_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+    },
+    {
+      "name": "a5",
+      "input_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "c20_raw_output_hex": "8498faf48498faf48498faf48498faf49ea6bd389ea6bd389ea6bd389ea6bd38b4c88d52b4c88d52b4c88d52b4c88d52d1a674cbd1a674cbd1a674cbd1a674cb",
+      "c20_raw_inverse_of_output_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "c20c_output_hex": "fbae53e8381ad27d45c43faf9857444cc59c33fbb53af79e51ef969ff27b85fc109c3a166838ec8f47d2f476eb0730935bbe13f766aa262295d386d3d8b69cc3",
+      "c20c_inverse_of_output_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "lambda_of_c20c_output_hex": "6a55948ca6a8f4dc955ab8f4a3d32563363520fcee7162508a7fd61b1e4cf6fb895daa58b28692c6ccaeb4427d5000b317482d4a15ad11d6d75031e8dea7a48c",
+      "lambda_inverse_of_lambda_of_c20c_output_hex": "fbae53e8381ad27d45c43faf9857444cc59c33fbb53af79e51ef969ff27b85fc109c3a166838ec8f47d2f476eb0730935bbe13f766aa262295d386d3d8b69cc3",
+      "p_t_output_hex": "de5575234ac65d84a469f205816eab8a12f867eab7d92e0c0a8e2ee1f63628a7766cd8ae5d7886179247eb65bf7337249d1a13318ef1336bed44a11601bba6fb",
+      "p_t_inverse_of_p_t_output_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+    }
+  ],
+  "fixed_point_probes": {
+    "sample_kind": "four structured inputs (zero, all_ff, ascending, a5); NOT an exhaustive fixed-point search",
+    "rev0_observation": "rev.0 had C20(0)=0 because raw C20 has no constants; Lambda(0)=0, hence P_T(0)=0. This was the motivating finding for rev.1 and is not a property of the rev.1 P_T.",
+    "rows": [
+      {
+        "name": "zero",
+        "input_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "c20_raw_output_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "c20_raw_fixes_input": true,
+        "c20c_output_hex": "2259ed3143a49339eeecb398fa144fbd2059d21d6576124062e7b9cea1c987a894ec01944494b5862bba66184ca84de9ef015afd879c2efe4faa782d19369739",
+        "c20c_fixes_input": false,
+        "p_t_output_hex": "696e15b8b41d8ca93948d13fac9c0b3a927ca99c70c600fa71d8e48524200297140b59535dcb1996c65f5637b8ed7b94cac516894cc0735de0ca06df95afd45c",
+        "p_t_fixes_input": false
+      },
+      {
+        "name": "all_ff",
+        "input_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "c20_raw_output_hex": "e8fb4c25e8fb4c25e8fb4c25e8fb4c258372a5448372a5448372a5448372a544aa039dd2aa039dd2aa039dd2aa039dd26f1f16176f1f16176f1f16176f1f1617",
+        "c20_raw_fixes_input": false,
+        "c20c_output_hex": "e96f4c889d86d25eb241780045d298f4e21ecef5dcb8237f355d54782818ae56eb9bcc759de51c808ff9e92d4692a735b6f71113629dc9b945a5d3ab5df1c283",
+        "c20c_fixes_input": false,
+        "p_t_output_hex": "cac6a634fc238967a1a29582b4c6544902581c096872e7de9db1e4392a363d1acfe63490449ff3fa62f9c1ffc40d748f5c85d4a6a481f5d328acc306edede5be",
+        "p_t_fixes_input": false
+      },
+      {
+        "name": "ascending",
+        "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "c20_raw_output_hex": "5a202083fb39462835f82bb5f456a601928a157ca5bede5f15ac4501c9a8fd346f4dc43b434be8c63a419527f982af01b9688ac19cb91075c9dc536df14f606c",
+        "c20_raw_fixes_input": false,
+        "c20c_output_hex": "717d5cab7bda438d667ef5cf314864393573d897f5ca796282ca210bf29173ffb70600bbd21b462e170543a7d27852312be7c76426414d45f95112ac5cd41724",
+        "c20c_fixes_input": false,
+        "p_t_output_hex": "51d05962a5c3d638f3a9a8ace6daa8acba2b195c4c6575452ee0845b57a793715bddae133c410062be0ff630506a748da64d224fc3d142e53b8edf9624b68b17",
+        "p_t_fixes_input": false
+      },
+      {
+        "name": "a5",
+        "input_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "c20_raw_output_hex": "8498faf48498faf48498faf48498faf49ea6bd389ea6bd389ea6bd389ea6bd38b4c88d52b4c88d52b4c88d52b4c88d52d1a674cbd1a674cbd1a674cbd1a674cb",
+        "c20_raw_fixes_input": false,
+        "c20c_output_hex": "fbae53e8381ad27d45c43faf9857444cc59c33fbb53af79e51ef969ff27b85fc109c3a166838ec8f47d2f476eb0730935bbe13f766aa262295d386d3d8b69cc3",
+        "c20c_fixes_input": false,
+        "p_t_output_hex": "de5575234ac65d84a469f205816eab8a12f867eab7d92e0c0a8e2ee1f63628a7766cd8ae5d7886179247eb65bf7337249d1a13318ef1336bed44a11601bba6fb",
+        "p_t_fixes_input": false
+      }
+    ]
+  },
+  "symmetry_probes": {
+    "word_grid_translation_family": {
+      "definition": "for (dr,dc) in Z4xZ4, move the 32-bit word at grid position (r,c) to (r+dr,c+dc) mod 4; word index = 4*r+c, little-endian",
+      "sample_input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "c20_raw_commuting_translations": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "c20c_commuting_translations": [],
+      "lambda_commuting_translations": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "p_t_commuting_translations": []
+    },
+    "known_column_rotation": {
+      "dr": 0,
+      "dc": 2,
+      "definition": "cyclically shift the four 128-bit columns by two positions in every row: output word (r,c) = input word (r,(c+2) mod 4); equivalently swap columns 0<->2 and 1<->3",
+      "x_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "lambda_x_hex": "08090a0b0c0d0e0f000102030405060718191a1b1c1d1e1f101112131415161728292a2b2c2d2e2f202122232425262738393a3b3c3d3e3f3031323334353637",
+      "c20_raw_commutes": true,
+      "c20_raw_of_lambda_x_hex": "35f82bb5f456a6015a202083fb39462815ac4501c9a8fd34928a157ca5bede5f3a419527f982af016f4dc43b434be8c6c9dc536df14f606cb9688ac19cb91075",
+      "lambda_of_c20_raw_x_hex": "35f82bb5f456a6015a202083fb39462815ac4501c9a8fd34928a157ca5bede5f3a419527f982af016f4dc43b434be8c6c9dc536df14f606cb9688ac19cb91075",
+      "c20c_commutes": false,
+      "c20c_of_lambda_x_hex": "a59fa0c6717cc10f1e50c6693cadb0ecd1d62cfdebc742878afd6fd54a7a8f80814cc1da07091f1dc374a5b080b8ffe9ad52d8f4fa6eedb57ccc7f5276c1e9a2",
+      "lambda_of_c20c_x_hex": "667ef5cf31486439717d5cab7bda438d82ca210bf29173ff3573d897f5ca7962170543a7d2785231b70600bbd21b462ef95112ac5cd417242be7c76426414d45",
+      "lambda_commutes": false,
+      "lambda_of_lambda_x_hex": "05524b286116574c2d7a1350493e7f1455223b781146273c7d0a4320396e0f4425726b084136776c0d5a3370691e5f3475021b583166071c5d2a6300194e2f64",
+      "lambda_of_lambda_x_expected_hex": "25721b584136771c0d5a4320691e5f4475024b283166074c5d2a3370194e2f3405523b786116573c2d7a6300493e7f6455226b081146276c7d0a1350396e0f14",
+      "p_t_commutes": false,
+      "p_t_of_lambda_x_hex": "9a2777916bd0a7a3643e19fa27e621efe0e6840825cfabc7d7260d1e4bfa9289c559254b913be5ebccbbd0fb038768b59175ee569c3765b6795d529469f04a19",
+      "lambda_of_p_t_x_hex": "f3a9a8ace6daa8ac51d05962a5c3d6382ee0845b57a79371ba2b195c4c657545be0ff630506a748d5bddae133c4100623b8edf9624b68b17a64d224fc3d142e5"
+    }
+  },
+  "gf_basic_examples": {
+    "0x57_times_0x83_hex": "c1",
+    "xtime_0x80_hex": "1b",
+    "m_times_m_inverse_is_identity": true
+  }
+}

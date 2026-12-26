@@ -4,6 +4,8 @@
 **状态：** 研究计划；不含新证明或新实现结果。  
 **目标：** 小步、可证伪、可复现；每一步都有明确交付物、成功判据和停止条件；只有通过相应门槛的结果才进入实验产品路径。
 
+> **执行结果（2026-12-26）：** 本轮已按计划执行，见 [CANTONG-X-G3.9-EXECUTION.md](CANTONG-X-G3.9-EXECUTION.md)。X-Seed 现行 AK/X-Wing 封装被红队证明不达标；缩轮 ARX trails 为 PARTIAL/OPEN（无 solver）；张量层边界与仿射对合有限类阴性已独立复核。G3.9 = PARTIAL/OPEN，G4 仍 NO-GO，未改生产/格式，suite 5 默认关闭。
+
 ## 0. 先定方向
 
 Cantong-X 的主线对象是 T64-2 / TEM-512 rev.1：64 字节公开置换 `P_T = C20c ∘ Λ ∘ C20c` 与 Even–Mansour 外壳。它仍是 suite 5 的实验线、默认关闭；G3 为 PARTIAL/OPEN，G4 为 NO-GO。

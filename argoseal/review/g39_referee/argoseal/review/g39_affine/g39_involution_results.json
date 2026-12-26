@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "script": "review/g39_affine/g39_involution_search.py",
+    "started_utc": "2026-12-26T15:11:30Z",
+    "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+    "imported_reference": "review/g38_affine/t64_affine_ref.py",
+    "source_sha256": {
+      "review/g38_affine/t64_affine_ref.py": "53acc30429281031ef08d89689bbf06b7fd6699b1636f140c9091771f55b706d",
+      "t64_2.go": "1128dad02f105cda98ce8d1360ace1ec63099445c51d2beaf65b6aab202efc68"
+    }
+  },
+  "candidate_class": {
+    "N": "Lambda + I; N^64=0 (G3.4)",
+    "L": "I + c N^k, k=32..63, c in GF(2^8)^*",
+    "L_count": 8160,
+    "L_square_eq_I_reason": "(c N^k)^2=c^2 N^{2k}=0 for k>=32",
+    "B_fixed_translations": [
+      "RC0",
+      "RC1",
+      "C20c(0)",
+      "P_T(0)"
+    ],
+    "B_hex": [
+      "9c48ee7bf84c0fdc102adeb835045152a0d26ebb6910ced948f77f320d04ca9ad4e4489ccde067ccef28789cec901d66268600a07438dcdbbd142723a67e9f4d",
+      "8d61a4dd7cb2355d1beb3a29b7f95a6464a9104e18663ba60265fb928fbac194869145fc2629b2a3daf6555cc1746c7adf4a47613cee4b8eaf9ba1255b93d32a",
+      "2259ed3143a49339eeecb398fa144fbd2059d21d6576124062e7b9cea1c987a894ec01944494b5862bba66184ca84de9ef015afd879c2efe4faa782d19369739",
+      "696e15b8b41d8ca93948d13fac9c0b3a927ca99c70c600fa71d8e48524200297140b59535dcb1996c65f5637b8ed7b94cac516894cc0735de0ca06df95afd45c"
+    ],
+    "class_A": "a in B, L in L-family (L^2=I; A need not be an involution)",
+    "class_B": "A=tau_b o L o tau_b for b in B, so a=(L+I)b and A^2=I"
+  },
+  "selfcheck_L_squared_equals_I_on_samples": true,
+  "counts": {
+    "L_candidates": 8160,
+    "fixed_tests_q1": 32640,
+    "fixed_tests_qm1": 32640,
+    "coboundary_generated": 32640,
+    "coboundary_zero_a_skipped": 0,
+    "coboundary_tests_q1": 32640,
+    "coboundary_tests_qm1": 32640,
+    "unique_a_evaluated": 31879
+  },
+  "q1_centralizer": {
+    "fixed_x0_survivors": [],
+    "coboundary_x0_survivors": [],
+    "after_first_3_forward_orbit_relations": [],
+    "random_tests": []
+  },
+  "qm1_reverser": {
+    "fixed_x0_survivors": [],
+    "coboundary_x0_survivors": [],
+    "after_first_3_forward_orbit_relations": [],
+    "random_tests": []
+  },
+  "elapsed_seconds": 18.201
+}

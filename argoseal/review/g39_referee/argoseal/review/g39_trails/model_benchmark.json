@@ -1,0 +1,81 @@
+{
+ "schema": "g39-model-benchmark-v1",
+ "solver_available": false,
+ "solver_import_message": "ModuleNotFoundError(\"No module named 'ortools'\")",
+ "runtimes": {
+  "python": "3.12.14"
+ },
+ "blockage": "No z3/ortools/highspy in any Python runtime; pip install z3-solver from PyPI failed (connection closed), the lead's _g39_pydeps directory did not appear. Model is therefore delivered un-solved.",
+ "dry_run_stats": {
+  "raw_C20": {
+   "1": {
+    "additions_32bit": 16,
+    "bool_difference_vars": 2032,
+    "indicator_e_vars": 496,
+    "dfa_state_vars": 528,
+    "xor_equations": 512,
+    "table_constraints": 1008,
+    "objective_terms": 496,
+    "est_nvars_total": 2560,
+    "est_nconstraints": 1536
+   },
+   "2": {
+    "additions_32bit": 32,
+    "bool_difference_vars": 3552,
+    "indicator_e_vars": 992,
+    "dfa_state_vars": 1056,
+    "xor_equations": 1024,
+    "table_constraints": 2016,
+    "objective_terms": 992,
+    "est_nvars_total": 4608,
+    "est_nconstraints": 3072
+   },
+   "3": {
+    "additions_32bit": 48,
+    "bool_difference_vars": 5072,
+    "indicator_e_vars": 1488,
+    "dfa_state_vars": 1584,
+    "xor_equations": 1536,
+    "table_constraints": 3024,
+    "objective_terms": 1488,
+    "est_nvars_total": 6656,
+    "est_nconstraints": 4608
+   }
+  },
+  "boundary_C20^r_Lambda_C20^r": {
+   "1": {
+    "additions_32bit": 32,
+    "bool_difference_vars": 3552,
+    "indicator_e_vars": 992,
+    "dfa_state_vars": 1056,
+    "xor_equations": 1536,
+    "table_constraints": 2016,
+    "objective_terms": 992,
+    "est_nvars_total": 4608,
+    "est_nconstraints": 3584
+   },
+   "2": {
+    "additions_32bit": 64,
+    "bool_difference_vars": 6592,
+    "indicator_e_vars": 1984,
+    "dfa_state_vars": 2112,
+    "xor_equations": 2560,
+    "table_constraints": 4032,
+    "objective_terms": 1984,
+    "est_nvars_total": 8704,
+    "est_nconstraints": 6656
+   },
+   "3": {
+    "additions_32bit": 96,
+    "bool_difference_vars": 9632,
+    "indicator_e_vars": 2976,
+    "dfa_state_vars": 3168,
+    "xor_equations": 3584,
+    "table_constraints": 6048,
+    "objective_terms": 2976,
+    "est_nvars_total": 12800,
+    "est_nconstraints": 9728
+   }
+  }
+ }
+}

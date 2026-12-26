@@ -1,0 +1,13 @@
+command: python review/g39_envelope/xseed_envelope_toy.py
+python: 3.12.14
+status: BLOCKER / NOT A P0 FIX; toy/structure demonstration only; fake KEM; 32-byte final AEAD key
+verdict=BLOCKER_UNRESOLVED meets_P0_support_requirement=False
+blocker: Two independent X-Wing shared secrets give 512 bits of IKM, but the final XChaCha20-Poly1305 key is only 32 bytes. A public-ciphertext adversary can enumerate the final 256-bit key and obtain candidate X/K_in (|S_h| <= 2^256).
+crypto_self_tests: {"hchacha20_actual_hex": "82413b4227b27bfed30e42508a877d73a0f9e4d58a74a853c12ec41326d3ecdc", "hchacha20_libsodium_vector_exact": true, "rfc8439_aead_open_exact": true, "rfc8439_aead_seal_exact": true}
+roundtrip_n1_recipient0=True roundtrip_n2_recipient0=True roundtrip_n2_recipient1=True
+replay_accepted_stateless=True
+negative_cases_rejected: {"header_tag_bit_flip": true, "header_tag_truncated": true, "kem_ct_ak_bit_flip": true, "kem_ct_xseed_bit_flip": true, "magic_ARGSEAL3": true, "reserved0_nonzero": true, "reserved1_nonzero": true, "slot_count_tamper": true, "slot_public_nonce_bit_flip": true, "suite_5_downgrade": true, "trailing_byte": true, "version_3": true, "wrapped_ak_bit_flip": true, "wrapped_xseed_ciphertext_bit_flip": true, "wrong_recipient": true, "xseed_ct_swap_between_headers": true}
+sizes: {"formula_n2": 5008, "v3_n1": 1272, "v3_n2": 2480, "v4_n1": 2536, "v4_n2": 5008, "v4_overhead_vs_v3": 1264}
+all_functional_tests_pass=True
+results: C:\Users\Administrator\Documents\deepseek-harness\default-workspace\请假侠\argoseal\review\g39_envelope\xseed_envelope_toy_results.json
+elapsed_seconds=0.015

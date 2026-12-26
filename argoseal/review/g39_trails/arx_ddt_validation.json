@@ -1,0 +1,45 @@
+{
+ "schema": "g39-arx-ddt-validation-v1",
+ "exhaustive_w4": {
+  "triples": 4096,
+  "valid": 1372,
+  "dp_vs_bruteforce_mismatch": 0,
+  "dfa_validity_mismatch": 0,
+  "weight_formula_mismatch": 0
+ },
+ "random_w5_w6_vs_bruteforce": {
+  "triples": 40,
+  "mismatch": 0
+ },
+ "random_w32": {
+  "triples": 20000,
+  "nonzero_all_power_of_two_and_weight_matches_formula": true,
+  "weight_histogram_nonzero": {
+   "20": 1,
+   "21": 1,
+   "23": 5,
+   "24": 13,
+   "25": 13,
+   "26": 31,
+   "27": 24,
+   "28": 29,
+   "29": 15,
+   "30": 10,
+   "31": 1,
+   "zero": 19857
+  }
+ },
+ "special_cases": {
+  "weight(0,0,0)": 0,
+  "weight(2^31,2^31,0)": 0,
+  "xdp(0,0,0)": 1.0,
+  "xdp(2^31,2^31,0)": 1.0,
+  "weight(0,1,1)": 1,
+  "weight(0,1,0)": null
+ },
+ "references": {
+  "weight_formula": "xdp+(a,b,g)=2^{-sum_{j=0}^{w-2} [not(a_j=b_j=g_j)]} (valid triples only)",
+  "weight_formula_source": "Theorem 2 quoted in SAT-Based Automatic Searching for Differential and Linear Trails: Applying to CRAX, Chinese J. Electronics (web search snippet); independently re-derived and validated here by DP + brute force.",
+  "validity": "6-state DFA in VALID_DFA, derived from the carry-difference automaton; validated exhaustively w=4 and random w=5,6."
+ }
+}

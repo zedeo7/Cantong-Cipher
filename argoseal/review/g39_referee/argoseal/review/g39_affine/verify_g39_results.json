@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "script": "review/g39_affine/verify_g39.py",
+    "started_utc": "2026-12-26T15:11:09Z"
+  },
+  "recomputed_counts": {
+    "fixed_q1": 32640,
+    "fixed_qm1": 32640,
+    "cob_q1": 32640,
+    "cob_qm1": 32640,
+    "cob_zero_a": 0,
+    "L": 8160
+  },
+  "stored_counts": {
+    "L_candidates": 8160,
+    "fixed_tests_q1": 32640,
+    "fixed_tests_qm1": 32640,
+    "coboundary_generated": 32640,
+    "coboundary_zero_a_skipped": 0,
+    "coboundary_tests_q1": 32640,
+    "coboundary_tests_qm1": 32640,
+    "unique_a_evaluated": 31879
+  },
+  "recomputed_survivors": {
+    "fixed_q1": [],
+    "fixed_qm1": [],
+    "cob_q1": [],
+    "cob_qm1": []
+  },
+  "checks": {
+    "KAT_ok": true,
+    "L_count_8160": true,
+    "fixed_q1_32640": true,
+    "fixed_qm1_32640": true,
+    "cob_q1_32640": true,
+    "cob_qm1_32640": true,
+    "no_survivors": true,
+    "unique_a_count_matches": true
+  },
+  "pass": true,
+  "elapsed_seconds": 17.485
+}

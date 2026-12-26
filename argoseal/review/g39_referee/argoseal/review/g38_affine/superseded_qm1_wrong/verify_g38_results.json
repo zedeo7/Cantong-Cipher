@@ -1,0 +1,94 @@
+{
+  "selftest": {
+    "ok": true,
+    "count": 4,
+    "rows": [
+      {
+        "name": "zero",
+        "c20_ok": true,
+        "c20_inv_ok": true,
+        "c20c_ok": true,
+        "c20c_inv_ok": true,
+        "pt_ok": true,
+        "pt_inv_ok": true,
+        "lambda_of_c20c_ok": true
+      },
+      {
+        "name": "all_ff",
+        "c20_ok": true,
+        "c20_inv_ok": true,
+        "c20c_ok": true,
+        "c20c_inv_ok": true,
+        "pt_ok": true,
+        "pt_inv_ok": true,
+        "lambda_of_c20c_ok": true
+      },
+      {
+        "name": "ascending",
+        "c20_ok": true,
+        "c20_inv_ok": true,
+        "c20c_ok": true,
+        "c20c_inv_ok": true,
+        "pt_ok": true,
+        "pt_inv_ok": true,
+        "lambda_of_c20c_ok": true
+      },
+      {
+        "name": "a5",
+        "c20_ok": true,
+        "c20_inv_ok": true,
+        "c20c_ok": true,
+        "c20c_inv_ok": true,
+        "pt_ok": true,
+        "pt_inv_ok": true,
+        "lambda_of_c20c_ok": true
+      }
+    ],
+    "P_T0_hex": "696e15b8b41d8ca93948d13fac9c0b3a927ca99c70c600fa71d8e48524200297140b59535dcb1996c65f5637b8ed7b94cac516894cc0735de0ca06df95afd45c",
+    "C20c0_hex": "2259ed3143a49339eeecb398fa144fbd2059d21d6576124062e7b9cea1c987a894ec01944494b5862bba66184ca84de9ef015afd879c2efe4faa782d19369739"
+  },
+  "checks": {
+    "C20c_h2_orbit": {
+      "points": 515,
+      "edges_ok_h_squared": true,
+      "rank_fresh": 512,
+      "pass": true
+    },
+    "P_T_h2_orbit": {
+      "points": 518,
+      "edges_ok_h_squared": true,
+      "rank_fresh": 512,
+      "pass": true
+    },
+    "U_basis": {
+      "dimension": 12,
+      "rank": 12,
+      "n_nonzero": 4095,
+      "pass": true
+    },
+    "zero_translation_linear_reverser": {
+      "forward_rank": 512,
+      "forward_first_dependence": 512,
+      "inverse_rank": 512,
+      "inverse_first_dependence": 510,
+      "images_of_forward_basis_rank": 511,
+      "pass": true
+    },
+    "q1_shard_union": {
+      "count": 4095,
+      "exact_0_to_4094": true,
+      "pass": true
+    },
+    "qm1_shard_union": {
+      "count": 4095,
+      "exact_0_to_4094": true,
+      "pass": true
+    },
+    "recheck_condition_sample": {
+      "sample_size": 34,
+      "pass": true
+    }
+  },
+  "verdict": "PASS",
+  "elapsed_seconds": 10.275
+}

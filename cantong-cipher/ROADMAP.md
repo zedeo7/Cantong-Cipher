@@ -46,6 +46,8 @@
 
 **G3.9 研究计划（小步、可证伪、可落地）**：[CANTONG-X-G3.9-PLAN.md](design/CANTONG-X-G3.9-PLAN.md)。优先级为 EM 白化密钥熵修复方案 → 缩轮可校准 trail 基准 → 一次有界的仿射/非线性延伸 → 只有过 G4 才进入新 suite；每个工作包都有预算、交付物与停止条件。
 
+**G3.9 执行结果（2026-12-26）**：[CANTONG-X-G3.9-EXECUTION.md](design/CANTONG-X-G3.9-EXECUTION.md)。EM X-Seed 的 AK/X-Wing 封装被独立红队与总复核判为 BLOCKER，原“支持集到 2^512”结论已撤回；无 r≤3 trail 解；Λ 得到初等联合界（相邻层和≥5、总和≥25，边界 B_byte=20 仍为 imported），仿射对合 8,160 类全部阴性。G3.9 = PARTIAL/OPEN，G4 仍 NO-GO，T64-2 仍 EXPERIMENTAL / suite 5 / 默认关闭；本轮只落地报告/脚本/复核，不改生产。
+
 ## 2A. 高压缩工作流（2026-12-26 后续，独立于 G3）
 
 - **设计**：[CANTONG-7Z-DESIGN.md](design/CANTONG-7Z-DESIGN.md) 已梳理 7z 的 LZMA2 solid、BCJ/BCJ2、Delta、PPMd、BZip2、DEFLATE、zstd 的取舍；建议第一阶段只采用 **LZMA2 solid**（保留 raw/DEFLATE/zstd），BCJ x86/ARM64 只作为后续可选过滤器，PPMd/BZip2/Delta/BCJ2 不进入首版 v4；不采用 7z AES/容器。设计还给出独立 **CANTONG4/version4/suite6** 草案（加密 manifest、逻辑内容流、块级格式），**未冻结、未实现**。
