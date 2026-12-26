@@ -32,6 +32,7 @@ import (
 
 	"golang.org/x/text/cases"
 	"golang.org/x/text/encoding/simplifiedchinese"
+	"golang.org/x/text/transform"
 	"golang.org/x/text/unicode/norm"
 )
 
@@ -43,6 +44,15 @@ const (
 	lensDefaultMaxShowBytes = 8 << 20
 	lensMaxShowBytesLimit   = 1 << 30
 	lensLineTruncatedMarker = " …[line truncated]"
+	// lensMaxQueries bounds the number of search terms in one query-mode run.
+	// It bounds the matcher (trie nodes <= total query bytes + 1) without
+	// bounding archive content.
+	lensMaxQueries          = 256
+	lensMaxQueriesFileBytes = 1 << 20
+	// lensACDenseNodeLimit bounds the complete (failure-resolved) DFA table:
+	// nodes*256*4 bytes. Typical query files stay far below it; larger ones
+	// transparently use the sparse failure-link matcher instead.
+	lensACDenseNodeLimit = 16384
 )
 
 // lensDefaultExtensions is the exact default text-extension set. Matching is
@@ -62,6 +72,14 @@ type lensOptions struct {
 	query         string
 	regex         bool
 	caseSensitive bool
+	// queriesFile is the --queries-file input path. queriesGiven records that
+	// it was supplied: such a run uses the multi-query matcher, the
+	// "<query>\t" human prefix and the multi-query JSON schema, even when the
+	// file contains a single term.
+	queriesFile  string
+	queriesGiven bool
+	queries      []string
+	matcher      *lensMatcher
 
 	exts    map[string]bool
 	allText bool
@@ -78,6 +96,7 @@ type lensOptions struct {
 }
 
 type lensHit struct {
+	Query         string `json:"query,omitempty"` // set only in --queries-file runs
 	Path          string `json:"path"`
 	Line          int    `json:"line"`
 	Text          string `json:"text"`
@@ -109,6 +128,23 @@ type lensQueryJSON struct {
 	Archive       string    `json:"archive"`
 	Mode          string    `json:"mode"`
 	Query         string    `json:"query"`
+	Regex         bool      `json:"regex"`
+	CaseSensitive bool      `json:"case_sensitive"`
+	Encoding      string    `json:"encoding"`
+	FilesScanned  int       `json:"files_scanned"`
+	TextFiles     int       `json:"text_files"`
+	FilesMatched  int       `json:"files_matched"`
+	Hits          []lensHit `json:"hits"`
+	HitsTruncated bool      `json:"hits_truncated"`
+	Truncated     bool      `json:"truncated"`
+}
+
+// lensMultiQueryJSON is the --queries-file schema. Single-query runs without
+// --queries-file keep the historical lensQueryJSON shape and human output.
+type lensMultiQueryJSON struct {
+	Archive       string    `json:"archive"`
+	Mode          string    `json:"mode"`
+	Queries       []string  `json:"queries"`
 	Regex         bool      `json:"regex"`
 	CaseSensitive bool      `json:"case_sensitive"`
 	Encoding      string    `json:"encoding"`
@@ -191,7 +227,7 @@ func cmdLens(args []string, stdout, stderr io.Writer) error {
 func lensParseArgs(args []string, stdout io.Writer, reOut **regexp.Regexp, foldedOut *string) (*lensOptions, error) {
 	p, err := parseFlags(args, map[string]flagSpec{
 		"input": {}, "vault": {}, "passphrase-file": {},
-		"query": {}, "regex": {boolean: true}, "case-sensitive": {boolean: true},
+		"query": {}, "queries-file": {}, "regex": {boolean: true}, "case-sensitive": {boolean: true},
 		"list": {boolean: true}, "show": {}, "json": {boolean: true},
 		"extensions": {}, "ext": {}, "all-text": {boolean: true},
 		"encoding": {}, "max-hits": {}, "max-line-bytes": {},
@@ -216,10 +252,13 @@ func lensParseArgs(args []string, stdout io.Writer, reOut **regexp.Regexp, folde
 	passFile, passGiven := p.one("passphrase-file")
 
 	query, hasQuery := p.one("query")
+	queriesFile, hasQueriesFile := p.one("queries-file")
 	showRaw, hasShow := p.one("show")
 	list := p.bools["list"]
 	modes := 0
-	if hasQuery {
+	// --queries-file is an additional query-mode source. It may be combined
+	// with --query; either one alone selects query mode.
+	if hasQuery || hasQueriesFile {
 		modes++
 	}
 	if list {
@@ -229,7 +268,7 @@ func lensParseArgs(args []string, stdout io.Writer, reOut **regexp.Regexp, folde
 		modes++
 	}
 	if modes != 1 {
-		return nil, usageErr("lens 必须且只能选择一种模式：--query TEXT、--list 或 --show PATH")
+		return nil, usageErr("lens 必须且只能选择一种模式：--query TEXT/--queries-file FILE、--list 或 --show PATH")
 	}
 	mode := "query"
 	if list {
@@ -258,6 +297,7 @@ func lensParseArgs(args []string, stdout io.Writer, reOut **regexp.Regexp, folde
 		allText: p.bools["all-text"], encoding: "auto", json: p.bools["json"],
 		maxHits: lensDefaultMaxHits, maxLineBytes: lensDefaultMaxLineBytes,
 		maxShowBytes: lensDefaultMaxShowBytes, showRaw: showRaw,
+		queriesFile: queriesFile, queriesGiven: hasQueriesFile,
 	}
 
 	if s, ok := p.one("encoding"); ok {
@@ -316,7 +356,37 @@ func lensParseArgs(args []string, stdout io.Writer, reOut **regexp.Regexp, folde
 	}
 	opt.maxOutput = maxOutput
 
-	if opt.mode == "query" && opt.regex {
+	if opt.mode == "query" {
+		queries := make([]string, 0, 1+16)
+		if hasQuery {
+			queries = append(queries, query)
+		}
+		if hasQueriesFile {
+			fileQueries, qerr := lensLoadQueriesFile(queriesFile)
+			if qerr != nil {
+				return nil, qerr
+			}
+			queries = append(queries, fileQueries...)
+		}
+		if len(queries) > lensMaxQueries {
+			return nil, usageErr("一次最多 %d 个查询词（当前 %d 个）", lensMaxQueries, len(queries))
+		}
+		seen := make(map[string]bool, len(queries))
+		for i, q := range queries {
+			if q == "" {
+				return nil, usageErr("第 %d 个查询词为空", i+1)
+			}
+			if seen[q] {
+				return nil, usageErr("查询词重复（第 %d 个）: %q", i+1, q)
+			}
+			seen[q] = true
+		}
+		opt.queries = queries
+	}
+
+	// The single-query legacy path keeps its historical matcher, output and
+	// JSON schema. --queries-file always selects the multi-query engine.
+	if opt.mode == "query" && !opt.queriesGiven && opt.regex {
 		pattern := opt.query
 		if !opt.caseSensitive {
 			pattern = "(?i)" + pattern
@@ -327,8 +397,15 @@ func lensParseArgs(args []string, stdout io.Writer, reOut **regexp.Regexp, folde
 		}
 		*reOut = re
 	}
-	if opt.mode == "query" && !opt.regex && !opt.caseSensitive {
+	if opt.mode == "query" && !opt.queriesGiven && !opt.regex && !opt.caseSensitive {
 		*foldedOut = cases.Fold().String(opt.query)
+	}
+	if opt.mode == "query" && opt.queriesGiven {
+		m, merr := lensBuildMatcher(opt.queries, opt.regex, opt.caseSensitive)
+		if merr != nil {
+			return nil, merr
+		}
+		opt.matcher = m
 	}
 	if opt.mode == "show" {
 		opt.showTarget = lensNormalizeShowPath(opt.showRaw)
@@ -382,6 +459,405 @@ func lensParseExtensions(p *parsedArgs) (map[string]bool, error) {
 	return exts, nil
 }
 
+// lensLoadQueriesFile reads one UTF-8 or GB18030 query per line. Blank lines
+// (zero bytes after removing an optional trailing CR) are ignored; lines that
+// contain only spaces are valid queries. Each non-blank line is decoded on its
+// own: valid UTF-8 stays UTF-8, otherwise GB18030 is attempted (the same
+// per-line rule as --encoding auto). The file is bounded to 1 MiB and is only
+// ever an input: it is never treated as archive content or as a passphrase
+// file, and its text is not copied anywhere except the in-memory matcher.
+func lensLoadQueriesFile(file string) ([]string, error) {
+	if err := cantong.CheckRegularSource(file, "--queries-file"); err != nil {
+		return nil, err
+	}
+	f, err := os.Open(file)
+	if err != nil {
+		return nil, ioErr("无法打开 --queries-file")
+	}
+	defer f.Close()
+	data, err := io.ReadAll(io.LimitReader(f, lensMaxQueriesFileBytes+1))
+	if err != nil {
+		return nil, ioErr("无法读取 --queries-file")
+	}
+	if len(data) > lensMaxQueriesFileBytes {
+		return nil, usageErr("--queries-file 超过 %d 字节上限", lensMaxQueriesFileBytes)
+	}
+	if bytes.HasPrefix(data, []byte{0xEF, 0xBB, 0xBF}) {
+		data = data[3:]
+	}
+	var queries []string
+	rawLines := bytes.Split(data, []byte{'\n'})
+	for i, raw := range rawLines {
+		raw = bytes.TrimSuffix(raw, []byte{'\r'})
+		if len(raw) == 0 {
+			continue
+		}
+		if len(raw) > lensMaxQueriesFileBytes {
+			return nil, usageErr("--queries-file 第 %d 行过长", i+1)
+		}
+		var q string
+		if utf8.Valid(raw) {
+			q = string(raw)
+		} else {
+			decoded, ok := lensGB18030(raw)
+			if !ok {
+				return nil, usageErr("--queries-file 第 %d 行既不是合法 UTF-8 也不是合法 GB18030", i+1)
+			}
+			q = string(decoded)
+		}
+		if strings.IndexByte(q, 0) >= 0 {
+			return nil, usageErr("--queries-file 第 %d 行包含 NUL", i+1)
+		}
+		if len(queries) >= lensMaxQueries {
+			return nil, usageErr("一次最多 %d 个查询词", lensMaxQueries)
+		}
+		queries = append(queries, q)
+	}
+	if len(queries) == 0 {
+		return nil, usageErr("--queries-file 中没有非空查询词")
+	}
+	return queries, nil
+}
+
+// lensMatcher matches every query against one decoded line in a single pass.
+// Literal queries use one Aho–Corasick scan; regex queries are matched with
+// their own Go RE2 program (each query keeps single-query semantics exactly).
+type lensMatcher struct {
+	queries       []string
+	regex         bool
+	caseSensitive bool
+	fold          bool
+	regexps       []*regexp.Regexp
+	ac            *lensAC
+
+	// Per-run scratch, only used by the sequential archive scan.
+	ids    []int32
+	raw    []int32
+	seen   []int32
+	gen    int32
+	folder *lensFolder
+}
+
+func lensBuildMatcher(queries []string, regex, caseSensitive bool) (*lensMatcher, error) {
+	m := &lensMatcher{queries: queries, regex: regex, caseSensitive: caseSensitive, fold: !regex && !caseSensitive}
+	if regex {
+		m.regexps = make([]*regexp.Regexp, len(queries))
+		for i, q := range queries {
+			pattern := q
+			if !caseSensitive {
+				pattern = "(?i)" + pattern
+			}
+			re, cerr := regexp.Compile(pattern)
+			if cerr != nil {
+				return nil, usageErr("无效的查询正则表达式（第 %d 个）: %v", i+1, cerr)
+			}
+			m.regexps[i] = re
+		}
+		return m, nil
+	}
+	patterns := make([][]byte, len(queries))
+	for i, q := range queries {
+		if caseSensitive {
+			patterns[i] = []byte(q)
+		} else {
+			patterns[i] = []byte(cases.Fold().String(q))
+		}
+	}
+	m.ac = lensNewAC(patterns)
+	if m.fold {
+		m.folder = newLensFolder()
+	}
+	return m, nil
+}
+
+// lensFolder is a reusable Unicode case-folding transformer and output
+// buffer. It is only used sequentially by one scan and never holds plaintext
+// beyond the line currently being matched.
+type lensFolder struct {
+	caser cases.Caser
+	buf   []byte
+}
+
+func newLensFolder() *lensFolder { return &lensFolder{caser: cases.Fold()} }
+
+func (f *lensFolder) fold(src []byte) []byte {
+	if cap(f.buf) < len(src)*3+16 {
+		f.buf = make([]byte, len(src)*3+16)
+	}
+	for {
+		dst := f.buf
+		f.caser.Reset()
+		nDst, _, err := f.caser.Transform(dst, src, true)
+		if err == transform.ErrShortDst {
+			f.buf = make([]byte, len(f.buf)*2)
+			continue
+		}
+		if err != nil {
+			// Defensive only: folding valid UTF-8 does not fail. Fall back to
+			// the allocating helper rather than silently skipping a match.
+			f.buf = cases.Fold().Bytes(src)
+			return f.buf
+		}
+		return dst[:nDst]
+	}
+}
+
+// match returns the ids of all queries matching view, ascending by query
+// order and without duplicates. The returned slice is scratch owned by m.
+func (m *lensMatcher) match(view []byte) []int32 {
+	ids := m.ids[:0]
+	if m.regex {
+		for i, re := range m.regexps {
+			if re.Match(view) {
+				ids = append(ids, int32(i))
+			}
+		}
+		m.ids = ids
+		return ids
+	}
+	if len(m.seen) != len(m.queries) {
+		m.seen = make([]int32, len(m.queries))
+	}
+	m.gen++
+	if m.gen == 0 {
+		for i := range m.seen {
+			m.seen[i] = 0
+		}
+		m.gen = 1
+	}
+	raw := m.raw[:0]
+	if m.fold {
+		// ASCII input folds byte-for-byte (A-Z -> a-z); only lines containing
+		// any non-ASCII byte need the Unicode case-folding transformer, which
+		// can map a non-ASCII rune (e.g. U+212A KELVIN SIGN) to ASCII "k".
+		if lensIsASCII(view) {
+			raw = m.ac.matchFoldASCII(view, raw)
+		} else {
+			raw = m.ac.match(m.folder.fold(view), raw)
+		}
+	} else {
+		raw = m.ac.match(view, raw)
+	}
+	m.raw = raw
+	for _, id := range raw {
+		if m.seen[id] != m.gen {
+			m.seen[id] = m.gen
+			ids = append(ids, id)
+		}
+	}
+	// Insertion sort: the matched-id list is usually tiny (query order is the
+	// required output order) and this avoids sort.Slice's reflection alloc.
+	for i := 1; i < len(ids); i++ {
+		for j := i; j > 0 && ids[j] < ids[j-1]; j-- {
+			ids[j], ids[j-1] = ids[j-1], ids[j]
+		}
+	}
+	m.ids = ids
+	return ids
+}
+
+// lensAC is a byte-level Aho–Corasick automaton. Its trie and failure links
+// are always built with sparse transition maps (nodes <= total query bytes+1);
+// when the node count is small enough it additionally materialises a complete
+// failure-resolved DFA table for one-array-lookup-per-byte matching. Dictionary
+// links enumerate outputs on failure chains without copying suffix output
+// lists into every node.
+type lensAC struct {
+	next  []map[byte]int32
+	fail  []int32
+	dict  []int32
+	out   [][]int32
+	dense []int32 // nodes*256 goto table; nil when the trie is too large
+}
+
+func lensNewAC(patterns [][]byte) *lensAC {
+	a := &lensAC{
+		next: []map[byte]int32{nil},
+		fail: []int32{0},
+		dict: []int32{0},
+		out:  [][]int32{nil},
+	}
+	for id, p := range patterns {
+		state := int32(0)
+		for _, b := range p {
+			nx := a.next[state][b]
+			if nx == 0 {
+				nx = int32(len(a.next))
+				if a.next[state] == nil {
+					a.next[state] = make(map[byte]int32)
+				}
+				a.next[state][b] = nx
+				a.next = append(a.next, nil)
+				a.fail = append(a.fail, 0)
+				a.dict = append(a.dict, 0)
+				a.out = append(a.out, nil)
+			}
+			state = nx
+		}
+		a.out[state] = append(a.out[state], int32(id))
+	}
+	queue := make([]int32, 0, len(a.next))
+	for _, nx := range a.next[0] {
+		queue = append(queue, nx)
+	}
+	for head := 0; head < len(queue); head++ {
+		s := queue[head]
+		for b, u := range a.next[s] {
+			f := a.fail[s]
+			for f != 0 && a.next[f][b] == 0 {
+				f = a.fail[f]
+			}
+			if t := a.next[f][b]; t != 0 {
+				a.fail[u] = t
+			}
+			fd := a.fail[u]
+			if len(a.out[fd]) > 0 {
+				a.dict[u] = fd
+			} else {
+				a.dict[u] = a.dict[fd]
+			}
+			queue = append(queue, u)
+		}
+	}
+	if len(a.next) <= lensACDenseNodeLimit {
+		dense := make([]int32, len(a.next)*256)
+		for b, nx := range a.next[0] {
+			dense[int(b)] = nx
+		}
+		// queue is in BFS order, so fail[s] (strictly shallower) already has
+		// its complete row when s is processed.
+		for _, s := range queue {
+			base := int(s) << 8
+			fbase := int(a.fail[s]) << 8
+			for b := 0; b < 256; b++ {
+				if nx := a.next[s][byte(b)]; nx != 0 {
+					dense[base+b] = nx
+				} else {
+					dense[base+b] = dense[fbase+b]
+				}
+			}
+		}
+		a.dense = dense
+	}
+	return a
+}
+
+func (a *lensAC) match(text []byte, ids []int32) []int32 {
+	if a.dense != nil {
+		return a.matchDense(text, false, ids)
+	}
+	state := int32(0)
+	for _, b := range text {
+		for state != 0 && a.next[state][b] == 0 {
+			state = a.fail[state]
+		}
+		if nx := a.next[state][b]; nx != 0 {
+			state = nx
+		}
+		for u := state; u != 0; u = a.dict[u] {
+			ids = append(ids, a.out[u]...)
+		}
+	}
+	return ids
+}
+
+// matchFoldASCII is match for an all-ASCII line against patterns that were
+// ASCII-case-folded at build time. It never allocates a folded copy.
+func (a *lensAC) matchFoldASCII(text []byte, ids []int32) []int32 {
+	if a.dense != nil {
+		return a.matchDense(text, true, ids)
+	}
+	state := int32(0)
+	for _, raw := range text {
+		b := raw
+		if b >= 'A' && b <= 'Z' {
+			b += 'a' - 'A'
+		}
+		for state != 0 && a.next[state][b] == 0 {
+			state = a.fail[state]
+		}
+		if nx := a.next[state][b]; nx != 0 {
+			state = nx
+		}
+		for u := state; u != 0; u = a.dict[u] {
+			ids = append(ids, a.out[u]...)
+		}
+	}
+	return ids
+}
+
+// matchDense walks the complete goto table: no failure-link loop is needed.
+// foldASCII applies the ASCII-only case fold to each input byte on the fly.
+func (a *lensAC) matchDense(text []byte, foldASCII bool, ids []int32) []int32 {
+	state := int32(0)
+	for _, raw := range text {
+		b := raw
+		if foldASCII && b >= 'A' && b <= 'Z' {
+			b += 'a' - 'A'
+		}
+		state = a.dense[int(state)<<8|int(b)]
+		for u := state; u != 0; u = a.dict[u] {
+			ids = append(ids, a.out[u]...)
+		}
+	}
+	return ids
+}
+
+func lensIsASCII(b []byte) bool {
+	for _, c := range b {
+		if c >= 0x80 {
+			return false
+		}
+	}
+	return true
+}
+
+func lensIsASCIIString(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= 0x80 {
+			return false
+		}
+	}
+	return true
+}
+
+// lensASCIIContainsFold reports whether ASCII haystack contains the already
+// ASCII-case-folded (lowercase) needle, comparing byte by byte.
+func lensASCIIContainsFold(haystack []byte, needle string) bool {
+	n := len(needle)
+	if n == 0 {
+		return true
+	}
+	if n > len(haystack) {
+		return false
+	}
+	first := needle[0]
+	last := len(haystack) - n
+	for i := 0; i <= last; i++ {
+		c := haystack[i]
+		if c >= 'A' && c <= 'Z' {
+			c += 'a' - 'A'
+		}
+		if c != first {
+			continue
+		}
+		j := 1
+		for ; j < n; j++ {
+			c = haystack[i+j]
+			if c >= 'A' && c <= 'Z' {
+				c += 'a' - 'A'
+			}
+			if c != needle[j] {
+				break
+			}
+		}
+		if j == n {
+			return true
+		}
+	}
+	return false
+}
+
 // lensNormalizeShowPath turns a user-supplied member selector into the archive
 // namespace spelling. It is never passed to os.Open or any filesystem call.
 func lensNormalizeShowPath(s string) string {
@@ -398,13 +874,46 @@ func lensIsTextCandidate(name string, opt *lensOptions) bool {
 }
 
 func lensLineMatches(text string, opt *lensOptions, re *regexp.Regexp, foldedQuery string) bool {
+	return lensLineMatchesBytes([]byte(text), opt, re, foldedQuery)
+}
+
+// lensLineMatchesBytes is the single-query matcher on decoded (CR-stripped)
+// line bytes. Its semantics are unchanged from the original implementation:
+//
+//	regex          -> re.Match on the UTF-8 line
+//	case-sensitive -> literal byte substring
+//	default        -> Unicode case folding of the whole line, then substring
+//
+// Two allocating-free shortcuts are taken where they are provably equivalent:
+// an all-ASCII line folds byte-for-byte (A-Z -> a-z), and if the folded query
+// itself is not ASCII an all-ASCII line cannot contain it because every ASCII
+// rune folds to ASCII. Lines with any non-ASCII byte still use the exact
+// Unicode folding transformer, so e.g. U+212A KELVIN SIGN matching "k" is
+// preserved.
+func lensLineMatchesBytes(view []byte, opt *lensOptions, re *regexp.Regexp, foldedQuery string) bool {
+	return lensLineMatchesBytesInto(view, opt, re, foldedQuery, nil)
+}
+
+// lensLineMatchesBytesInto is lensLineMatchesBytes with a reusable folding
+// buffer (fold != nil). The archive scan passes one so non-ASCII lines do not
+// allocate a folded copy per line.
+func lensLineMatchesBytesInto(view []byte, opt *lensOptions, re *regexp.Regexp, foldedQuery string, fold *lensFolder) bool {
 	if opt.regex {
-		return re.MatchString(text)
+		return re.Match(view)
 	}
 	if opt.caseSensitive {
-		return strings.Contains(text, opt.query)
+		return bytes.Contains(view, []byte(opt.query))
 	}
-	return strings.Contains(cases.Fold().String(text), foldedQuery)
+	if lensIsASCII(view) {
+		if !lensIsASCIIString(foldedQuery) {
+			return false
+		}
+		return lensASCIIContainsFold(view, foldedQuery)
+	}
+	if fold != nil {
+		return bytes.Contains(fold.fold(view), []byte(foldedQuery))
+	}
+	return bytes.Contains(cases.Fold().Bytes(view), []byte(foldedQuery))
 }
 
 func lensDecodeArchive(src io.Reader, vault *argoseal.Vault, opt *lensOptions, re *regexp.Regexp, foldedQuery string) (*lensResult, error) {
@@ -479,6 +988,12 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 	tr := tar.NewReader(stream)
 	tracker := cantong.NewLensNameTracker()
 	res := &lensResult{hits: []lensHit{}, files: []lensListed{}}
+	// One reusable case-folding buffer for the legacy single-query path; the
+	// multi-query matcher owns its own. Neither ever outlives this scan.
+	var singleFolder *lensFolder
+	if opt.mode == "query" && !opt.queriesGiven && !opt.regex && !opt.caseSensitive {
+		singleFolder = newLensFolder()
+	}
 	var entries uint64
 
 	for {
@@ -562,13 +1077,47 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 			}
 			// Hits are single physical lines: remove CR (CRLF's trailing CR
 			// is already gone; any remaining CR is not shown as a separator).
-			text := string(bytes.ReplaceAll(ln.Text, []byte("\r"), nil))
-			if !lensLineMatches(text, opt, re, foldedQuery) {
+			// The decoded line buffer is reused by the scanner, so keep it only
+			// as a byte view while matching and copy to a string only when a
+			// hit is actually retained.
+			view := ln.Text
+			if bytes.IndexByte(view, '\r') >= 0 {
+				view = bytes.ReplaceAll(view, []byte("\r"), nil)
+			}
+			if opt.queriesGiven {
+				ids := opt.matcher.match(view)
+				if len(ids) == 0 {
+					return nil
+				}
+				fileMatched = true
+				text, haveText := "", false
+				for _, id := range ids {
+					if opt.maxHits == 0 || len(res.hits) < opt.maxHits {
+						if !haveText {
+							text = string(view)
+							haveText = true
+						}
+						res.hits = append(res.hits, lensHit{
+							Query: opt.queries[id], Path: name, Line: ln.Number,
+							Text: text, LineTruncated: ln.Truncated,
+						})
+						if ln.Truncated {
+							res.anyLineTruncate = true
+						}
+					} else {
+						// The total --max-hits cap is reached; keep scanning
+						// and authenticating, only stop retaining output.
+						res.hitsTruncated = true
+					}
+				}
+				return nil
+			}
+			if !lensLineMatchesBytesInto(view, opt, re, foldedQuery, singleFolder) {
 				return nil
 			}
 			fileMatched = true
 			if opt.maxHits == 0 || len(res.hits) < opt.maxHits {
-				res.hits = append(res.hits, lensHit{Path: name, Line: ln.Number, Text: text, LineTruncated: ln.Truncated})
+				res.hits = append(res.hits, lensHit{Path: name, Line: ln.Number, Text: string(view), LineTruncated: ln.Truncated})
 				if ln.Truncated {
 					res.anyLineTruncate = true
 				}
@@ -667,9 +1216,13 @@ func lensScanLines(rd io.Reader, size int64, enc string, maxLine int, fn func(le
 	// Three extra bytes let a UTF-8 BOM fit even when maxLine is tiny; the
 	// BOM is stripped before the final maxLine truncation is applied.
 	scanLimit := maxLine + 3
+	// One reusable line buffer per member: it only ever holds the retained
+	// prefix (maxLine+4 bytes at most), and is overwritten on the next line,
+	// so callbacks must not keep references to lensLine.Text.
+	lineBuf := make([]byte, 0, 512)
 
 	for {
-		raw, truncated, term, rerr := lensReadLine(br, scanLimit)
+		raw, truncated, term, rerr := lensReadLineInto(br, scanLimit, &lineBuf)
 		if rerr == io.EOF {
 			if cr.n != size {
 				return false, formatErr("tar 条目数据短于其声明大小")
@@ -725,10 +1278,18 @@ func lensScanLines(rd io.Reader, size int64, enc string, maxLine int, fn func(le
 // limit bytes are kept and truncated is true. CR is treated as part of CRLF
 // only when the line actually ends with LF (and was not truncated).
 func lensReadLine(br *bufio.Reader, limit int) ([]byte, bool, lensLineTerm, error) {
+	var scratch []byte
+	return lensReadLineInto(br, limit, &scratch)
+}
+
+// lensReadLineInto is lensReadLine with a caller-owned reusable buffer. The
+// returned slice aliases *scratch and is invalidated by the next call.
+func lensReadLineInto(br *bufio.Reader, limit int, scratch *[]byte) ([]byte, bool, lensLineTerm, error) {
 	var term lensLineTerm
 	keep := limit + 1
-	buf := make([]byte, 0, 512)
+	buf := (*scratch)[:0]
 	extra := false
+	save := func() { *scratch = buf }
 	for {
 		frag, rerr := br.ReadSlice('\n')
 		content := frag
@@ -765,6 +1326,7 @@ func lensReadLine(br *bufio.Reader, limit int) ([]byte, bool, lensLineTerm, erro
 		}
 		if errors.Is(rerr, io.EOF) {
 			if len(buf) == 0 && !extra {
+				*scratch = buf
 				return nil, false, term, io.EOF
 			}
 			break
@@ -772,6 +1334,7 @@ func lensReadLine(br *bufio.Reader, limit int) ([]byte, bool, lensLineTerm, erro
 		return nil, false, term, rerr
 	}
 	if extra {
+		save()
 		return buf[:limit], true, term, nil
 	}
 	if term.lf && len(buf) > 0 && buf[len(buf)-1] == '\r' {
@@ -779,8 +1342,10 @@ func lensReadLine(br *bufio.Reader, limit int) ([]byte, bool, lensLineTerm, erro
 		term.crlf = true
 	}
 	if len(buf) > limit {
+		save()
 		return buf[:limit], true, term, nil
 	}
+	save()
 	return buf, false, term, nil
 }
 
@@ -849,12 +1414,22 @@ func lensWriteOutput(stdout, stderr io.Writer, opt *lensOptions, res *lensResult
 			if hits == nil {
 				hits = []lensHit{}
 			}
-			v = lensQueryJSON{
-				Archive: opt.archive, Mode: "query", Query: opt.query, Regex: opt.regex,
-				CaseSensitive: opt.caseSensitive, Encoding: opt.encoding,
-				FilesScanned: res.filesScanned, TextFiles: res.textFiles, FilesMatched: res.filesMatched,
-				Hits: hits, HitsTruncated: res.hitsTruncated,
-				Truncated: res.hitsTruncated || res.anyLineTruncate,
+			if opt.queriesGiven {
+				v = lensMultiQueryJSON{
+					Archive: opt.archive, Mode: "query", Queries: opt.queries, Regex: opt.regex,
+					CaseSensitive: opt.caseSensitive, Encoding: opt.encoding,
+					FilesScanned: res.filesScanned, TextFiles: res.textFiles, FilesMatched: res.filesMatched,
+					Hits: hits, HitsTruncated: res.hitsTruncated,
+					Truncated: res.hitsTruncated || res.anyLineTruncate,
+				}
+			} else {
+				v = lensQueryJSON{
+					Archive: opt.archive, Mode: "query", Query: opt.query, Regex: opt.regex,
+					CaseSensitive: opt.caseSensitive, Encoding: opt.encoding,
+					FilesScanned: res.filesScanned, TextFiles: res.textFiles, FilesMatched: res.filesMatched,
+					Hits: hits, HitsTruncated: res.hitsTruncated,
+					Truncated: res.hitsTruncated || res.anyLineTruncate,
+				}
 			}
 		case "list":
 			files := res.files
@@ -880,6 +1455,11 @@ func lensWriteOutput(stdout, stderr io.Writer, opt *lensOptions, res *lensResult
 		switch opt.mode {
 		case "query":
 			for _, h := range res.hits {
+				if opt.queriesGiven {
+					// Multi-query human output names the query explicitly.
+					buf.WriteString(h.Query)
+					buf.WriteByte('\t')
+				}
 				buf.WriteString(h.Path)
 				buf.WriteByte(':')
 				buf.WriteString(strconv.Itoa(h.Line))

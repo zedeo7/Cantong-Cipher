@@ -30,6 +30,51 @@
       'tab.extract': '打开与解压',
       'tab.bridge': 'WinRAR 便携导出',
       'tab.key': 'Bridge Key / 兼容口令',
+      'tab.lens': '文献检索',
+      'lens.heading': '文献检索（Literature Lens）',
+      'lens.lead': '通过 Vault 在本机内存中读取原生 .ctar 内的文本，可全文检索、列出文本文件或读取单个文本；不需要解压，也不会把成员或结果写入磁盘。每次执行都会验证并扫描整个归档。',
+      'lens.archive.label': '.ctar 归档文件',
+      'lens.archive.placeholder': '原生 .ctar 归档的完整路径',
+      'lens.archive.help': '仅接受原生 .ctar（A2-S）；不读取 zip / 7z / rar 等其他格式。',
+      'lens.vault.label': 'Vault 文件',
+      'lens.vault.placeholder': 'Vault 文件的完整路径',
+      'lens.vault.help': '用于在内存中解封归档的 Vault；必须与 .ctar 配套。',
+      'lens.passphrase.label': 'Vault 口令文件',
+      'lens.passphrase.placeholder': 'Vault 口令文件的完整路径',
+      'lens.passphrase.help': '填写口令文件的路径，不是口令本身；此图形界面不会在终端提示口令。',
+      'lens.mode.label': '模式',
+      'lens.mode.search': '全文检索',
+      'lens.mode.list': '列出文本文件',
+      'lens.mode.show': '读取文本文件',
+      'lens.mode.help': '切换模式只启用对应字段，已输入的内容和已有结果都会保留。',
+      'lens.query.label': '查询文本',
+      'lens.query.placeholder': '要检索的文字',
+      'lens.query.help': '按原文传入；默认 Unicode 大小写不敏感。勾选“正则表达式”后按 Go RE2 语法解释。',
+      'lens.regex': '正则表达式',
+      'lens.case': '区分大小写',
+      'lens.maxhits.label': '最大命中数',
+      'lens.maxhits.placeholder': '默认 1000',
+      'lens.maxhits.help': '0–1,000,000 的整数；0 表示不限制，留空使用命令行默认 1000。命中数上限不限制底层扫描与内存占用。',
+      'lens.path.label': '文本路径（归档内）',
+      'lens.path.placeholder': '例如 docs/notes.txt',
+      'lens.path.help': '归档内的文本成员路径，不是本机文件路径；目标必须是 Lens 认可的文本文件，否则报错。',
+      'lens.note': '安全提示：文本只能通过 Vault 在内存中解密和读取，不落盘；每次执行都会读取并验证整个归档，命中或原文只有在完整校验通过后才会返回。浏览器版未暴露扩展名、编码、行上限、JSON 等高级选项，使用 Lens 默认文本扩展名。',
+      'lens.run.search': '检索',
+      'lens.run.list': '列出文本',
+      'lens.run.show': '读取文本',
+      'lens.result.title': '结果（只读）',
+      'lens.result.label': '检索结果（只读）',
+      'lens.result.note': '只显示成功输出或失败信息与退出码。最多保留 4 MiB stdout 和 1 MiB stderr，超出会截断并提示。结果只存在于本页内存，不会自动写入文件或 localStorage（语言偏好除外）。',
+      'lens.empty': '（没有输出）',
+      'lens.truncated': '结果超过浏览器版上限：只保留了 stdout 的前 4 MiB 和 stderr 的前 1 MiB；底层检索仍会形成完整结果，可能占用更多内存。',
+      'lens.field.mode': '请求包含当前动作或模式不接受的字段。',
+      'lens.archive.required': '请填写 .ctar 归档文件的路径。',
+      'lens.archive.ext': 'Lens 只接受 .ctar 归档文件（路径必须以 .ctar 结尾）。',
+      'lens.vault.required': '请填写 Vault 文件的路径。',
+      'lens.query.required': '请填写要检索的查询文本。',
+      'lens.path.required': '请填写归档内的文本路径。',
+      'lens.maxhits': '最大命中数必须是 0–1,000,000 的整数（0 表示不限制，留空使用默认 1000）。',
+      'lens.mode': '无效的检索模式。',
       'create.heading': '创建安全归档',
       'create.lead': '把文件夹打包为原生 .ctar。可添加多个收件人的公钥文件；输出不会被覆盖。',
       'create.input.label': '源文件夹',
@@ -182,6 +227,51 @@
       'tab.extract': 'Open & extract',
       'tab.bridge': 'WinRAR bridge',
       'tab.key': 'Bridge Key',
+      'tab.lens': 'Literature Lens',
+      'lens.heading': 'Literature Lens',
+      'lens.lead': 'Read text inside a native .ctar through your Vault, in memory: search full text, list text files or read one text file. Nothing is extracted or written to disk. Every run verifies and scans the whole archive.',
+      'lens.archive.label': '.ctar archive',
+      'lens.archive.placeholder': 'Full path to the native .ctar archive',
+      'lens.archive.help': 'Only native .ctar (A2-S) archives are accepted; zip / 7z / rar and other formats are not read.',
+      'lens.vault.label': 'Vault file',
+      'lens.vault.placeholder': 'Full path to the Vault file',
+      'lens.vault.help': 'The Vault used to open the archive in memory; it must match the .ctar.',
+      'lens.passphrase.label': 'Vault passphrase file',
+      'lens.passphrase.placeholder': 'Full path to the Vault passphrase file',
+      'lens.passphrase.help': 'The path to the passphrase file, not the passphrase itself. This GUI never prompts for a passphrase in the terminal.',
+      'lens.mode.label': 'Mode',
+      'lens.mode.search': 'Full-text search',
+      'lens.mode.list': 'List text files',
+      'lens.mode.show': 'Read a text file',
+      'lens.mode.help': 'Switching modes only enables the matching fields; entered values and the existing result are kept.',
+      'lens.query.label': 'Query text',
+      'lens.query.placeholder': 'Text to search for',
+      'lens.query.help': 'Passed through as entered; case-insensitive by default. With “Regex” selected it is interpreted as a Go RE2 regular expression.',
+      'lens.regex': 'Regex',
+      'lens.case': 'Case-sensitive',
+      'lens.maxhits.label': 'Maximum hits',
+      'lens.maxhits.placeholder': 'Default 1000',
+      'lens.maxhits.help': 'An integer from 0 to 1,000,000; 0 means unlimited and an empty value uses the CLI default of 1000. The hit limit does not bound the scan or memory use.',
+      'lens.path.label': 'Text path (inside the archive)',
+      'lens.path.placeholder': 'e.g. docs/notes.txt',
+      'lens.path.help': 'A text member path inside the archive, not a host file path. The target must be a text file recognized by Lens, or the run fails.',
+      'lens.note': 'Security note: text is decrypted and read in memory through the Vault and is never written to disk. Every run reads and verifies the whole archive; hits or text are returned only after full verification succeeds. The browser edition does not expose the advanced options for extensions, encoding, line limits or JSON; it uses the Lens default text extensions.',
+      'lens.run.search': 'Search',
+      'lens.run.list': 'List text',
+      'lens.run.show': 'Read text',
+      'lens.result.title': 'Result (read-only)',
+      'lens.result.label': 'Lens result (read-only)',
+      'lens.result.note': 'Shows successful output or the failure message and exit code. At most 4 MiB of stdout and 1 MiB of stderr are retained; anything beyond that is truncated with a notice. The result exists only in this page’s memory and is never saved automatically; the language preference is the only browser-side preference kept.',
+      'lens.empty': '(no output)',
+      'lens.truncated': 'Result exceeded the browser-edition limits: only the first 4 MiB of stdout and the first 1 MiB of stderr were kept. The underlying run still builds the full result in memory and may use more memory.',
+      'lens.field.mode': 'The request contains a field that is not accepted for this action or mode.',
+      'lens.archive.required': 'Enter the path to the .ctar archive.',
+      'lens.archive.ext': 'Lens accepts only .ctar archives (the path must end in .ctar).',
+      'lens.vault.required': 'Enter the path to the Vault file.',
+      'lens.query.required': 'Enter the query text to search for.',
+      'lens.path.required': 'Enter the text path inside the archive.',
+      'lens.maxhits': 'Maximum hits must be an integer from 0 to 1,000,000 (0 means unlimited; empty uses the default of 1000).',
+      'lens.mode': 'Invalid Lens mode.',
       'create.heading': 'Create a secure archive',
       'create.lead': 'Pack a folder into a native .ctar archive. You can add recipient public-key files for several people; existing outputs are never overwritten.',
       'create.input.label': 'Source folder',
@@ -322,8 +412,8 @@
     }
   };
 
-  var PANELS = ['create', 'extract', 'bridge', 'key'];
-  var TABS = ['create', 'extract', 'bridge', 'key'];
+  var PANELS = ['create', 'extract', 'bridge', 'key', 'lens'];
+  var TABS = ['create', 'extract', 'bridge', 'key', 'lens'];
 
   var state = {
     token: null,
@@ -338,7 +428,7 @@
     pendingUnlockOp: 'verify',
     revealedKey: null,
     copyStatus: null,
-    statuses: { create: null, extract: null, bridge: null, key: null },
+    statuses: { create: null, extract: null, bridge: null, key: null, lens: null },
     bootKey: null,
     browse: null
   };
@@ -412,6 +502,7 @@
     nodes = document.querySelectorAll('.lang-btn');
     for (i = 0; i < nodes.length; i++) nodes[i].setAttribute('aria-pressed', nodes[i].getAttribute('data-lang') === state.lang ? 'true' : 'false');
     syncBridgeKindUI(false);
+    syncLensModeUI();
     renderAllStatuses();
     renderCopyStatus();
     if (state.bootKey) $('boot-message').textContent = t(state.bootKey);
@@ -448,7 +539,7 @@
     box.appendChild(p);
   }
 
-  function renderStatus(name) {
+  function renderStatusBox(name) {
     var box = document.querySelector('[data-status="' + name + '"]');
     if (!box) return;
     var st = state.statuses[name];
@@ -492,7 +583,9 @@
     box.classList.add('is-success');
     box.appendChild(elem('div', 'status-title', t('status.success') + ' · ' + t('status.exitCode') + ' 0'));
     var data = st.data || {};
-    if (st.action === 'pack' && data.out) {
+    if (st.action === 'lens') {
+      // The full Lens result is rendered in the dedicated read-only area.
+    } else if (st.action === 'pack' && data.out) {
       addResultLine(box, t('result.pack'), data.out);
     } else if (st.action === 'extract' && data.out) {
       addResultLine(box, t('result.extract'), data.out);
@@ -506,13 +599,59 @@
     } else if (st.action === 'unlock-cleared') {
       box.appendChild(elem('p', 'status-line', t('result.keyCleared')));
     }
-    if (data.output) {
+    if (data.output && st.action !== 'lens') {
       var details = elem('details', 'details');
       if (st.action === 'unlock' && !data.revealed) details.open = true;
       details.appendChild(elem('summary', '', t('result.details')));
       details.appendChild(elem('pre', '', data.output));
       box.appendChild(details);
     }
+  }
+
+  function renderStatus(name) {
+    renderStatusBox(name);
+    if (name === 'lens') renderLensResult();
+  }
+
+  // The Lens result area is read-only. On success it shows the captured
+  // stdout (plus any Lens stderr hint). On failure it shows a localized title
+  // with the exit code, the server/diagnostic message and the exit-code
+  // description. It is rebuilt from state so a language switch retranslates
+  // the title/notice without losing the result.
+  function renderLensResult() {
+    var area = $('lens-result');
+    if (!area) return;
+    var st = state.statuses.lens;
+    var text = '';
+    if (st && st.kind === 'success' && st.action === 'lens') {
+      var data = st.data || {};
+      if (typeof data.output === 'string') text = data.output;
+      if (text === '') text = t('lens.empty');
+      if (data.output_truncated) text += '\n\n' + t('lens.truncated');
+    } else if (st && st.kind === 'error') {
+      var lines = [];
+      var title = t('status.failed');
+      if (typeof st.code === 'number') title += ' · ' + t('status.exitCode') + ' ' + st.code;
+      lines.push(title);
+      var detail = '';
+      if (st.errorKey && hasKey(st.errorKey)) {
+        detail = t(st.errorKey);
+      } else if (st.message) {
+        detail = st.message;
+      } else if (typeof st.code === 'number') {
+        detail = exitDescription(st.code) || t('status.badResponse');
+      } else {
+        detail = t('status.badResponse');
+      }
+      if (detail) lines.push(detail);
+      if (!st.errorKey && st.message && typeof st.code === 'number') {
+        var desc = exitDescription(st.code);
+        if (desc) lines.push(desc);
+      }
+      if (typeof st.output === 'string' && st.output) lines.push('', st.output);
+      text = lines.join('\n');
+    }
+    area.value = text;
   }
 
   function renderAllStatuses() {
@@ -703,6 +842,35 @@
     if (clearPath && input) input.value = '';
   }
 
+  function currentLensMode() {
+    var sel = $('lens-mode');
+    var v = sel ? sel.value : 'search';
+    if (v !== 'list' && v !== 'show') v = 'search';
+    return v;
+  }
+
+  // Enables only the fields used by the selected Lens mode. Common fields
+  // (archive, Vault, passphrase file, mode) and the clear button stay enabled.
+  // While an operation is running, disabled state is owned by setBusy's
+  // snapshot and this function leaves every control alone.
+  function syncLensModeUI() {
+    var mode = currentLensMode();
+    var groups = document.querySelectorAll('[data-lens-field]');
+    for (var i = 0; i < groups.length; i++) {
+      var on = groups[i].getAttribute('data-lens-field') === mode;
+      var controls = groups[i].querySelectorAll('input, select, textarea');
+      for (var j = 0; j < controls.length; j++) {
+        if (!state.busyForm) controls[j].disabled = !on;
+      }
+    }
+    var label = document.querySelector('#lens-form .btn-label');
+    if (label) {
+      var key = 'lens.run.' + mode;
+      label.setAttribute('data-i18n', key);
+      label.textContent = t(key);
+    }
+  }
+
   function setBusy(form, btn, on) {
     if (on) {
       state.busyForm = form;
@@ -799,6 +967,43 @@
     return p;
   }
 
+  function buildLensPayload() {
+    var form = $('lens-form');
+    if (!requireFields(form)) return requiredError('lens');
+    var mode = $('lens-mode').value;
+    if (mode !== 'search' && mode !== 'list' && mode !== 'show') {
+      return validationError('lens', 'lens.mode', 2, 'lens-mode');
+    }
+    var archive = trimVal('lens-archive');
+    if (!/\.ctar$/i.test(archive)) {
+      return validationError('lens', 'lens.archive.ext', 2, 'lens-archive');
+    }
+    var p = {
+      action: 'lens',
+      lens_mode: mode,
+      archive: archive,
+      vault: trimVal('lens-vault'),
+      passphrase_file: trimVal('lens-passphrase')
+    };
+    if (mode === 'search') {
+      // The query is sent as typed (not trimmed): leading/trailing spaces and
+      // values that look like flags are part of the search text.
+      p.query = $('lens-query').value;
+      if ($('lens-regex').checked) p.regex = true;
+      if ($('lens-case').checked) p.case_sensitive = true;
+      var maxHits = trimVal('lens-max-hits');
+      if (maxHits !== '') {
+        if (!/^[0-9]+$/.test(maxHits) || Number(maxHits) > 1000000) {
+          return validationError('lens', 'lens.maxhits', 2, 'lens-max-hits');
+        }
+        p.max_hits = maxHits;
+      }
+    } else if (mode === 'show') {
+      p.lens_path = trimVal('lens-path');
+    }
+    return p;
+  }
+
   async function submitForm(form, panel, action, payload, submitBtn) {
     if (state.busyForm) return;
     if (action === 'unlock') clearKey(false);
@@ -839,6 +1044,7 @@
     form.reset();
     applyDefaults();
     if (panel === 'bridge') syncBridgeKindUI(false);
+    if (panel === 'lens') syncLensModeUI();
     if (panel === 'key') clearKey(true);
     var controls = form.querySelectorAll('[aria-invalid]');
     for (var i = 0; i < controls.length; i++) controls[i].removeAttribute('aria-invalid');
@@ -1167,6 +1373,14 @@
       var btn = $('key-form').querySelector('[data-unlock-op="' + op + '"]');
       submitForm($('key-form'), 'key', 'unlock', payload, btn);
     });
+    $('lens-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitWith($('lens-form'), 'lens', 'lens', buildLensPayload);
+    });
+    $('lens-mode').addEventListener('change', function () {
+      if (state.busyForm) return;
+      syncLensModeUI();
+    });
     // unlock intent (click happens before the submit event)
     var unlockBtns = document.querySelectorAll('[data-unlock-op]');
     for (i = 0; i < unlockBtns.length; i++) {
@@ -1293,6 +1507,7 @@
       $('version-text').textContent = data.version || '';
       applyDefaults();
       syncBridgeKindUI(false);
+      syncLensModeUI();
       state.bootKey = null;
       $('boot-screen').hidden = true;
       $('main').hidden = false;

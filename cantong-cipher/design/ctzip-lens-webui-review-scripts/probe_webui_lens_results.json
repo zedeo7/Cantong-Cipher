@@ -1,0 +1,229 @@
+{
+  "version": "ctzip 0.6.0-lens",
+  "pack_rc": 0,
+  "archive_bytes": 4414,
+  "search": {
+    "http": 200,
+    "ok": true,
+    "code": 0,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 37,
+    "output_truncated": null,
+    "has_output_field": true,
+    "message_len": 0,
+    "output": "gbk.txt:1: 中文文献检索\nzh.txt:1: 第一行：文献检索\n"
+  },
+  "list": {
+    "http": 200,
+    "ok": true,
+    "code": 0,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 37,
+    "output_truncated": null,
+    "has_output_field": true,
+    "message_len": 0,
+    "output": "big.txt\t5008000\ngbk.txt\t20\nzh.txt\t44\n"
+  },
+  "show_gbk": {
+    "http": 200,
+    "ok": true,
+    "code": 0,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 13,
+    "output_truncated": null,
+    "has_output_field": true,
+    "message_len": 0,
+    "output": "中文文献检索\nGBK 行\n",
+    "equals_expected": true
+  },
+  "search_big_truncation": {
+    "http": 200,
+    "ok": true,
+    "code": 0,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 4194445,
+    "output_truncated": true,
+    "has_output_field": true,
+    "message_len": 0,
+    "output_has_marker": true,
+    "hit_count_est": 835,
+    "output_has_plaintext": true
+  },
+  "tamper_footer_search": {
+    "http": 200,
+    "ok": false,
+    "code": 3,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 0,
+    "output_truncated": null,
+    "has_output_field": false,
+    "message_len": 49,
+    "has_plaintext": false
+  },
+  "tamper_footer_list": {
+    "http": 200,
+    "ok": false,
+    "code": 3,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 0,
+    "output_truncated": null,
+    "has_output_field": false,
+    "message_len": 49
+  },
+  "tamper_footer_show": {
+    "http": 200,
+    "ok": false,
+    "code": 3,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 0,
+    "output_truncated": null,
+    "has_output_field": false,
+    "message_len": 49
+  },
+  "wrong_pass": {
+    "http": 200,
+    "ok": false,
+    "code": 3,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 0,
+    "output_truncated": null,
+    "has_output_field": false,
+    "message_len": 49
+  },
+  "wrong_pass_show": {
+    "http": 200,
+    "ok": false,
+    "code": 3,
+    "error_key": null,
+    "action": "lens",
+    "output_len": 0,
+    "output_truncated": null,
+    "has_output_field": false,
+    "message_len": 49
+  },
+  "validation_old_pack_with_lens_field": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "lens.field.mode"
+  },
+  "validation_old_pack_with_max_hits": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "lens.field.mode"
+  },
+  "validation_list_with_query": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "lens.field.mode"
+  },
+  "validation_search_with_lens_path": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "lens.field.mode"
+  },
+  "validation_missing_passphrase": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "passphrase.required"
+  },
+  "validation_not_ctar_suffix": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "lens.archive.ext"
+  },
+  "validation_unknown_argv": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "status.badRequest"
+  },
+  "validation_bad_max_hits_float": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "lens.maxhits"
+  },
+  "validation_bad_max_hits_exp": {
+    "http": 400,
+    "ok": false,
+    "code": 2,
+    "error_key": "lens.maxhits"
+  },
+  "unauthorized_lens": {
+    "http": 401
+  },
+  "wrong_token_lens": {
+    "http": 403
+  },
+  "state_ok": {
+    "http": 200,
+    "version": "0.6.0-lens",
+    "lang": "en"
+  },
+  "token_not_in_success_response": true,
+  "gui_stderr_empty": true,
+  "multiquery_human": {
+    "rc": 0,
+    "stdout": "文献\tgbk.txt:1: 中文文献检索\n文献\tzh.txt:1: 第一行：文献检索\nSecond\tzh.txt:2: Second Line NEEDLE\n",
+    "stderr": ""
+  },
+  "multiquery_json": {
+    "rc": 0,
+    "keys": [
+      "archive",
+      "case_sensitive",
+      "encoding",
+      "files_matched",
+      "files_scanned",
+      "hits",
+      "hits_truncated",
+      "mode",
+      "queries",
+      "regex",
+      "text_files",
+      "truncated"
+    ],
+    "queries": [
+      "文献",
+      "Second"
+    ],
+    "hits_len": 3,
+    "hit_keys": [
+      "line",
+      "line_truncated",
+      "path",
+      "query",
+      "text"
+    ],
+    "no_top_query": true
+  },
+  "multiquery_as_regex": {
+    "rc": 0,
+    "stdout_len": 115,
+    "stderr": ""
+  },
+  "multiquery_list_conflict": {
+    "rc": 2,
+    "stdout_len": 0,
+    "stderr": "ctzip: 用法错误: lens 必须且只能选择一种模式：--query TEXT/--queries-file FILE、--list 或 --show PATH\n"
+  },
+  "multiquery_tamper_maxhits": {
+    "rc": 3,
+    "stdout_len": 0,
+    "has_plaintext": false
+  }
+}

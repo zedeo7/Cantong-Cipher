@@ -15,7 +15,7 @@ import (
 	"argoseal/internal/cantong"
 )
 
-const ctzipVersion = "0.5.0-lens"
+const ctzipVersion = "0.6.0-lens"
 
 const (
 	exitOK       = 0
@@ -295,7 +295,7 @@ const mainHelp = `ctzip ` + ctzipVersion + ` — CTZIP P0：原生存档、显�
   ctzip pack   --to RECIPIENT [--to RECIPIENT ...] -o OUT.ctar [--profile fast|balanced|max | --level 1..9] INPUT_DIR
   ctzip unpack ARCHIVE.ctar -o NEWDIR --vault VAULT [--passphrase-file FILE] [--max-output SIZE]
   ctzip extract ARCHIVE -o NEWDIR [--vault VAULT --passphrase-file FILE] [--password-file FILE] [--max-output SIZE]
-  ctzip lens ARCHIVE --vault VAULT [--passphrase-file FILE] (--query TEXT | --list | --show PATH) [OPTIONS]
+  ctzip lens ARCHIVE --vault VAULT [--passphrase-file FILE] (--query TEXT [--queries-file FILE] | --queries-file FILE | --list | --show PATH) [OPTIONS]
   ctzip export-portable INPUT_DIR -o OUT.portable.zip --to RECIPIENT [--to ...]
   ctzip export-portable -i IN.ctar -o OUT.portable.zip --to RECIPIENT [--to ...] --vault VAULT [--passphrase-file FILE]
   ctzip key-unlock -i OUT.portable.ctkey --vault VAULT [--portable OUT.portable.zip] [--passphrase-file FILE] [--reveal | --verify-only]
@@ -313,7 +313,9 @@ const mainHelp = `ctzip ` + ctzipVersion + ` — CTZIP P0：原生存档、显�
   lens 只接受原生 A2-S/CTP1 .ctar，用 Vault 解密后在内存中解 xz/tar 并读取文本；
   不把成员写入磁盘、不创建提取目录、不调用外部工具。需要 --vault；--passphrase-file
   省略时走终端交互口令。模式三选一：--query TEXT（子串，默认忽略大小写，可 --regex /
-  --case-sensitive）、--list（path<TAB>size）、--show PATH（仅输出该文本成员的 UTF-8）。
+  --case-sensitive）、--queries-file FILE（每行一个词，可与 --query 合并；同一次解密/
+  解压/扫描中用 Aho–Corasick 匹配多个子串，人读输出为 query<TAB>path:line: text）、
+  --list（path<TAB>size）、--show PATH（仅输出该文本成员的 UTF-8）。
   默认按文本扩展名选成员（--extensions/--ext 覆盖，--all-text 取消扩展名过滤）；
   --encoding auto|utf-8|gb18030；--json 输出稳定结构化对象。
   --max-hits 默认 1000（0 不限，上限 1000000）；达到后仍完整扫描并验证整个归档；
@@ -362,11 +364,14 @@ var commandHelp = map[string]string{
 原生 .ctar 必须提供 --vault；标准加密包用 --password-file。ZIP 支持普通与 WinZip AES，
 不支持 ZipCrypto。7z/RAR 纯 Go 只读；不支持自动递归、SFX、分卷、链接/特殊文件。
 tar 的限额是 tar 字节流；zip/7z/rar 的限额是实际写入内容总量。默认 8GiB。`,
-	"lens": `用法: ctzip lens ARCHIVE --vault VAULT [--passphrase-file FILE] (--query TEXT | --list | --show PATH) [OPTIONS]
+	"lens": `用法: ctzip lens ARCHIVE --vault VAULT [--passphrase-file FILE] (--query TEXT [--queries-file FILE] | --queries-file FILE | --list | --show PATH) [OPTIONS]
 只读原生 A2-S/CTP1 .ctar 的文本成员，全程在内存中解密、解 xz/tar 和扫描，不落盘、不调用外部工具。
   ARCHIVE                    位置参数或 -i ARCHIVE
   --vault VAULT              必填；--passphrase-file FILE 省略时使用终端交互口令
   --query TEXT               全文检索：默认大小写不敏感普通子串；同一行多次匹配只输出一次
+  --queries-file FILE        多关键词检索：UTF-8/GB18030 文本，每行一个词（空行忽略，最多 256 词，文件 ≤1MiB）
+                             可与 --query 合并（--query 在前）；重复词/空词/超限为用法错误。一次解密解压扫描全部词，
+                             子串用 Aho–Corasick；--regex/--case-sensitive 同样适用（正则逐词匹配 Go RE2）
   --regex                    --query 按 Go RE2 解释；编译失败为用法错误
   --case-sensitive           区分大小写（普通子串与 --regex 均适用）
   --list                     列出文本普通文件：path<TAB>size（archive 顺序）
@@ -375,7 +380,8 @@ tar 的限额是 tar 字节流；zip/7z/rar 的限额是实际写入内容总量
   --all-text                 尝试所有普通文件（不看扩展名，仍按编码与控制字符判断文本/二进制）
   --encoding                 auto（默认，按行 UTF-8 无效则 GB18030）| utf-8 | gb18030
   --json                     只输出一个 JSON 对象（字段见 LENS.md）；错误信息在 stderr，截断由 JSON 字段表示
-  --max-hits N               仅 --query；默认 1000，0=不限制，最大 1000000；达到后继续全档验证
+  --max-hits N               仅 query 模式（--query/--queries-file）；默认 1000，0=不限制，最大 1000000；
+                             多词时为所有查询合计上限；达到后继续全档验证
   --max-line-bytes SIZE      默认 1MiB；超长行截断到限额后参与匹配，输出追加 " …[line truncated]"
   --max-show-bytes SIZE      仅 --show；默认 8MiB，限制所选文件原始/解码后 UTF-8 字节数
   --max-output SIZE          默认 8GiB；xz 解出的 tar 字节流总量（含头与填充）上限
@@ -383,6 +389,8 @@ tar 的限额是 tar 字节流；zip/7z/rar 的限额是实际写入内容总量
   .yaml .yml .xml .html .htm .log .ini .toml（大小写不敏感）。非候选或被判定为二进制的成员静默跳过。
 query 每条命中一行 path:line: text（CR 去除；行号按 LF 计，支持 CRLF）。命中被 --max-hits 截断时
   stdout 保持纯命中行，stderr 提示截断；JSON 中 hits_truncated=true。未找到 --show 目标/目标非文本 exit 4。
+--queries-file 模式（含与 --query 合并）人读输出为 query<TAB>path:line: text；JSON 用 queries 数组与
+  hits[].query。模型见 cantong-cipher/LENS.md，实测见 LENS-SPEED.md。
 仅在 tar 结束、xz SingleStream/CRC64、A2 逐记录标签、Footer/EOF 及所有限额全部验证成功后统一输出；
   任何错误（包括末尾 Footer 被篡改）stdout 必为空。详见 cantong-cipher/LENS.md。`,
 	"export-portable": `用法: ctzip export-portable INPUT_DIR -o OUT.portable.zip --to RECIPIENT [...] [--max-output SIZE]

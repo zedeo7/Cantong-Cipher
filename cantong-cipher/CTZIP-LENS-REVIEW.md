@@ -2,7 +2,7 @@
 
 > 复核日期：2026-12-26（Asia/Shanghai）。复核者：`ctzip-verify`，未参与 Lens/原生 GUI 实现；**不是外部安全审计**。
 > 对象：[LENS.md](LENS.md)、[LENS-GUI.md](LENS-GUI.md)、`argoseal/cmd/ctzip/lens.go`、`lens_test.go`、`internal/cantong/lens_stream.go`、原生 Lens 改动、`SIGNING.md` 与当前签名发行物。根目录无 `.git`，结论绑定当前文件/哈希。
-> 当前核验的二进制：`CTZIP.exe` 15,266,336 B SHA-256 **`2a7bcd15117da32693cb9f0598b66535e136091ecbdbb71a5ad47475f2c34bdf`**；Windows CLI 10,691,104 B SHA-256 **`586c0b810bd82ad3702727089226c5b1fb7ac7d7b216d9989f5556ddaba2a98b`**；[发行 ZIP](release/CTZIP-0.5.0-windows-x64.zip) 10,381,649 B SHA-256 **`761bfcf2b79962a1ae6c68a577342a581c6afd324b4d1b582fcd04dce2f41063`**；CLI `--version` 为 `ctzip 0.5.0-lens`。
+> 核验的二进制（0.5.0-lens 历史快照，主分支已更新为 0.6.0）：`CTZIP.exe` 15,266,336 B SHA-256 **`2a7bcd15117da32693cb9f0598b66535e136091ecbdbb71a5ad47475f2c34bdf`**；Windows CLI 10,691,104 B SHA-256 **`586c0b810bd82ad3702727089226c5b1fb7ac7d7b216d9989f5556ddaba2a98b`**；[发行 ZIP（历史 tag `ctzip-0.5.0-lens`）](https://github.com/zedeo7/Cantong-Cipher/blob/ctzip-0.5.0-lens/cantong-cipher/release/CTZIP-0.5.0-windows-x64.zip) 10,381,649 B SHA-256 **`761bfcf2b79962a1ae6c68a577342a581c6afd324b4d1b582fcd04dce2f41063`**；CLI `--version` 为 `ctzip 0.5.0-lens`。
 > 仅写本报告与 [ctzip-lens-review-scripts](design/ctzip-lens-review-scripts/) 下自有探针、日志、临时测试材料；未改源码、文档、发行包或旧报告。
 
 ## 0. 结论与判级

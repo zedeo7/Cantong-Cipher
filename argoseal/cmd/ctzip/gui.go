@@ -26,6 +26,7 @@ import (
 	"regexp"
 	"runtime"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -41,6 +42,12 @@ const (
 	guiTokenBytes        = 32 // CSPRNG session token, before base64url encoding
 	guiMaxRequestBytes   = 128 << 10
 	guiMaxResponseOutput = 64 << 10
+	// Literature Lens results are naturally much larger than the short
+	// diagnostics of the other actions. These limits bound only what the HTTP
+	// response retains; the CLI still builds its full result in memory first.
+	guiMaxLensStdout     = 4 << 20
+	guiMaxLensStderr     = 1 << 20
+	guiLensMaxHitsLimit  = 1000000
 	guiMaxBrowseEntries  = 2000
 	guiMaxPathBytes      = 4096
 	guiMaxRecipients     = 256
@@ -639,35 +646,79 @@ func (s *guiServer) handleBrowse(w http.ResponseWriter, r *http.Request) {
 // ---------------------------------------------------------------- /api/run
 
 type guiRunRequest struct {
-	Action         string   `json:"action"`
-	InputDir       string   `json:"input_dir"`
-	InputCtar      string   `json:"input_ctar"`
-	To             []string `json:"to"`
-	Out            string   `json:"out"`
-	Profile        string   `json:"profile"`
-	Archive        string   `json:"archive"`
-	Vault          string   `json:"vault"`
-	PassphraseFile string   `json:"passphrase_file"`
-	PasswordFile   string   `json:"password_file"`
-	MaxOutput      string   `json:"max_output"`
-	OutZip         string   `json:"out_zip"`
-	Ctkey          string   `json:"ctkey"`
-	Portable       string   `json:"portable"`
-	Reveal         bool     `json:"reveal"`
+	Action         string         `json:"action"`
+	InputDir       string         `json:"input_dir"`
+	InputCtar      string         `json:"input_ctar"`
+	To             []string       `json:"to"`
+	Out            string         `json:"out"`
+	Profile        string         `json:"profile"`
+	Archive        string         `json:"archive"`
+	Vault          string         `json:"vault"`
+	PassphraseFile string         `json:"passphrase_file"`
+	PasswordFile   string         `json:"password_file"`
+	MaxOutput      string         `json:"max_output"`
+	OutZip         string         `json:"out_zip"`
+	Ctkey          string         `json:"ctkey"`
+	Portable       string         `json:"portable"`
+	Reveal         bool           `json:"reveal"`
+	LensMode       string         `json:"lens_mode"`
+	Query          string         `json:"query"`
+	LensPath       string         `json:"lens_path"`
+	Regex          bool           `json:"regex"`
+	CaseSensitive  bool           `json:"case_sensitive"`
+	MaxHits        guiLensMaxHits `json:"max_hits"`
+}
+
+// guiLensOnlyFields are accepted only by action=lens. The shared archive,
+// vault and passphrase_file fields keep their existing meaning for the other
+// actions, but none of these Lens-specific fields may be smuggled into them.
+var guiLensOnlyFields = []string{"lens_mode", "query", "lens_path", "regex", "case_sensitive", "max_hits"}
+
+// guiLensMaxHits accepts a JSON string ("1000") or a JSON integer literal
+// (1000). The literal is range-checked together with the rest of the request;
+// non-integers are rejected there, not coerced.
+type guiLensMaxHits string
+
+func (m *guiLensMaxHits) UnmarshalJSON(data []byte) error {
+	trimmed := bytes.TrimSpace(data)
+	if len(trimmed) == 0 {
+		return fmt.Errorf("max_hits 不能为空")
+	}
+	if trimmed[0] == '"' {
+		var s string
+		if err := json.Unmarshal(trimmed, &s); err != nil {
+			return err
+		}
+		*m = guiLensMaxHits(s)
+		return nil
+	}
+	dec := json.NewDecoder(bytes.NewReader(trimmed))
+	dec.UseNumber()
+	var v interface{}
+	if err := dec.Decode(&v); err != nil {
+		return err
+	}
+	n, ok := v.(json.Number)
+	if !ok {
+		return fmt.Errorf("max_hits 必须是字符串或整数")
+	}
+	*m = guiLensMaxHits(n.String())
+	return nil
 }
 
 type guiRunResult struct {
-	OK       bool   `json:"ok"`
-	Code     int    `json:"code"`
-	Action   string `json:"action,omitempty"`
-	Message  string `json:"message,omitempty"`
-	ErrorKey string `json:"error_key,omitempty"`
-	Busy     bool   `json:"busy,omitempty"`
-	Output   string `json:"output,omitempty"`
-	Out      string `json:"out,omitempty"`
-	Ctkey    string `json:"ctkey,omitempty"`
-	Key      string `json:"key,omitempty"`
-	Revealed bool   `json:"revealed,omitempty"`
+	OK              bool   `json:"ok"`
+	Code            int    `json:"code"`
+	Action          string `json:"action,omitempty"`
+	Message         string `json:"message,omitempty"`
+	ErrorKey        string `json:"error_key,omitempty"`
+	Busy            bool   `json:"busy,omitempty"`
+	Output          string `json:"output,omitempty"`
+	OutputTruncated bool   `json:"output_truncated,omitempty"`
+	Out             string `json:"out,omitempty"`
+	Ctkey           string `json:"ctkey,omitempty"`
+	Key             string `json:"key,omitempty"`
+	Revealed        bool   `json:"revealed,omitempty"`
 }
 
 type guiValidationError struct {
@@ -824,8 +875,69 @@ func validateGUIRunRequest(req *guiRunRequest) *guiValidationError {
 		if req.PassphraseFile == "" {
 			return guiInvalid("passphrase.required", "使用 Vault 时必须提供 Vault 口令文件（图形界面不会在终端提示口令）")
 		}
+	case "lens":
+		if req.Archive == "" {
+			return guiInvalid("lens.archive.required", "缺少 .ctar 归档文件")
+		}
+		if verr := guiCheckTextField(".ctar 归档文件", req.Archive, true); verr != nil {
+			return verr
+		}
+		if !strings.HasSuffix(strings.ToLower(req.Archive), ".ctar") {
+			return guiInvalid("lens.archive.ext", "Lens 只接受 .ctar 归档文件（路径必须以 .ctar 结尾）")
+		}
+		if req.Vault == "" {
+			return guiInvalid("lens.vault.required", "Lens 必须提供 Vault 文件")
+		}
+		if verr := guiCheckTextField("Vault 文件", req.Vault, true); verr != nil {
+			return verr
+		}
+		if req.PassphraseFile == "" {
+			return guiInvalid("passphrase.required", "使用 Vault 时必须提供 Vault 口令文件（图形界面不会在终端提示口令）")
+		}
+		if verr := guiCheckTextField("Vault 口令文件", req.PassphraseFile, true); verr != nil {
+			return verr
+		}
+		// lens_mode defaults to "search" when omitted. An explicit value must be
+		// one of the three supported modes.
+		if req.LensMode == "" {
+			req.LensMode = "search"
+		}
+		switch req.LensMode {
+		case "search":
+			if strings.TrimSpace(req.Query) == "" {
+				return guiInvalid("lens.query.required", "全文检索必须提供非空的查询文本")
+			}
+			if verr := guiCheckTextField("查询文本", req.Query, true); verr != nil {
+				return verr
+			}
+			if req.LensPath != "" {
+				return guiInvalid("lens.field.mode", "search 模式不接受 lens_path")
+			}
+			if req.MaxHits != "" {
+				n, aerr := strconv.Atoi(string(req.MaxHits))
+				if aerr != nil || n < 0 || n > guiLensMaxHitsLimit {
+					return guiInvalid("lens.maxhits", "无效最大命中数 %q（需要 0..%d 的整数；0 表示不限制）", string(req.MaxHits), guiLensMaxHitsLimit)
+				}
+			}
+		case "list":
+			if req.Query != "" || req.LensPath != "" || req.MaxHits != "" || req.Regex || req.CaseSensitive {
+				return guiInvalid("lens.field.mode", "list 模式只接受 archive、vault、passphrase_file 与 lens_mode")
+			}
+		case "show":
+			if strings.TrimSpace(req.LensPath) == "" {
+				return guiInvalid("lens.path.required", "读取文本文件必须提供归档内的文本路径")
+			}
+			if verr := guiCheckTextField("文本路径", req.LensPath, true); verr != nil {
+				return verr
+			}
+			if req.Query != "" || req.MaxHits != "" || req.Regex || req.CaseSensitive {
+				return guiInvalid("lens.field.mode", "show 模式只接受 archive、vault、passphrase_file、lens_mode 与 lens_path")
+			}
+		default:
+			return guiInvalid("lens.mode", "无效 lens_mode %q（可选 search、list、show）", req.LensMode)
+		}
 	default:
-		return guiInvalid("", "不允许的操作 %q（仅支持 pack、extract、export_portable、unlock）", req.Action)
+		return guiInvalid("", "不允许的操作 %q（仅支持 pack、extract、export_portable、unlock、lens）", req.Action)
 	}
 	return nil
 }
@@ -891,6 +1003,32 @@ func guiRunArgs(req guiRunRequest) []string {
 			args = append(args, "--verify-only")
 		}
 		return args
+	case "lens":
+		// Only the fields of the selected mode are appended, even if a caller
+		// populated the others. All free-text values stay attached with "=" and
+		// the archive is always the single positional argument after "--".
+		args := []string{"lens", "--vault=" + req.Vault, "--passphrase-file=" + req.PassphraseFile}
+		switch req.LensMode {
+		case "", "search":
+			args = append(args, "--query="+req.Query)
+			if req.Regex {
+				args = append(args, "--regex")
+			}
+			if req.CaseSensitive {
+				args = append(args, "--case-sensitive")
+			}
+			if req.MaxHits != "" {
+				args = append(args, "--max-hits="+string(req.MaxHits))
+			}
+		case "list":
+			args = append(args, "--list")
+		case "show":
+			args = append(args, "--show="+req.LensPath)
+		default:
+			return nil
+		}
+		args = append(args, "--", req.Archive)
+		return args
 	}
 	return nil
 }
@@ -913,6 +1051,100 @@ func guiCombineOutput(stdout, stderr string) string {
 	return joined
 }
 
+// guiHasLensOnlyFields reports whether the raw JSON object carries a field
+// that belongs exclusively to action=lens. Typed decoding has already checked
+// JSON syntax and rejected unknown names; this keeps the Lens-specific fields
+// out of the older actions (the shared archive/vault/passphrase_file fields
+// keep their existing semantics there).
+func guiHasLensOnlyFields(body []byte) bool {
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal(body, &raw); err != nil {
+		return false
+	}
+	for _, name := range guiLensOnlyFields {
+		if _, ok := raw[name]; ok {
+			return true
+		}
+	}
+	return false
+}
+
+// guiCappedBuffer is an io.Writer that keeps only the first limit bytes. It
+// always reports the full length as written, so callers such as fmt.Fprint
+// never see a short write and never turn display truncation into an I/O error.
+// Bytes beyond the limit are counted in dropped and discarded.
+type guiCappedBuffer struct {
+	buf     bytes.Buffer
+	limit   int
+	dropped int64
+}
+
+func (c *guiCappedBuffer) Write(p []byte) (int, error) {
+	n := len(p)
+	if room := c.limit - c.buf.Len(); room > 0 {
+		if n <= room {
+			_, _ = c.buf.Write(p)
+		} else {
+			_, _ = c.buf.Write(p[:room])
+			c.dropped += int64(n - room)
+		}
+	} else {
+		c.dropped += int64(n)
+	}
+	return n, nil
+}
+
+// guiCappedOutput returns the trimmed retained text plus an explicit,
+// language-neutral marker when the stream hit its retention limit.
+func guiCappedOutput(c *guiCappedBuffer, stream string) string {
+	out := strings.TrimSpace(c.buf.String())
+	if c.dropped > 0 {
+		marker := fmt.Sprintf("…[GUI %s truncated: kept the first %d bytes; %d further bytes discarded]", stream, c.limit, c.dropped)
+		if out != "" {
+			out += "\n"
+		}
+		out += marker
+	}
+	return out
+}
+
+// guiCappedOutputRaw preserves the retained stdout bytes exactly. In
+// particular, Lens --show must keep leading/trailing whitespace and line
+// endings of the selected text file; only stderr diagnostics are trimmed.
+func guiCappedOutputRaw(c *guiCappedBuffer, stream string) string {
+	out := c.buf.String()
+	if c.dropped > 0 {
+		marker := fmt.Sprintf("…[GUI %s truncated: kept the first %d bytes; %d further bytes discarded]", stream, c.limit, c.dropped)
+		if out != "" {
+			out += "\n"
+		}
+		out += marker
+	}
+	return out
+}
+
+// guiLensOutputText mirrors guiCombineOutput for the Lens action, using the
+// larger retention limits and reporting whether either stream was capped.
+func guiLensOutputText(stdout, stderr *guiCappedBuffer) (string, bool) {
+	out := guiCappedOutputRaw(stdout, "stdout")
+	errOut := guiCappedOutput(stderr, "stderr")
+	truncated := stdout.dropped > 0 || stderr.dropped > 0
+	var joined string
+	switch {
+	case out == "":
+		joined = errOut
+	case errOut == "":
+		joined = out
+	default:
+		joined = out
+		if !strings.HasSuffix(joined, "\n") {
+			joined += "\n"
+		}
+		joined += errOut
+	}
+	return joined, truncated
+}
+
 func (s *guiServer) handleRun(w http.ResponseWriter, r *http.Request) {
 	mt, _, mterr := mime.ParseMediaType(r.Header.Get("Content-Type"))
 	if mterr != nil || mt != "application/json" {
@@ -920,7 +1152,12 @@ func (s *guiServer) handleRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, guiMaxRequestBytes)
-	dec := json.NewDecoder(r.Body)
+	body, berr := io.ReadAll(r.Body)
+	if berr != nil {
+		writeGUIError(w, http.StatusBadRequest, exitUsage, "status.badRequest", "请求 JSON 无效、包含未知字段或超过大小上限")
+		return
+	}
+	dec := json.NewDecoder(bytes.NewReader(body))
 	dec.DisallowUnknownFields()
 	var req guiRunRequest
 	if err := dec.Decode(&req); err != nil {
@@ -930,6 +1167,10 @@ func (s *guiServer) handleRun(w http.ResponseWriter, r *http.Request) {
 	var trailing interface{}
 	if err := dec.Decode(&trailing); err != io.EOF {
 		writeGUIError(w, http.StatusBadRequest, exitUsage, "status.badRequest", "请求 JSON 后存在多余数据")
+		return
+	}
+	if req.Action != "lens" && guiHasLensOnlyFields(body) {
+		writeGUIError(w, http.StatusBadRequest, exitUsage, "lens.field.mode", "lens_mode、query、lens_path、regex、case_sensitive、max_hits 仅在 action=lens 时有效")
 		return
 	}
 	if verr := validateGUIRunRequest(&req); verr != nil {
@@ -950,14 +1191,30 @@ func (s *guiServer) handleRun(w http.ResponseWriter, r *http.Request) {
 
 	args := guiRunArgs(req)
 	var stdout, stderr bytes.Buffer
-	code := run(args, &stdout, &stderr)
+	var lensStdout, lensStderr *guiCappedBuffer
+	var code int
+	if req.Action == "lens" {
+		// run() may produce a large result; only the first 4 MiB of stdout and
+		// 1 MiB of stderr are retained for the HTTP response. The writer never
+		// returns an error for discarded bytes.
+		lensStdout = &guiCappedBuffer{limit: guiMaxLensStdout}
+		lensStderr = &guiCappedBuffer{limit: guiMaxLensStderr}
+		code = run(args, lensStdout, lensStderr)
+	} else {
+		code = run(args, &stdout, &stderr)
+	}
 	if code != 0 {
-		msg := strings.TrimSpace(stderr.String())
+		msg := ""
+		if req.Action == "lens" {
+			msg = guiCappedOutput(lensStderr, "stderr")
+		} else {
+			msg = strings.TrimSpace(stderr.String())
+			if len(msg) > guiMaxResponseOutput {
+				msg = msg[:guiMaxResponseOutput] + "\n…"
+			}
+		}
 		if msg == "" {
 			msg = fmt.Sprintf("ctzip 以退出码 %d 结束（无诊断输出）", code)
-		}
-		if len(msg) > guiMaxResponseOutput {
-			msg = msg[:guiMaxResponseOutput] + "\n…"
 		}
 		writeGUIJSON(w, http.StatusOK, guiRunResult{
 			OK: false, Code: code, Action: req.Action, Message: msg,
@@ -966,6 +1223,10 @@ func (s *guiServer) handleRun(w http.ResponseWriter, r *http.Request) {
 	}
 	res := guiRunResult{OK: true, Code: 0, Action: req.Action}
 	switch req.Action {
+	case "lens":
+		// stdout carries hits/listing/content; stderr may carry the max-hits
+		// notice. The full result is shown only in the read-only result area.
+		res.Output, res.OutputTruncated = guiLensOutputText(lensStdout, lensStderr)
 	case "pack", "extract":
 		res.Out = req.Out
 		res.Output = guiCombineOutput(stdout.String(), stderr.String())

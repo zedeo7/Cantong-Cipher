@@ -16,7 +16,7 @@
 
 新增页签只提供“通过 Vault 直接读取/检索 `.ctar` 中纯文本”的入口，不提供解压目录、不写任何输出文件。原有四页的控件、语义、布局结构均未改动；`tab.lens` 也加入 `applyLanguage` 的页签标题列表。
 
-真实截图：`screenshots/native-lens-zh.png`（由 root lead 用 CUA 打开 CTZIP 0.5.0-lens、选择第 5 页签后，经 Windows PrintWindow 捕获的窗口自身画面；不是 mockup）。
+真实截图：`screenshots/native-lens-zh.png`（由 root lead 用 CUA 打开 CTZIP 0.6.0-lens、选择第 5 页签后，经 Windows PrintWindow 捕获的窗口自身画面；不是 mockup）。
 
 窗口从 `1040×820`（最小 `900×700`）微调为 **`1060×900`（最小 `940×820`）**，给第 5 页的只读结果框留出高度；2560×1440 的构建机屏幕上仍居中显示。
 

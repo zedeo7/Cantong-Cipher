@@ -1,6 +1,6 @@
 # CTZIP Windows 代码签名说明
 
-日期：2026-12-26。本文说明 **CTZIP 0.5.0-lens** Windows 可执行文件所附的 Authenticode 签名，以及它的信任边界。
+日期：2026-12-26。本文说明 **CTZIP 0.6.0-lens** Windows 可执行文件所附的 Authenticode 签名，以及它的信任边界。
 
 ## 当前签名
 
@@ -49,9 +49,9 @@ powershell -ExecutionPolicy Bypass -File .\cantong-cipher\scripts\sign-windows.p
 
 | 文件 | 字节 | SHA-256 |
 |---|---:|---|
-| `CTZIP.exe` | 15,266,336 | `2a7bcd15117da32693cb9f0598b66535e136091ecbdbb71a5ad47475f2c34bdf` |
-| `ctzip-windows-amd64.exe` | 10,691,104 | `586c0b810bd82ad3702727089226c5b1fb7ac7d7b216d9989f5556ddaba2a98b` |
-| `release/CTZIP-0.5.0-windows-x64.zip` | 10,381,649 | `761bfcf2b79962a1ae6c68a577342a581c6afd324b4d1b582fcd04dce2f41063` |
+| `CTZIP.exe` | 15,332,896 | `a81cbba94c4b72e68687044302787c884d2070f79c1cdd60da3a2e625c867cd8` |
+| `ctzip-windows-amd64.exe` | 10,756,640 | `54db538a614c99119565ac48f17b7129acdaf3eb7fe518b34190395d90baf80c` |
+| `release/CTZIP-0.6.0-windows-x64.zip` | 10,432,312 | `af0ae5ba4a9bda8c09d2ae308076edd04ebd96357edfbd8af7b9c1065ff93da1` |
 
 时间戳响应器：`CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O="DigiCert, Inc.", C=US`。
 

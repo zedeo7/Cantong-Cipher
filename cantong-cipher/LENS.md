@@ -1,6 +1,7 @@
 # CTZIP 文献透镜（CTZIP Lens）
 
-状态：已实现，CLI 版本 `ctzip 0.5.0-lens`（2026-12-26）。仅本地原型；未经外部安全审计，未在 UOS 真机验证。
+状态：已实现，CLI 版本 `ctzip 0.6.0-lens`（2026-12-26）。仅本地原型；未经外部安全审计，未在 UOS 真机验证。
+0.6.0-lens 新增 `--queries-file FILE` 多关键词一次扫描、单查询字面量快速路径与逐行缓冲复用；设计、正确性与实测见 [LENS-SPEED.md](LENS-SPEED.md)。
 
 ## 1. 动机与准确边界
 
@@ -24,6 +25,7 @@ archive -> A2-S 解密（A2Open）-> CTP1 -> xz（SingleStream）-> tar（内存
 ```text
 ctzip lens ARCHIVE --vault VAULT --passphrase-file FILE [MODE] [OPTIONS]
 ctzip lens -i ARCHIVE --vault VAULT [--passphrase-file FILE] [MODE] [OPTIONS]
+# MODE = --query TEXT [--queries-file FILE] | --queries-file FILE | --list | --show PATH
 ```
 
 - `ARCHIVE` 用位置参数或 `-i ARCHIVE` 指定，二者不能同时用；`--` 之后只解析位置参数（例如 GUI 使用 `lens --vault=… --passphrase-file=… --query=… -- ARCHIVE`）。
@@ -33,7 +35,8 @@ ctzip lens -i ARCHIVE --vault VAULT [--passphrase-file FILE] [MODE] [OPTIONS]
 
 | 模式 | 行为 |
 |---|---|
-| `--query TEXT` | 全文检索。默认 Unicode 大小写不敏感普通子串；同一行匹配多次只输出一次。每条命中一行：`path:line: text`。 |
+| `--query TEXT` | 全文检索。默认 Unicode 大小写不敏感普通子串；同一行匹配多次只输出一次。每条命中一行：`path:line: text`。不带 `--queries-file` 时输出与 0.5.0 完全一致。 |
+| `--queries-file FILE` | 多关键词全文检索：一次解密/解压/扫描中匹配文件里的所有词。人读输出 `<query>\t<path>:<line>: <text>`，JSON 使用单独的多查询结构。可与 `--query TEXT` 组合（`--query` 排在最前）；也可单独使用。详见第 11 节。 |
 | `--list` | 列出文本普通文件，每行 `path<TAB>size`，`size` 是成员原始字节数；不输出原文。 |
 | `--show PATH` | 只输出该文本成员解码后的完整 UTF-8 内容（成功时 stdout 只有该成员）。未找到、目标不是文本或二进制：exit 4，stdout 为空。 |
 
@@ -41,13 +44,14 @@ ctzip lens -i ARCHIVE --vault VAULT [--passphrase-file FILE] [MODE] [OPTIONS]
 
 | 选项 | 默认 | 说明 |
 |---|---|---|
-| `--regex` | 关 | 仅 `--query`。按 Go RE2 解释 `TEXT`（不支持回溯引用、look-around 等 PCRE 扩展）。编译失败 exit 2。 |
-| `--case-sensitive` | 关 | 仅 `--query`。普通子串和 `--regex` 都区分大小写。 |
+| `--regex` | 关 | 仅 query 模式（`--query` / `--queries-file`）。按 Go RE2 解释每个查询词（不支持回溯引用、look-around 等 PCRE 扩展）。任一模式编译失败 exit 2。多关键词正则逐词独立匹配，不拼接成一条正则。 |
+| `--case-sensitive` | 关 | 仅 query 模式。普通子串和 `--regex` 都区分大小写（多关键词同样适用）。 |
+| `--queries-file FILE` | 无 | 仅 query 模式。UTF-8/GB18030 文本，每行一个非空查询词；空行忽略，最多 256 个词，文件 ≤1 MiB；重复词（含与 `--query` 相同）或非法编码为 exit 2，文件不存在/不可读为 exit 5。见第 11 节。 |
 | `--json` | 关 | 只输出一个 JSON 对象（字段见下）；不输出 ANSI，不发截断提示到 stderr。 |
 | `--extensions LIST` / `--ext LIST` | 见下 | 覆盖默认文本扩展名集合，逗号分隔，如 `.txt,.md` 或 `txt,md`。两个拼写是同一选项，不能同时给；不能与 `--all-text` 同用。 |
 | `--all-text` | 关 | 取消扩展名过滤，尝试所有普通文件；仍执行解码/二进制判断。 |
 | `--encoding auto\|utf-8\|gb18030` | `auto` | 见“编码”。 |
-| `--max-hits N` | `1000` | 仅 `--query`。`0` 表示不限制，最大 `1000000`；其他值/负数 exit 2。 |
+| `--max-hits N` | `1000` | 仅 query 模式。`0` 表示不限制，最大 `1000000`；其他值/负数 exit 2。`--queries-file` 时是**所有查询合计**的保留上限；达到后继续扫描并完整验证，只是不再保留输出。 |
 | `--max-line-bytes SIZE` | `1MiB` | 默认/最大 `1MiB`/`64MiB`。query/list 的逐行缓冲限额，见“超长行”。 |
 | `--max-show-bytes SIZE` | `8MiB` | 仅 `--show`。默认/最大 `8MiB`/`1GiB`；同时限制所选成员原始大小与解码后 UTF-8 字节数。 |
 | `--max-output SIZE` | `8GiB` | 与 `extract` 相同的大小语法和 `parseMaxOutput`；限 xz 解出的 **tar 字节流总量**（头、内容、填充都计入）。 |
@@ -155,6 +159,34 @@ stdout 恰好一个紧凑 JSON 对象（UTF-8，末尾换行，关闭 HTML 转�
 - `hits` 按归档成员顺序、再按行号顺序；每项 `path` 为校验后的归档内路径，`line` 为 LF 行号，`text` 为去 CR 后的解码文本，`line_truncated` 表示该行文本被 `--max-line-bytes` 截断。
 - `truncated` = `hits_truncated` 或任意**已保留**命中 `line_truncated` 为真。
 
+### `--queries-file --json`（多查询结构，0.6.0-lens）
+
+只要命令行给出 `--queries-file`（即使文件只有一个词、或同时给了 `--query`），JSON 就改用下面的结构；只给单个 `--query` 的旧结构完全不变。
+
+```json
+{
+  "archive": "papers.ctar",
+  "mode": "query",
+  "queries": ["文献检索", "alpha"],
+  "regex": false,
+  "case_sensitive": false,
+  "encoding": "auto",
+  "files_scanned": 120,
+  "text_files": 117,
+  "files_matched": 8,
+  "hits": [
+    {"query": "alpha", "path": "docs/guide.txt", "line": 12, "text": "文献检索 Alpha", "line_truncated": false}
+  ],
+  "hits_truncated": false,
+  "truncated": false
+}
+```
+
+- `queries` 是本次实际查询词数组，顺序为 `--query`（若给出）在前，随后是 `--queries-file` 的非空行顺序；重复词已在解析阶段拒绝。
+- 每个 `hits` 项多一个 `query` 字段（命中的查询词）。`hits` 按归档成员顺序、行号顺序、同一行内按 `queries` 下标顺序排列；同一行同一查询词最多一条。
+- `files_matched` 是至少命中任一查询词的文本成员数（即使命中因总上限未保留也计数）；`hits_truncated` 表示达到总 `--max-hits` 后仍有任一查询词的新命中；`truncated` 语义同上。
+- 不存在顶层 `query` 字段（单查询旧结构才有）。
+
 ### `--list --json`
 
 ```json
@@ -189,7 +221,8 @@ stdout 恰好一个紧凑 JSON 对象（UTF-8，末尾换行，关闭 HTML 转�
 
 ### 人读输出
 
-- query：每条命中一行 `path:line: text`，超长行追加上述固定标记；上限截断时 stderr 有提示。
+- query（仅 `--query`，未给 `--queries-file`）：每条命中一行 `path:line: text`，超长行追加上述固定标记；上限截断时 stderr 有提示。
+- query（给了 `--queries-file`）：每条命中一行 `<query>\t<path>:<line>: <text>`；超长行同样追加固定标记；达到总 `--max-hits` 时 stderr 提示与单查询相同。查询词原样输出（不做转义）；若查询词本身含换行/制表符，输出会出现歧义——查询词文件按行读取，因此只可能含制表符，不会含换行；需要机器可读时请用 `--json`。
 - list：每行 `path<TAB>size`。
 - show：原样输出所选文本的 UTF-8 解码结果，无额外标题/换行/JSON 包装。
 - 成功且未发生命中上限截断时 stderr 为空（`--help` 和交互口令提示除外）。
@@ -251,7 +284,7 @@ go vet ./cmd/ctzip                                 -> 通过
 - `TestLensUTF8TruncationKeepsRuneBoundary`：长 UTF-8 行在汉字中间被截断时丢弃不完整尾字节、auto/utf-8 仍可匹配并报 `line_truncated`。
 - `TestLensShowTargetsEncodingsAndJSON`：英文/中文 UTF-8、GBK、混合、带 BOM、空文件的 `--show` 输出；CRLF 保留；JSON 字段；路径规范化（`./`、`//`、反斜杠、尾部 `/`、NFD→NFC）；未找到/非文本/二进制/绝对路径/`..` 的 exit 4；`--all-text`；`--max-show-bytes` 的原始与解码上限；运行前后工作目录路径和文件哈希完全一致（无提取目录、归档/源文件未变）。
 - `TestLensAuthenticationFailuresProduceNoStdout`：翻转 Footer 最后一个字节、Footer tag 区、中间记录、Footer 前记录，各跑 query / `--max-hits 1` / query JSON / list / show / show JSON，全部 exit 3 且 stdout 为空、stderr 无明文；各自截短归档也失败且 stdout 为空；A2 后面追加字节被拒绝；原归档字节不变。
-- `TestLensErrorsUsageCredentialsAndFormats`：缺模式/模式冲突/空 query/仅 query 选项误用/非法编码/越界 max-hits/max-line/max-show/max-output/坏扩展名/未知选项/多次指定归档等 exit 2 且 stdout 为空；`lens --help`、`help lens`、`--version`=`ctzip 0.5.0-lens`；缺归档/缺 Vault exit 5；错口令与另一 Vault exit 3；非 ctar 随机字节/普通 tar exit 4；将有效 ctar 改名 `.zip` 仍按结构识别成功。
+- `TestLensErrorsUsageCredentialsAndFormats`：缺模式/模式冲突/空 query/仅 query 选项误用/非法编码/越界 max-hits/max-line/max-show/max-output/坏扩展名/未知选项/多次指定归档等 exit 2 且 stdout 为空；`lens --help`、`help lens`、`--version`=`ctzip 0.6.0-lens`；缺归档/缺 Vault exit 5；错口令与另一 Vault exit 3；非 ctar 随机字节/普通 tar exit 4；将有效 ctar 改名 `.zip` 仍按结构识别成功。
 - `TestLensTarRulesRejectUnsafeNamesAndTrailingData`：直接构造 CTP1 raw-tar 流，验证 codec=0 正常读取、`../`/嵌套 `../`/绝对路径/反斜杠/冒号/符号链接/硬链接/重复名/大小写折叠冲突/文件当目录/PAX xattr 被拒绝（策略或格式分类）、tar 尾随零被拒绝、raw-tar 的 `--max-output` 限额、短 CTP1 头与截断 tar 为格式错误。
 
 说明：`go mod vendor` 为 `golang.org/x/text/encoding/simplifiedchinese` 及其 `language`/`runes`/`transform`/`internal/utf8internal` 等依赖新增了 vendor 文件；没有改变既有包的 API 或 A2/CTP1/格式行为。
@@ -271,6 +304,63 @@ go vet ./cmd/ctzip                                 -> 通过
 - `argoseal/cmd/ctzip/lens.go`：lens 参数/模式/限额解析、A2Open 内存管道、tar 扫描、文本解码与匹配、JSON/人读输出。
 - `argoseal/cmd/ctzip/lens_test.go`：上述 10 个测试。
 - `argoseal/internal/cantong/lens_stream.go`：只读辅助导出（复用 CTP1/xz/budget/tar 类型/名称跟踪器的实现）。
-- `argoseal/cmd/ctzip/main.go`：版本常量 `0.5.0-lens`、`lens` 分派与帮助文本；没有改 A2/format/既有解包行为。
+- `argoseal/cmd/ctzip/main.go`：版本常量 `0.6.0-lens`、`lens` 分派与帮助文本；没有改 A2/format/既有解包行为。
 - `argoseal/vendor/golang.org/x/text/...`：`go mod vendor` 增加的 GB18030 包及其依赖。
 - 本文档 `cantong-cipher/LENS.md`。原生 GUI 改动见 `argoseal/cmd/ctzip/native_*.go` 与 [LENS-GUI.md](LENS-GUI.md)。
+
+## 11. 多关键词一次扫描（`--queries-file`，0.6.0-lens）
+
+### 11.1 动机与接口
+
+每个 `lens` 调用都要重新做 Vault/Argon2id 解封、A2-S 解密、xz 固实流解压与 tar 解析；分别执行 N 次单查询会把这份固定成本付 N 次。`--queries-file FILE` 把 N 个查询词放进**同一次**解密/解压/扫描：归档只走一遍，命中时按查询词分别记录，全档验证语义与单查询完全相同。
+
+```sh
+ctzip lens papers.ctar --vault me.avlt --passphrase-file pass.txt \
+  --queries-file terms.txt
+# 人读输出（每行）：<query><TAB><path>:<line>: <text>
+# 文献检索	docs/guide.txt:12: 文献检索是研究的基础
+# alpha	docs/guide.txt:13: alpha beta
+
+ctzip lens papers.ctar --vault me.avlt --passphrase-file pass.txt \
+  --query "指定词" --queries-file terms.txt --json
+```
+
+- `--queries-file` 本身即选择 query 模式，可与 `--query TEXT` 同时给；不能与 `--list`/`--show` 同用（模式冲突 exit 2）。`--regex`、`--case-sensitive`、`--max-hits` 在 query 模式下对两者一视同仁。
+- 只给一个 `--query`（不含 `--queries-file`）时，引擎、输出、JSON 结构与 0.5.0 完全兼容；给 `--queries-file` 时总是使用多查询输出/JSON，即使文件里只有一个词。
+
+### 11.2 查询词文件格式与校验
+
+- 文件必须是普通文件（符号链接/目录/设备按现有 `CheckRegularSource` 规则拒绝）。整个文件最多 `1 MiB`（`lensMaxQueriesFileBytes`），一次最多 `256` 个非空查询词（`lensMaxQueries`）。
+- 按 LF 切行；每行去掉一个行尾 CR（支持 CRLF）。**长度为 0 的行被忽略**（包括文件末尾换行产生的空行）；只含空格/制表符的行是合法查询词（保留原样，不去首尾空白）。文件开头的 UTF-8 BOM 被去除。
+- 每个非空行独立判断编码：合法 UTF-8 按 UTF-8；否则按 GB18030 解码（与 `--encoding auto` 的逐行规则一致）。解码失败、输出非法 UTF-8 或含 U+FFFD 的行是用法错误（exit 2）。解码后的查询词含 NUL 也拒绝。
+- 查询词不得重复：`--queries-file` 内两行相同、或与 `--query TEXT` 完全相同的字符串都报 exit 2。比较是精确字符串比较；大小写不同或 Unicode 折叠后相同的词不算重复。
+- 没有任何非空行、查询词超过 256 个、文件超过 1 MiB、坏正则、参数重复或与 `--list`/`--show` 冲突：均为用法错误 exit 2，stdout 为空，且发生在读取归档/Vault 之前。文件不存在/不可读为 I/O 错误 exit 5。
+- 查询词文件只是输入：不会被当作归档内容、不会被当作口令文件，也不会被写入归档；不读取任何口令文件（`--passphrase-file` 仍按原规则单独处理）。
+
+### 11.3 匹配语义与实现
+
+- **普通子串（默认）**：每个查询词独立按“Unicode 大小写不敏感子串”语义匹配。实现把查询词做 `cases.Fold()` 后插入一个字节级 **Aho–Corasick** 自动机，一行文本只扫描一遍即可报告**所有**命中查询词。自动机节点数 ≤ 所有查询词字节数之和 +1；节点数 ≤ 16384 时额外构造完整 goto 表（约 16 MiB 上限），每个输入字节一次数组查找；更大的查询文件仍用稀疏转移 + 失败链，正确性相同。一行命中同一查询词多次（重叠或重复出现）只记录一次。
+- **大小写处理**：不含非 ASCII 字节的行（`auto` 解码后）只做逐字节 ASCII 折叠（A–Z→a–z），不分配；含任意非 ASCII 字节的行使用 `cases.Fold()` 的完整 Unicode folding（可复用缓冲区，不逐行分配）。因此 U+212A KELVIN SIGN 命中查询词 `k`、U+017F LONG S 命中 `ſ` 折叠后的 `s` 等边界与旧实现一致。查询词本身的折叠在构建自动机时完成一次。
+- **`--case-sensitive`**：自动机直接以查询词原文构建，对解码后的行做精确字节子串匹配。
+- **`--regex`**：每个查询词各自编译为独立的 Go RE2（默认加 `(?i)`，`--case-sensitive` 时原样），逐词尝试匹配；任一查询词编译失败 exit 2。多查询正则不合并为一条正则，因此“左优先/捕获组来自哪个模式”等歧义不存在；每条查询词的命中语义与单查询 `--regex --query 该词` 完全相同。正则模式的每行复杂度是 O(查询词数 × 行开销)。
+- **行处理**：与单查询完全相同：按 LF 切行、CRLF 的 CR 不计入文本、命中文本中剩余 CR 删除后再匹配；`auto`/`utf-8` 的 UTF-8 截断保留 rune 边界；BOM 仅首行去除；二进制/非法编码的候选成员整份丢弃并回滚该文件暂存的所有命中、截断状态和计数；`--max-line-bytes` 截断的行只在保留前缀上匹配并带 `line_truncated`。
+- **不缓存**：自动机只保存查询词；折叠缓冲与行缓冲只在本次扫描内复用，扫描结束即丢弃。没有跨调用索引、没有明文缓存或落盘。
+
+### 11.4 `--max-hits` 与计数
+
+- `--max-hits` 是多查询的**总保留上限**：按（文件、行、查询词顺序）逐条累加保留的命中共用。达到上限后仍继续解码、匹配并验证整个归档与 Footer，只为统计与验证，不再保留新命中。
+- 达到上限后只要再出现任一查询词的新命中，就置 `hits_truncated=true`（JSON）/ `truncated=true`；人读模式在 stderr 打印与单查询相同的提示。`--max-hits 0` 不限制。
+- `files_matched` 是至少有一条匹配行的文本成员数，不受保留上限影响；`files_scanned` / `text_files` 定义同单查询。`anyLineTruncate` 只统计**已保留**命中中的超长行。
+- 命中顺序：归档成员顺序 → 行号升序 → 同一行内按查询词数组顺序（`--query` 在前，随后是文件行序）。同一行、同一查询词只输出一次。
+
+### 11.5 输出
+
+- 人读（给了 `--queries-file`）：每条命中一行 `<query>\t<path>:<line>: <text>`。查询词按解码后的原文输出；因为按行读取，查询词不可能含换行，但可以含 TAB，此时人读格式可能有歧义，请改用 `--json`。行截断标记与 `--max-hits` 的 stderr 提示与单查询一致。
+- JSON：见第 4 节 `--queries-file --json`（顶层 `queries` 数组，`hits[].query`）。单查询旧结构不变。
+- 所有结果仍只在 tar 结束标记、xz CRC64/SingleStream 结束、A2 Footer/EOF 与全部限额验证成功后才写 stdout；`--queries-file` 下 Footer 被篡改同样 exit 3 且 stdout 为空（有专门测试）。
+
+### 11.6 性能与测试
+
+- 实测（Windows 桌面，合成 16 MiB / 152,283 行语料，3 次中位数）：`--queries-file` 100 个词的单次调用与单查询同量级；基线做 10 次独立单查询共 59.3 s，而候选一次 10 词调用 6.6 s（约 9 倍）；50/100 词一次调用约 5–7 s。逐行匹配微基准（48k 行 / 3.6 MB）：单查询旧实现 27.7 ms → 新实现 10.8 ms（2.56×，0 allocs）；10 个词旧式循环 31.3 ms → AC 16.9 ms；100 个词 AC 18.4 ms。完整方法、命令、哈希、内存与噪声说明见 [LENS-SPEED.md](LENS-SPEED.md)。
+- 新增测试（`cmd/ctzip/lens_test.go`）：`TestLensQueriesFileMultiQuery`（多词、UTF-8/GBK、Unicode folding、大小写、regex、`--query` 合并、重叠词、单词语义与旧单查询兼容）、`TestLensQueriesFileUnicodeFoldAndGBKQueries`（U+212A/U+017F、BOM+GBK 查询文件、混合编码）、`TestLensQueriesFileErrors`（空文件/空行/重复/NUL/非法编码/超 1 MiB/超 256 词/坏正则/模式冲突/缺文件/参数重复/help）、`TestLensQueriesFileMaxHitsAndAuthentication`（总上限、files_matched 完整、全档验证、Footer 篡改 stdout 空）、`TestLensMatcherMatchesReference`（与逐词参考实现逐行对照：folding/大小写/regex/单查询快速路径）。`go test ./cmd/ctzip -run '^TestLens' -count=1` 通过。
+

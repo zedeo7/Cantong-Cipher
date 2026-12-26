@@ -14,6 +14,7 @@
 
 - [Windows 原生桌面版使用与构建](DESKTOP.md) · [浏览器图形界面](GUI.md) · [原型实现记录](PROTOTYPE.md)
 - [CTZIP 文献透镜（Lens）](LENS.md) · [原生文献检索页签](LENS-GUI.md)
+- [浏览器 Lens 页签](LENS-WEBUI.md) · [检索加速与基准](LENS-SPEED.md)
 - [架构设计](design/CTZIP-DESIGN.md) · [压缩升级与安全边界](design/CTZIP-COMPRESSION.md) · [WinRAR 与后端可行性](design/CTZIP-FEASIBILITY.md)
 - [实现记录](CTZIP-P0-IMPLEMENTATION.md) · [互操作夹具与结果](design/CTZIP-INTEROP-NOTES.md) · [WinRAR CLI 验证](design/CTZIP-WINRAR-CLI-VALIDATION.md)
 - [代码签名与证书](SIGNING.md) · [证书公钥说明](certs/README.md)
@@ -22,6 +23,7 @@
 
 - [CTZIP P0 复核](CTZIP-REVIEW.md) · [GUI 与加固复核](CTZIP-GUI-REVIEW.md) · [原生桌面复核](CTZIP-NATIVE-REVIEW.md)
 - [文献透镜复核](CTZIP-LENS-REVIEW.md)
+- [浏览器 Lens 与检索加速复核](CTZIP-LENS-WEBUI-REVIEW.md)
 - [资源加固报告](CTZIP-HARDENING.md) · [旧浏览器壳复核（历史）](CTZIP-DESKTOP-REVIEW.md)
 
 ### 研究记录
@@ -32,7 +34,7 @@
 
 ### 发行物
 
-- [Windows 便携发行包 0.5.0](release/CTZIP-0.5.0-windows-x64.zip) · [预编译二进制](bin/) · [原生界面截图](screenshots/)
+- [Windows 便携发行包 0.6.0](release/CTZIP-0.6.0-windows-x64.zip) · [预编译二进制](bin/) · [原生界面截图](screenshots/)
 - 早期版本的发行包已从主分支移除；对应复核仍作为历史保留。
 
 ## English
@@ -49,6 +51,7 @@ The project overview is on the repository home page in the [Chinese](../README.m
 
 - [Windows native desktop guide](DESKTOP.md) · [Browser GUI](GUI.md) · [Implementation notes](PROTOTYPE.md)
 - [CTZIP Literature Lens](LENS.md) · [Native Lens workspace](LENS-GUI.md)
+- [Browser Lens tab](LENS-WEBUI.md) · [Search acceleration and benchmarks](LENS-SPEED.md)
 - [Architecture](design/CTZIP-DESIGN.md) · [Compression and security boundaries](design/CTZIP-COMPRESSION.md) · [WinRAR and backend feasibility](design/CTZIP-FEASIBILITY.md)
 - [CTZIP implementation](CTZIP-P0-IMPLEMENTATION.md) · [Interop fixtures](design/CTZIP-INTEROP-NOTES.md) · [WinRAR CLI validation](design/CTZIP-WINRAR-CLI-VALIDATION.md)
 - [Code signing and certificate](SIGNING.md) · [Public certificate notes](certs/README.md)
@@ -57,6 +60,7 @@ The project overview is on the repository home page in the [Chinese](../README.m
 
 - [CTZIP P0 review](CTZIP-REVIEW.md) · [GUI and hardening review](CTZIP-GUI-REVIEW.md) · [Native desktop review](CTZIP-NATIVE-REVIEW.md)
 - [Literature Lens review](CTZIP-LENS-REVIEW.md)
+- [Browser Lens and acceleration review](CTZIP-LENS-WEBUI-REVIEW.md)
 - [Resource hardening](CTZIP-HARDENING.md) · [Old browser wrapper review (historical)](CTZIP-DESKTOP-REVIEW.md)
 
 ### Research records
@@ -67,5 +71,5 @@ The project overview is on the repository home page in the [Chinese](../README.m
 
 ### Releases
 
-- [Windows portable release 0.5.0](release/CTZIP-0.5.0-windows-x64.zip) · [Prebuilt binaries](bin/) · [Native screenshots](screenshots/)
+- [Windows portable release 0.6.0](release/CTZIP-0.6.0-windows-x64.zip) · [Prebuilt binaries](bin/) · [Native screenshots](screenshots/)
 - Earlier release packages were removed from the main branch; their reviews remain for history.

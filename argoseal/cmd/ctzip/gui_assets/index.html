@@ -42,6 +42,7 @@
         <button type="button" role="tab" id="tab-extract" class="tab" aria-selected="false" aria-controls="panel-extract" data-tab="extract" tabindex="-1"><span data-i18n="tab.extract">打开与解压</span></button>
         <button type="button" role="tab" id="tab-bridge" class="tab" aria-selected="false" aria-controls="panel-bridge" data-tab="bridge" tabindex="-1"><span data-i18n="tab.bridge">WinRAR 便携导出</span></button>
         <button type="button" role="tab" id="tab-key" class="tab" aria-selected="false" aria-controls="panel-key" data-tab="key" tabindex="-1"><span data-i18n="tab.key">Bridge Key / 兼容口令</span></button>
+        <button type="button" role="tab" id="tab-lens" class="tab" aria-selected="false" aria-controls="panel-lens" data-tab="lens" tabindex="-1"><span data-i18n="tab.lens">文献检索</span></button>
       </div>
 
       <!-- ============================== 1. Create .ctar ============================== -->
@@ -294,6 +295,92 @@
           </div>
           <p class="help" id="key-panel-note" data-i18n="key.panel.note">密钥只在此标签页内存中显示；切换标签页、清空或离开页面即清除。复制后剪贴板由操作系统和其他应用共享，本程序不会自动清空剪贴板。</p>
           <p id="key-copy-status" class="help copy-status" role="status" aria-live="polite" hidden></p>
+        </section>
+      </section>
+
+      <!-- ============================== 5. Literature Lens ============================== -->
+      <section class="panel" id="panel-lens" role="tabpanel" aria-labelledby="tab-lens" data-panel="lens" hidden>
+        <div class="panel-head">
+          <h1 data-i18n="lens.heading">文献检索（Literature Lens）</h1>
+          <p class="lead" data-i18n="lens.lead">通过 Vault 在本机内存中读取原生 .ctar 内的文本，可全文检索、列出文本文件或读取单个文本；不需要解压，也不会把成员或结果写入磁盘。每次执行都会验证并扫描整个归档。</p>
+        </div>
+        <form id="lens-form" class="card form" data-action="lens" novalidate autocomplete="off">
+          <div class="field">
+            <label for="lens-archive" data-i18n="lens.archive.label">.ctar 归档文件</label>
+            <div class="path-row">
+              <input id="lens-archive" name="archive" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="lens.archive.placeholder" placeholder="原生 .ctar 归档的完整路径" aria-describedby="lens-archive-help">
+              <button type="button" class="btn secondary" data-browse="lens-archive" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+            </div>
+            <p class="help" id="lens-archive-help" data-i18n="lens.archive.help">仅接受原生 .ctar（A2-S）；不读取 zip / 7z / rar 等其他格式。</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="lens-vault" data-i18n="lens.vault.label">Vault 文件</label>
+              <div class="path-row">
+                <input id="lens-vault" name="vault" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="lens.vault.placeholder" placeholder="Vault 文件的完整路径" aria-describedby="lens-vault-help">
+                <button type="button" class="btn secondary" data-browse="lens-vault" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+              </div>
+              <p class="help" id="lens-vault-help" data-i18n="lens.vault.help">用于在内存中解封归档的 Vault；必须与 .ctar 配套。</p>
+            </div>
+            <div class="field">
+              <label for="lens-passphrase" data-i18n="lens.passphrase.label">Vault 口令文件</label>
+              <div class="path-row">
+                <input id="lens-passphrase" name="passphrase_file" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="lens.passphrase.placeholder" placeholder="Vault 口令文件的完整路径" aria-describedby="lens-passphrase-help">
+                <button type="button" class="btn secondary" data-browse="lens-passphrase" data-browse-kind="file" data-browse-mode="file"><span data-i18n="action.browse">浏览…</span></button>
+              </div>
+              <p class="help" id="lens-passphrase-help" data-i18n="lens.passphrase.help">填写口令文件的路径，不是口令本身；此图形界面不会在终端提示口令。</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lens-mode" data-i18n="lens.mode.label">模式</label>
+            <select id="lens-mode" name="lens_mode" aria-describedby="lens-mode-help">
+              <option value="search" selected data-i18n="lens.mode.search">全文检索</option>
+              <option value="list" data-i18n="lens.mode.list">列出文本文件</option>
+              <option value="show" data-i18n="lens.mode.show">读取文本文件</option>
+            </select>
+            <p class="help" id="lens-mode-help" data-i18n="lens.mode.help">切换模式只启用对应字段，已输入的内容和已有结果都会保留。</p>
+          </div>
+
+          <div class="field" data-lens-field="search">
+            <label for="lens-query" data-i18n="lens.query.label">查询文本</label>
+            <input id="lens-query" name="query" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="lens.query.placeholder" placeholder="要检索的文字" aria-describedby="lens-query-help">
+            <p class="help" id="lens-query-help" data-i18n="lens.query.help">按原文传入；默认 Unicode 大小写不敏感。勾选“正则表达式”后按 Go RE2 语法解释。</p>
+          </div>
+
+          <div class="field" data-lens-field="search">
+            <div class="radio-row">
+              <label class="radio"><input type="checkbox" id="lens-regex" name="regex"><span data-i18n="lens.regex">正则表达式</span></label>
+              <label class="radio"><input type="checkbox" id="lens-case" name="case_sensitive"><span data-i18n="lens.case">区分大小写</span></label>
+            </div>
+          </div>
+
+          <div class="field" data-lens-field="search">
+            <label for="lens-max-hits" data-i18n="lens.maxhits.label">最大命中数</label>
+            <input id="lens-max-hits" name="max_hits" type="text" value="1000" inputmode="numeric" autocomplete="off" spellcheck="false" data-i18n-placeholder="lens.maxhits.placeholder" placeholder="默认 1000" aria-describedby="lens-maxhits-help">
+            <p class="help" id="lens-maxhits-help" data-i18n="lens.maxhits.help">0–1,000,000 的整数；0 表示不限制，留空使用命令行默认 1000。命中数上限不限制底层扫描与内存占用。</p>
+          </div>
+
+          <div class="field" data-lens-field="show">
+            <label for="lens-path" data-i18n="lens.path.label">文本路径（归档内）</label>
+            <input id="lens-path" name="lens_path" type="text" required autocomplete="off" spellcheck="false" data-i18n-placeholder="lens.path.placeholder" placeholder="例如 docs/notes.txt" aria-describedby="lens-path-help">
+            <p class="help" id="lens-path-help" data-i18n="lens.path.help">归档内的文本成员路径，不是本机文件路径；目标必须是 Lens 认可的文本文件，否则报错。</p>
+          </div>
+
+          <p class="note" data-i18n="lens.note">安全提示：文本只能通过 Vault 在内存中解密和读取，不落盘；每次执行都会读取并验证整个归档，命中或原文只有在完整校验通过后才会返回。浏览器版未暴露扩展名、编码、行上限、JSON 等高级选项，使用 Lens 默认文本扩展名。</p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary"><span class="spinner" aria-hidden="true" hidden></span><span class="btn-label" data-i18n="lens.run.search">检索</span></button>
+            <button type="button" class="btn ghost" data-clear-form="lens-form"><span data-i18n="action.clear">清空</span></button>
+          </div>
+          <div class="status" data-status="lens" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <section class="lens-result card" aria-labelledby="lens-result-title">
+          <h2 id="lens-result-title" data-i18n="lens.result.title">结果（只读）</h2>
+          <textarea id="lens-result" class="lens-result-text" readonly rows="18" spellcheck="false" wrap="off" data-i18n-aria-label="lens.result.label" aria-label="检索结果（只读）"></textarea>
+          <p class="help" data-i18n="lens.result.note">只显示成功输出或失败信息与退出码。最多保留 4 MiB stdout 和 1 MiB stderr，超出会截断并提示。结果只存在于本页内存，不会自动写入文件或 localStorage（语言偏好除外）。</p>
         </section>
       </section>
     </main>
