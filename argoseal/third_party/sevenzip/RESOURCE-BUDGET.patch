@@ -1,0 +1,157 @@
+diff --git a/hardening.go b/hardening.go
+index a25a952..14ce6c3 100644
+--- a/hardening.go
++++ b/hardening.go
+@@ -3,9 +3,13 @@
+ package sevenzip
+ 
+ import (
++	"errors"
++	"fmt"
++
+ 	"github.com/bodgit/sevenzip/internal/dictcap"
+ 	lzma1 "github.com/bodgit/sevenzip/internal/lzma"
+ 	lzma2 "github.com/bodgit/sevenzip/internal/lzma2"
++	"github.com/bodgit/sevenzip/internal/ppmd"
+ )
+ 
+ // MaxDictionarySize is the fixed maximum LZMA/LZMA2 dictionary (64 MiB) that
+@@ -33,3 +37,37 @@ func LZMA2DictionarySize(properties []byte) (uint64, error) {
+ func LZMADictionarySize(properties []byte) (uint64, error) {
+ 	return lzma1.DictionarySize(properties)
+ }
++
++// MaxFolderDecoderMemory is the budget for LZMA/LZMA2 dictionaries and PPMd
++// models declared by one compressed stream, including an encoded header.
++const MaxFolderDecoderMemory = 128 << 20
++const MaxPPMdModelMemory = ppmd.MaxModelMemorySize
++
++var ErrFolderDecoderMemory = errors.New("sevenzip: compressed stream exceeds decoder memory budget")
++var ErrPPMdModelMemory = ppmd.ErrModelMemoryTooLarge
++
++func (f *folder) checkDecoderMemory() error {
++	var total uint64
++	for _, coder := range f.coder {
++		var size uint64
++		var err error
++		switch string(coder.id) {
++		case "\x03\x01\x01":
++			size, err = LZMADictionarySize(coder.properties)
++			// The classic decoder rounds small dictionaries up to 4 KiB.
++			size = max(size, 4096)
++		case "\x21":
++			size, err = LZMA2DictionarySize(coder.properties)
++		case "\x03\x04\x01":
++			size, err = ppmd.ModelMemorySize(coder.properties)
++		}
++		if err != nil {
++			return err
++		}
++		total += size
++		if total > MaxFolderDecoderMemory {
++			return fmt.Errorf("%w: declared %d bytes (limit %d)", ErrFolderDecoderMemory, total, MaxFolderDecoderMemory)
++		}
++	}
++	return nil
++}
+diff --git a/struct.go b/struct.go
+index bb6ddca..7d09775 100644
+--- a/struct.go
++++ b/struct.go
+@@ -260,6 +260,9 @@ func (si *streamsInfo) folderOffset(folder int) int64 {
+ //nolint:cyclop,funlen,lll
+ func (si *streamsInfo) folderReader(r io.ReaderAt, folder int, password string) (*folderReadCloser, uint32, bool, error) {
+ 	f := si.unpackInfo.folder[folder]
++	if err := f.checkDecoderMemory(); err != nil {
++		return nil, 0, false, err
++	}
+ 	in := make([]io.ReadCloser, f.in)
+ 	out := make([]io.ReadCloser, f.out)
+ 
+diff --git a/internal/ppmd/reader.go b/internal/ppmd/reader.go
+index 22dabd7..dde276d 100644
+--- a/internal/ppmd/reader.go
++++ b/internal/ppmd/reader.go
+@@ -48,18 +48,29 @@ func (rc *readCloser) Read(p []byte) (int, error) {
+ 	return n, err
+ }
+ 
++// ModelMemorySize checks the declared PPMd model memory before allocation.
++func ModelMemorySize(p []byte) (uint64, error) {
++	if len(p) != 5 {
++		return 0, errInsufficientProperties
++	}
++	memory := uint64(binary.LittleEndian.Uint32(p[1:]))
++	if memory > MaxModelMemorySize {
++		return memory, fmt.Errorf("%w: PPMd properties declare %d bytes (limit %d)", ErrModelMemoryTooLarge, memory, MaxModelMemorySize)
++	}
++	return memory, nil
++}
++
+ // NewReader returns a new PPMD io.ReadCloser.
+ func NewReader(p []byte, uncompressedSize uint64, readers []io.ReadCloser) (io.ReadCloser, error) {
+ 	if len(readers) != 1 {
+ 		return nil, errNeedOneReader
+ 	}
+ 
+-	if len(p) != 5 {
+-		return nil, errInsufficientProperties
++	memory, err := ModelMemorySize(p)
++	if err != nil {
++		return nil, err
+ 	}
+-
+ 	order := p[0]
+-	memory := binary.LittleEndian.Uint32(p[1:])
+ 
+ 	pr, err := ppmd.NewH7zReader(readers[0], int(order), int(memory), int(uncompressedSize)) //nolint:gosec
+ 	if err != nil {
+@@ -71,3 +82,7 @@ func NewReader(p []byte, uncompressedSize uint64, readers []io.ReadCloser) (io.R
+ 		r: &pr,
+ 	}, nil
+ }
++
++const MaxModelMemorySize = 64 << 20
++
++var ErrModelMemoryTooLarge = errors.New("sevenzip: PPMd model exceeds hardening limit")
+diff --git a/resource_budget_test.go b/resource_budget_test.go
+new file mode 100644
+--- /dev/null
++++ b/resource_budget_test.go
+@@ -0,0 +1,36 @@
++package sevenzip
++
++import (
++	"encoding/binary"
++	"errors"
++	"io"
++	"testing"
++)
++
++func TestFolderDecoderMemoryBudget(t *testing.T) {
++	lzma2 := &coder{id: []byte{0x21}, properties: []byte{28}}
++	model := []byte{6, 0, 0, 0, 0}
++	binary.LittleEndian.PutUint32(model[1:], MaxPPMdModelMemory)
++	ppmd := &coder{id: []byte{0x03, 0x04, 0x01}, properties: model}
++	allowed := &folder{coder: []*coder{lzma2, ppmd}}
++	if err := allowed.checkDecoderMemory(); err != nil {
++		t.Fatalf("exact budget: %v", err)
++	}
++
++	over := &folder{coder: []*coder{lzma2, ppmd, lzma2}}
++	// Leave the rest of the metadata unset. Budget rejection must precede
++	// stream initialization or access to packed input.
++	stream := streamsInfo{unpackInfo: &unpackInfo{folder: []*folder{over}}}
++	if _, _, _, err := stream.folderReader(nil, 0, ""); !errors.Is(err, ErrFolderDecoderMemory) {
++		t.Fatalf("over budget: %v", err)
++	}
++
++	binary.LittleEndian.PutUint32(model[1:], MaxPPMdModelMemory+1)
++	if err := allowed.checkDecoderMemory(); !errors.Is(err, ErrPPMdModelMemory) {
++		t.Fatalf("over PPMd limit: %v", err)
++	}
++	constructor := decompressor(ppmd.id)
++	if _, err := constructor(model, 0, []io.ReadCloser{nil}); !errors.Is(err, ErrPPMdModelMemory) {
++		t.Fatalf("PPMd constructor did not reject before reading input: %v", err)
++	}
++}

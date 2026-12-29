@@ -48,18 +48,29 @@ func (rc *readCloser) Read(p []byte) (int, error) {
 	return n, err
 }
 
+// ModelMemorySize checks the declared PPMd model memory before allocation.
+func ModelMemorySize(p []byte) (uint64, error) {
+	if len(p) != 5 {
+		return 0, errInsufficientProperties
+	}
+	memory := uint64(binary.LittleEndian.Uint32(p[1:]))
+	if memory > MaxModelMemorySize {
+		return memory, fmt.Errorf("%w: PPMd properties declare %d bytes (limit %d)", ErrModelMemoryTooLarge, memory, MaxModelMemorySize)
+	}
+	return memory, nil
+}
+
 // NewReader returns a new PPMD io.ReadCloser.
 func NewReader(p []byte, uncompressedSize uint64, readers []io.ReadCloser) (io.ReadCloser, error) {
 	if len(readers) != 1 {
 		return nil, errNeedOneReader
 	}
 
-	if len(p) != 5 {
-		return nil, errInsufficientProperties
+	memory, err := ModelMemorySize(p)
+	if err != nil {
+		return nil, err
 	}
-
 	order := p[0]
-	memory := binary.LittleEndian.Uint32(p[1:])
 
 	pr, err := ppmd.NewH7zReader(readers[0], int(order), int(memory), int(uncompressedSize)) //nolint:gosec
 	if err != nil {
@@ -71,3 +82,7 @@ func NewReader(p []byte, uncompressedSize uint64, readers []io.ReadCloser) (io.R
 		r: &pr,
 	}, nil
 }
+
+const MaxModelMemorySize = 64 << 20
+
+var ErrModelMemoryTooLarge = errors.New("sevenzip: PPMd model exceeds hardening limit")
