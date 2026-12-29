@@ -1,0 +1,15 @@
+{
+ "toy": true,
+ "block_bits_w": 8,
+ "key_bits": 8,
+ "X_bits": 16,
+ "trials": 200,
+ "averages": {
+  "unknownX_distinct_candidates": 255.495,
+  "knownX_key_matches": 1.0,
+  "single_ss_leak_knownX_matches": 1.0,
+  "two_pad_knownX_mitm_pairs": 1.005
+ },
+ "note": "n=8 toy only: 2^w=256 key trials vs 2^(w/2)=16 per pad side; NOT Threefish/Skein/X-Wing/T64-2 claims.  Models ideal 512-bit-key two-block cipher by 8-bit key/two independent block permutations.",
+ "elapsed_s": 0.04
+}

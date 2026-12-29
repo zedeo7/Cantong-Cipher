@@ -1,0 +1,31 @@
+{
+ "toy": true,
+ "n_bits": 16,
+ "N": 65536,
+ "key_entropy_bits_analog": 8,
+ "support_size_M": 256,
+ "trials": 40,
+ "success_counts": {
+  "one_round_Kin_support_attack_success": 40,
+  "one_round_Kout_support_attack_success": 40,
+  "two_round_two_key_guessK1_success": 40,
+  "two_round_two_key_guessK2_success": 40,
+  "two_round_three_key_MITM_true_found": 40,
+  "two_round_three_key_MITM_true_verified": 40
+ },
+ "mitm_total_verified_matches": 40,
+ "mitm_false_or_extra_candidates": 0,
+ "full_support_check": {
+  "n": 16,
+  "N": 65536,
+  "delta": 1,
+  "image_size": 25858,
+  "N_over_2": 32768,
+  "image_fraction": 0.394561767578125,
+  "ideal_false_accept_bound": 0.39456778820477606,
+  "lower_bound_advantage": 0.605432211795224,
+  "note": "full-support delta=1, public-codebook toy sanity check only"
+ },
+ "note": "TOY scaling check only (n=16, support=2^8). NOT a claim about T64-2 n=512; the real attacks in the report follow the same equations with n=512 and support 2^256.",
+ "elapsed_s": 2.34
+}

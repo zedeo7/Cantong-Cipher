@@ -48,6 +48,8 @@
 
 **G3.9 执行结果（2026-12-26）**：[CANTONG-X-G3.9-EXECUTION.md](design/CANTONG-X-G3.9-EXECUTION.md)。EM X-Seed 的 AK/X-Wing 封装被独立红队与总复核判为 BLOCKER，原“支持集到 2^512”结论已撤回；无 r≤3 trail 解；Λ 得到初等联合界（相邻层和≥5、总和≥25，边界 B_byte=20 仍为 imported），仿射对合 8,160 类全部阴性。G3.9 = PARTIAL/OPEN，G4 仍 NO-GO，T64-2 仍 EXPERIMENTAL / suite 5 / 默认关闭；本轮只落地报告/脚本/复核，不改生产。
 
+**G3.10 EM 白化密钥 DP2（2026-12-30）**：[CANTONG-X-G3.10-DP2.md](design/CANTONG-X-G3.10-DP2.md)。X-Seed-DP2 canonical v1（每接收者两次独立 X-Wing、双 HMAC 掩码、联合 HMAC-SHA512 tag、secret-key HMAC）在窄模型下把 G3.8 的 2-query 支持集攻击从约 2^256 推到约 2^512；但整体受 X-Wing 约 128-bit、AK 256-bit、known-X 2^256 MITM、固定公开 P_T 等限制。判定 **CONDITIONAL CANDIDATE / OPEN-G4**；G4 仍 NO-GO，suite 6 不冻结/不实现，suite 5 默认关闭，生产未改。
+
 ## 2A. 高压缩工作流（2026-12-26 后续，独立于 G3）
 
 - **设计**：[CANTONG-7Z-DESIGN.md](design/CANTONG-7Z-DESIGN.md) 已梳理 7z 的 LZMA2 solid、BCJ/BCJ2、Delta、PPMd、BZip2、DEFLATE、zstd 的取舍；建议第一阶段只采用 **LZMA2 solid**（保留 raw/DEFLATE/zstd），BCJ x86/ARM64 只作为后续可选过滤器，PPMd/BZip2/Delta/BCJ2 不进入首版 v4；不采用 7z AES/容器。设计还给出独立 **CANTONG4/version4/suite6** 草案（加密 manifest、逻辑内容流、块级格式），**未冻结、未实现**。

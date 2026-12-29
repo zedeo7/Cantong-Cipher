@@ -1,0 +1,174 @@
+{
+  "hashes": {
+    "em_report": "4ca8b7424d34a70c0aea9d1f43bbe59ddf57bcdbebde06e5d14f16d073eafaf2",
+    "env_report": "96193a0d42e601900ba9250496fd28909a452ea6af0d0bc9e2cb0b2ee6989648",
+    "rt_report": "99155358e7149ec02ded53140a8316f0451a38d74cf1bb444e2de2795857a0aa",
+    "rt_final_report": "913aed2b9293cad022bf6f8094a2a113a34c0cf4bd08d7f46958d7107590f98d",
+    "em_toy_py": "1523ff3d4467606989548072fe40e908acc31aff1599f7c6080d0607b82c44b3",
+    "em_toy_json": "f6984c154553e72b894b3dcdfd3a73edcf390fb87f9533176a48291edc2498e3",
+    "em_toy_log": "1ee888c170de0728e7f29278d8545b4860291ae460e5a1538a33ff8084a053f5",
+    "env_toy_py": "344ef0366cde42c4c5181920f89383535d477b592cba35d515faae959fddd4e2",
+    "env_toy_json": "07f4e334fcccff3fba16c86a97df7ca70a6d837d14e3405d96e45ec75edbf46e",
+    "env_toy_log": "23b2a65fdab7ba1d4d1572b2b8fd7ab305e2a1166bcbde26181b40fa3926e508",
+    "rt_toy_py": "1f6175ad88c1d75e3136531f4f7f07003adaf5dfbcb1132322893a4c24e09044",
+    "rt_toy_json": "b29c0b0030e08f96e50a5f9f5953e06566167cd8b3d4a85b4d6195afd13914ac",
+    "rt_toy_log": "3fea7772222822680570fe6293d56363848e8db9f259ed7da64d83356646def2"
+  },
+  "published_toy_hash_checks": {
+    "em_toy_py": {
+      "published": "1523ff3d4467606989548072fe40e908acc31aff1599f7c6080d0607b82c44b3",
+      "current": "1523ff3d4467606989548072fe40e908acc31aff1599f7c6080d0607b82c44b3",
+      "match": true
+    },
+    "em_toy_json": {
+      "published": "f6984c154553e72b894b3dcdfd3a73edcf390fb87f9533176a48291edc2498e3",
+      "current": "f6984c154553e72b894b3dcdfd3a73edcf390fb87f9533176a48291edc2498e3",
+      "match": true
+    },
+    "em_toy_log": {
+      "published": "1ee888c170de0728e7f29278d8545b4860291ae460e5a1538a33ff8084a053f5",
+      "current": "1ee888c170de0728e7f29278d8545b4860291ae460e5a1538a33ff8084a053f5",
+      "match": true
+    },
+    "env_toy_py": {
+      "published": "344ef0366cde42c4c5181920f89383535d477b592cba35d515faae959fddd4e2",
+      "current": "344ef0366cde42c4c5181920f89383535d477b592cba35d515faae959fddd4e2",
+      "match": true
+    },
+    "env_toy_json": {
+      "published": "07f4e334fcccff3fba16c86a97df7ca70a6d837d14e3405d96e45ec75edbf46e",
+      "current": "07f4e334fcccff3fba16c86a97df7ca70a6d837d14e3405d96e45ec75edbf46e",
+      "match": true
+    },
+    "env_toy_log": {
+      "published": "23b2a65fdab7ba1d4d1572b2b8fd7ab305e2a1166bcbde26181b40fa3926e508",
+      "current": "23b2a65fdab7ba1d4d1572b2b8fd7ab305e2a1166bcbde26181b40fa3926e508",
+      "match": true
+    },
+    "rt_toy_py": {
+      "published": "1f6175ad88c1d75e3136531f4f7f07003adaf5dfbcb1132322893a4c24e09044",
+      "current": "1f6175ad88c1d75e3136531f4f7f07003adaf5dfbcb1132322893a4c24e09044",
+      "match": true
+    },
+    "rt_toy_json": {
+      "published": "b29c0b0030e08f96e50a5f9f5953e06566167cd8b3d4a85b4d6195afd13914ac",
+      "current": "b29c0b0030e08f96e50a5f9f5953e06566167cd8b3d4a85b4d6195afd13914ac",
+      "match": true
+    },
+    "rt_toy_log": {
+      "published": "3fea7772222822680570fe6293d56363848e8db9f259ed7da64d83356646def2",
+      "current": "3fea7772222822680570fe6293d56363848e8db9f259ed7da64d83356646def2",
+      "match": true
+    }
+  },
+  "doc_checks": {
+    "common_labels_in_both": {
+      "ARGSEAL4/dp2/header-bind/v1": [
+        true,
+        true
+      ],
+      "ARGSEAL4/dp2/xseed-key1/v1": [
+        true,
+        true
+      ],
+      "ARGSEAL4/dp2/xseed-key2/v1": [
+        true,
+        true
+      ],
+      "ARGSEAL4/dp2/pad/v1": [
+        true,
+        true
+      ],
+      "ARGSEAL4/dp2/xseed-tag/v1": [
+        true,
+        true
+      ],
+      "ARGSEAL4/dp2/ak-wrap-key/v1": [
+        true,
+        true
+      ],
+      "ARGSEAL4/dp2/ak-wrap-aad/v1": [
+        true,
+        true
+      ],
+      "ARGSEAL4/dp2/header-tag/v1": [
+        true,
+        true
+      ],
+      "ARGSEAL4/dp2/aead-key/v1": [
+        true,
+        true
+      ]
+    },
+    "extra_env_labels_absent_em": {
+      "ARGSEAL4/dp2/chunk/v1": [
+        false,
+        true
+      ],
+      "ARGSEAL4/dp2/footer/v1": [
+        false,
+        true
+      ],
+      "ARGSEAL4/dp2/eof/v1": [
+        false,
+        true
+      ]
+    },
+    "em_BE32_counter_in_both": [
+      true,
+      true
+    ],
+    "em_2280_public_slot_in_both": [
+      true,
+      true
+    ],
+    "em_2520_slot_in_both": [
+      true,
+      true
+    ],
+    "redteam_seen_em_hash": {
+      "seen": "b3c4459beb10aa31603c8973b7f0837b9dd2c1cee17c086cc8fd2b9848272339",
+      "current": "4ca8b7424d34a70c0aea9d1f43bbe59ddf57bcdbebde06e5d14f16d073eafaf2",
+      "match": false
+    },
+    "redteam_seen_env_hash": {
+      "seen": "bd0c2b64e18eb3ab571ea12452c4249d3e4c803028e5ac5b56abeea0eaece7e7",
+      "current": "96193a0d42e601900ba9250496fd28909a452ea6af0d0bc9e2cb0b2ee6989648",
+      "match": false
+    },
+    "em_E1_current_has_old_stale_tag_values": false,
+    "em_E1_current_has_correct_tag_values": true,
+    "em_current_still_claims_em_toy_uses_Kak_derivation": false,
+    "em_current_explicitly_limits_EM_toy_to_K1K2PadTag": true,
+    "rt_final_exists_and_says_prior_high_closed": true,
+    "old_rt_current_has_historical_snapshot_banner": true,
+    "rt_final_body_cites_old_rt_hash_9b2928": true,
+    "old_rt_current_hash_is_99155358": true
+  },
+  "rerun_diffs": {
+    "em_only_fields": [
+      [
+        "/python",
+        "3.9.1",
+        "3.12.14"
+      ]
+    ],
+    "env_only_fields": [
+      [
+        "/generated_local",
+        "2026-12-30T01:13:33+0800",
+        "2026-12-30T01:16:01+0800"
+      ]
+    ],
+    "rt_exact_equal": true,
+    "env_vector_exact_equal": true
+  },
+  "em_actual_tag_valid_means": {
+    "n8": 2,
+    "n12": 2.25
+  },
+  "redteam_actual_tag_valid_means": {
+    "n8": 1.78125,
+    "n12": 2.2
+  }
+}

@@ -1,0 +1,4372 @@
+{
+  "schema": "g310-redteam-toys-v1",
+  "scope": "toy only; no real 512-bit attack; not a proof about actual P_T",
+  "dp2_n8": {
+    "n": 8,
+    "N": 256,
+    "k": 4,
+    "A_key_space": 16,
+    "pair_space": 256,
+    "X_space": 65536,
+    "samples": 64,
+    "mean_S_kin_size": 161.046875,
+    "mean_S_kin_fraction_of_N": 0.62908935546875,
+    "mean_S_kout_size": 162.09375,
+    "mean_S_x_size": 255.53125,
+    "mean_valid_pair_count": 1.78125,
+    "mean_valid_kin_size": 1.765625,
+    "mean_I_size": 90.15625,
+    "mean_ideal_accept": 0.35355392156862747,
+    "mean_advantage": 0.6464460784313726,
+    "mean_I_valid_size": 1.765625,
+    "mean_old_S_kin_size": 15.671875,
+    "mean_old_advantage": 0.9427696078431372,
+    "mean_one_seed_S_kin_size": 15.515625,
+    "mean_one_seed_advantage": 0.9417279411764705,
+    "all_true_values_included": true,
+    "rows": [
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 161,
+        "S_kout_size": 165,
+        "S_x_size": 256,
+        "valid_pair_count": 3,
+        "valid_kin_size": 3,
+        "I_size": 86,
+        "ideal_accept": 0.33725490196078434,
+        "advantage": 0.6627450980392157,
+        "I_valid_size": 3,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 157,
+        "S_kout_size": 151,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 84,
+        "ideal_accept": 0.32941176470588235,
+        "advantage": 0.6705882352941177,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 165,
+        "S_kout_size": 168,
+        "S_x_size": 256,
+        "valid_pair_count": 3,
+        "valid_kin_size": 3,
+        "I_size": 95,
+        "ideal_accept": 0.37254901960784315,
+        "advantage": 0.6274509803921569,
+        "I_valid_size": 3,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 164,
+        "S_kout_size": 170,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 83,
+        "ideal_accept": 0.3254901960784314,
+        "advantage": 0.6745098039215687,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9529411764705882
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 177,
+        "S_kout_size": 153,
+        "S_x_size": 256,
+        "valid_pair_count": 3,
+        "valid_kin_size": 3,
+        "I_size": 94,
+        "ideal_accept": 0.3686274509803922,
+        "advantage": 0.6313725490196078,
+        "I_valid_size": 3,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 148,
+        "S_kout_size": 162,
+        "S_x_size": 254,
+        "valid_pair_count": 4,
+        "valid_kin_size": 4,
+        "I_size": 95,
+        "ideal_accept": 0.37254901960784315,
+        "advantage": 0.6274509803921569,
+        "I_valid_size": 4,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9529411764705882,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 161,
+        "S_kout_size": 160,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 91,
+        "ideal_accept": 0.3568627450980392,
+        "advantage": 0.6431372549019607,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 162,
+        "S_kout_size": 171,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 85,
+        "ideal_accept": 0.3333333333333333,
+        "advantage": 0.6666666666666667,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 148,
+        "S_kout_size": 162,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 87,
+        "ideal_accept": 0.3411764705882353,
+        "advantage": 0.6588235294117647,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 156,
+        "S_kout_size": 165,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 86,
+        "ideal_accept": 0.33725490196078434,
+        "advantage": 0.6627450980392157,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 158,
+        "S_kout_size": 154,
+        "S_x_size": 256,
+        "valid_pair_count": 3,
+        "valid_kin_size": 3,
+        "I_size": 91,
+        "ideal_accept": 0.3568627450980392,
+        "advantage": 0.6431372549019607,
+        "I_valid_size": 3,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 156,
+        "S_kout_size": 172,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 84,
+        "ideal_accept": 0.32941176470588235,
+        "advantage": 0.6705882352941177,
+        "I_valid_size": 2,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 175,
+        "S_kout_size": 161,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 94,
+        "ideal_accept": 0.3686274509803922,
+        "advantage": 0.6313725490196078,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 165,
+        "S_kout_size": 164,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 103,
+        "ideal_accept": 0.403921568627451,
+        "advantage": 0.596078431372549,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 160,
+        "S_kout_size": 155,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 92,
+        "ideal_accept": 0.3607843137254902,
+        "advantage": 0.6392156862745098,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 156,
+        "S_kout_size": 166,
+        "S_x_size": 254,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 87,
+        "ideal_accept": 0.3411764705882353,
+        "advantage": 0.6588235294117647,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 14,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 139,
+        "S_kout_size": 174,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 85,
+        "ideal_accept": 0.3333333333333333,
+        "advantage": 0.6666666666666667,
+        "I_valid_size": 2,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9490196078431372,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 157,
+        "S_kout_size": 168,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 95,
+        "ideal_accept": 0.37254901960784315,
+        "advantage": 0.6274509803921569,
+        "I_valid_size": 2,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 163,
+        "S_kout_size": 160,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 85,
+        "ideal_accept": 0.3333333333333333,
+        "advantage": 0.6666666666666667,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 172,
+        "S_kout_size": 158,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 88,
+        "ideal_accept": 0.34509803921568627,
+        "advantage": 0.6549019607843137,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9529411764705882,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9490196078431372
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 163,
+        "S_kout_size": 163,
+        "S_x_size": 256,
+        "valid_pair_count": 3,
+        "valid_kin_size": 3,
+        "I_size": 89,
+        "ideal_accept": 0.34901960784313724,
+        "advantage": 0.6509803921568628,
+        "I_valid_size": 3,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 150,
+        "S_kout_size": 175,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 93,
+        "ideal_accept": 0.36470588235294116,
+        "advantage": 0.6352941176470588,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 152,
+        "S_kout_size": 168,
+        "S_x_size": 254,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 95,
+        "ideal_accept": 0.37254901960784315,
+        "advantage": 0.6274509803921569,
+        "I_valid_size": 2,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 167,
+        "S_kout_size": 164,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 93,
+        "ideal_accept": 0.36470588235294116,
+        "advantage": 0.6352941176470588,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 166,
+        "S_kout_size": 166,
+        "S_x_size": 254,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 90,
+        "ideal_accept": 0.35294117647058826,
+        "advantage": 0.6470588235294117,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 156,
+        "S_kout_size": 161,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 87,
+        "ideal_accept": 0.3411764705882353,
+        "advantage": 0.6588235294117647,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 172,
+        "S_kout_size": 164,
+        "S_x_size": 254,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 89,
+        "ideal_accept": 0.34901960784313724,
+        "advantage": 0.6509803921568628,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9490196078431372,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 166,
+        "S_kout_size": 167,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 94,
+        "ideal_accept": 0.3686274509803922,
+        "advantage": 0.6313725490196078,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 163,
+        "S_kout_size": 170,
+        "S_x_size": 254,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 96,
+        "ideal_accept": 0.3764705882352941,
+        "advantage": 0.6235294117647059,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 168,
+        "S_kout_size": 152,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 100,
+        "ideal_accept": 0.39215686274509803,
+        "advantage": 0.607843137254902,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 154,
+        "S_kout_size": 170,
+        "S_x_size": 254,
+        "valid_pair_count": 3,
+        "valid_kin_size": 3,
+        "I_size": 94,
+        "ideal_accept": 0.3686274509803922,
+        "advantage": 0.6313725490196078,
+        "I_valid_size": 3,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 165,
+        "S_kout_size": 163,
+        "S_x_size": 256,
+        "valid_pair_count": 3,
+        "valid_kin_size": 2,
+        "I_size": 94,
+        "ideal_accept": 0.3686274509803922,
+        "advantage": 0.6313725490196078,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 176,
+        "S_kout_size": 170,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 97,
+        "ideal_accept": 0.3803921568627451,
+        "advantage": 0.6196078431372549,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 157,
+        "S_kout_size": 166,
+        "S_x_size": 256,
+        "valid_pair_count": 3,
+        "valid_kin_size": 3,
+        "I_size": 82,
+        "ideal_accept": 0.3215686274509804,
+        "advantage": 0.6784313725490196,
+        "I_valid_size": 3,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 167,
+        "S_kout_size": 142,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 91,
+        "ideal_accept": 0.3568627450980392,
+        "advantage": 0.6431372549019607,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 14,
+        "one_seed_advantage": 0.9490196078431372
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 155,
+        "S_kout_size": 171,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 86,
+        "ideal_accept": 0.33725490196078434,
+        "advantage": 0.6627450980392157,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 175,
+        "S_kout_size": 163,
+        "S_x_size": 254,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 93,
+        "ideal_accept": 0.36470588235294116,
+        "advantage": 0.6352941176470588,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 159,
+        "S_kout_size": 145,
+        "S_x_size": 254,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 91,
+        "ideal_accept": 0.3568627450980392,
+        "advantage": 0.6431372549019607,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 165,
+        "S_kout_size": 157,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 82,
+        "ideal_accept": 0.3215686274509804,
+        "advantage": 0.6784313725490196,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 157,
+        "S_kout_size": 155,
+        "S_x_size": 254,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 87,
+        "ideal_accept": 0.3411764705882353,
+        "advantage": 0.6588235294117647,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 146,
+        "S_kout_size": 156,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 90,
+        "ideal_accept": 0.35294117647058826,
+        "advantage": 0.6470588235294117,
+        "I_valid_size": 2,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 158,
+        "S_kout_size": 170,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 86,
+        "ideal_accept": 0.33725490196078434,
+        "advantage": 0.6627450980392157,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 161,
+        "S_kout_size": 165,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 88,
+        "ideal_accept": 0.34509803921568627,
+        "advantage": 0.6549019607843137,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9490196078431372
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 172,
+        "S_kout_size": 157,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 92,
+        "ideal_accept": 0.3607843137254902,
+        "advantage": 0.6392156862745098,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 171,
+        "S_kout_size": 151,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 95,
+        "ideal_accept": 0.37254901960784315,
+        "advantage": 0.6274509803921569,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 167,
+        "S_kout_size": 163,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 89,
+        "ideal_accept": 0.34901960784313724,
+        "advantage": 0.6509803921568628,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 153,
+        "S_kout_size": 176,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 98,
+        "ideal_accept": 0.3843137254901961,
+        "advantage": 0.615686274509804,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 170,
+        "S_kout_size": 161,
+        "S_x_size": 256,
+        "valid_pair_count": 4,
+        "valid_kin_size": 4,
+        "I_size": 91,
+        "ideal_accept": 0.3568627450980392,
+        "advantage": 0.6431372549019607,
+        "I_valid_size": 4,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 149,
+        "S_kout_size": 162,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 86,
+        "ideal_accept": 0.33725490196078434,
+        "advantage": 0.6627450980392157,
+        "I_valid_size": 1,
+        "old_S_kin_size": 14,
+        "old_advantage": 0.9490196078431372,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 170,
+        "S_kout_size": 146,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 95,
+        "ideal_accept": 0.37254901960784315,
+        "advantage": 0.6274509803921569,
+        "I_valid_size": 2,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 157,
+        "S_kout_size": 161,
+        "S_x_size": 254,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 87,
+        "ideal_accept": 0.3411764705882353,
+        "advantage": 0.6588235294117647,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 14,
+        "one_seed_advantage": 0.9490196078431372
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 148,
+        "S_kout_size": 155,
+        "S_x_size": 254,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 78,
+        "ideal_accept": 0.3058823529411765,
+        "advantage": 0.6941176470588235,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9490196078431372,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 171,
+        "S_kout_size": 165,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 93,
+        "ideal_accept": 0.36470588235294116,
+        "advantage": 0.6352941176470588,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 14,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 153,
+        "S_kout_size": 170,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 88,
+        "ideal_accept": 0.34509803921568627,
+        "advantage": 0.6549019607843137,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 166,
+        "S_kout_size": 166,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 90,
+        "ideal_accept": 0.35294117647058826,
+        "advantage": 0.6470588235294117,
+        "I_valid_size": 2,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9529411764705882,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 166,
+        "S_kout_size": 168,
+        "S_x_size": 254,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 100,
+        "ideal_accept": 0.39215686274509803,
+        "advantage": 0.607843137254902,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 156,
+        "S_kout_size": 163,
+        "S_x_size": 254,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 89,
+        "ideal_accept": 0.34901960784313724,
+        "advantage": 0.6509803921568628,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 161,
+        "S_kout_size": 162,
+        "S_x_size": 256,
+        "valid_pair_count": 4,
+        "valid_kin_size": 4,
+        "I_size": 90,
+        "ideal_accept": 0.35294117647058826,
+        "advantage": 0.6470588235294117,
+        "I_valid_size": 4,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 153,
+        "S_kout_size": 161,
+        "S_x_size": 256,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 87,
+        "ideal_accept": 0.3411764705882353,
+        "advantage": 0.6588235294117647,
+        "I_valid_size": 2,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 172,
+        "S_kout_size": 151,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 92,
+        "ideal_accept": 0.3607843137254902,
+        "advantage": 0.6392156862745098,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9411764705882353,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9450980392156862
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 166,
+        "S_kout_size": 151,
+        "S_x_size": 256,
+        "valid_pair_count": 3,
+        "valid_kin_size": 3,
+        "I_size": 90,
+        "ideal_accept": 0.35294117647058826,
+        "advantage": 0.6470588235294117,
+        "I_valid_size": 3,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 16,
+        "one_seed_advantage": 0.9372549019607843
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 164,
+        "S_kout_size": 169,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 90,
+        "ideal_accept": 0.35294117647058826,
+        "advantage": 0.6470588235294117,
+        "I_valid_size": 1,
+        "old_S_kin_size": 16,
+        "old_advantage": 0.9372549019607843,
+        "one_seed_S_kin_size": 14,
+        "one_seed_advantage": 0.9490196078431372
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 151,
+        "S_kout_size": 154,
+        "S_x_size": 256,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 83,
+        "ideal_accept": 0.3254901960784314,
+        "advantage": 0.6745098039215687,
+        "I_valid_size": 1,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9490196078431372,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 153,
+        "S_kout_size": 160,
+        "S_x_size": 254,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 90,
+        "ideal_accept": 0.35294117647058826,
+        "advantage": 0.6470588235294117,
+        "I_valid_size": 2,
+        "old_S_kin_size": 15,
+        "old_advantage": 0.9450980392156862,
+        "one_seed_S_kin_size": 15,
+        "one_seed_advantage": 0.9411764705882353
+      }
+    ]
+  },
+  "dp2_n12": {
+    "n": 12,
+    "N": 4096,
+    "k": 6,
+    "A_key_space": 64,
+    "pair_space": 4096,
+    "X_space": 16777216,
+    "samples": 10,
+    "mean_S_kin_size": 2580.1,
+    "mean_S_kin_fraction_of_N": 0.6299072265625,
+    "mean_S_kout_size": 2584.1,
+    "mean_S_x_size": 4095.6,
+    "mean_valid_pair_count": 2.2,
+    "mean_valid_kin_size": 2.2,
+    "mean_I_size": 1434.9,
+    "mean_ideal_accept": 0.3504029304029304,
+    "mean_advantage": 0.6495970695970696,
+    "mean_I_valid_size": 2.2,
+    "mean_old_S_kin_size": 63.1,
+    "mean_old_advantage": 0.9848351648351649,
+    "mean_one_seed_S_kin_size": 63.4,
+    "mean_one_seed_advantage": 0.9847863247863249,
+    "all_true_values_included": true,
+    "rows": [
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2574,
+        "S_kout_size": 2464,
+        "S_x_size": 4096,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 1457,
+        "ideal_accept": 0.3557997557997558,
+        "advantage": 0.6442002442002441,
+        "I_valid_size": 2,
+        "old_S_kin_size": 63,
+        "old_advantage": 0.9846153846153847,
+        "one_seed_S_kin_size": 64,
+        "one_seed_advantage": 0.9848595848595849
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2610,
+        "S_kout_size": 2581,
+        "S_x_size": 4096,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 1423,
+        "ideal_accept": 0.3474969474969475,
+        "advantage": 0.6525030525030525,
+        "I_valid_size": 1,
+        "old_S_kin_size": 64,
+        "old_advantage": 0.9846153846153847,
+        "one_seed_S_kin_size": 64,
+        "one_seed_advantage": 0.9843711843711844
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2597,
+        "S_kout_size": 2659,
+        "S_x_size": 4096,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 1425,
+        "ideal_accept": 0.34798534798534797,
+        "advantage": 0.652014652014652,
+        "I_valid_size": 2,
+        "old_S_kin_size": 64,
+        "old_advantage": 0.9848595848595849,
+        "one_seed_S_kin_size": 63,
+        "one_seed_advantage": 0.9851037851037852
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2570,
+        "S_kout_size": 2651,
+        "S_x_size": 4094,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 1457,
+        "ideal_accept": 0.3557997557997558,
+        "advantage": 0.6442002442002441,
+        "I_valid_size": 2,
+        "old_S_kin_size": 64,
+        "old_advantage": 0.9846153846153847,
+        "one_seed_S_kin_size": 64,
+        "one_seed_advantage": 0.9848595848595849
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2537,
+        "S_kout_size": 2553,
+        "S_x_size": 4094,
+        "valid_pair_count": 4,
+        "valid_kin_size": 4,
+        "I_size": 1437,
+        "ideal_accept": 0.3509157509157509,
+        "advantage": 0.6490842490842491,
+        "I_valid_size": 4,
+        "old_S_kin_size": 61,
+        "old_advantage": 0.9855921855921856,
+        "one_seed_S_kin_size": 64,
+        "one_seed_advantage": 0.9843711843711844
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2593,
+        "S_kout_size": 2563,
+        "S_x_size": 4096,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 1415,
+        "ideal_accept": 0.34554334554334554,
+        "advantage": 0.6544566544566545,
+        "I_valid_size": 2,
+        "old_S_kin_size": 63,
+        "old_advantage": 0.9848595848595849,
+        "one_seed_S_kin_size": 63,
+        "one_seed_advantage": 0.9848595848595849
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2581,
+        "S_kout_size": 2625,
+        "S_x_size": 4096,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 1432,
+        "ideal_accept": 0.3496947496947497,
+        "advantage": 0.6503052503052503,
+        "I_valid_size": 2,
+        "old_S_kin_size": 64,
+        "old_advantage": 0.9843711843711844,
+        "one_seed_S_kin_size": 64,
+        "one_seed_advantage": 0.9846153846153847
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2571,
+        "S_kout_size": 2640,
+        "S_x_size": 4096,
+        "valid_pair_count": 1,
+        "valid_kin_size": 1,
+        "I_size": 1412,
+        "ideal_accept": 0.3448107448107448,
+        "advantage": 0.6551892551892552,
+        "I_valid_size": 1,
+        "old_S_kin_size": 63,
+        "old_advantage": 0.9848595848595849,
+        "one_seed_S_kin_size": 64,
+        "one_seed_advantage": 0.9848595848595849
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2559,
+        "S_kout_size": 2571,
+        "S_x_size": 4096,
+        "valid_pair_count": 4,
+        "valid_kin_size": 4,
+        "I_size": 1429,
+        "ideal_accept": 0.34896214896214894,
+        "advantage": 0.6510378510378511,
+        "I_valid_size": 4,
+        "old_S_kin_size": 61,
+        "old_advantage": 0.9851037851037852,
+        "one_seed_S_kin_size": 63,
+        "one_seed_advantage": 0.9848595848595849
+      },
+      {
+        "true_kin_in": true,
+        "true_kout_in": true,
+        "true_x_in": true,
+        "S_kin_size": 2609,
+        "S_kout_size": 2534,
+        "S_x_size": 4096,
+        "valid_pair_count": 2,
+        "valid_kin_size": 2,
+        "I_size": 1462,
+        "ideal_accept": 0.35702075702075703,
+        "advantage": 0.6429792429792429,
+        "I_valid_size": 2,
+        "old_S_kin_size": 64,
+        "old_advantage": 0.9848595848595849,
+        "one_seed_S_kin_size": 61,
+        "one_seed_advantage": 0.9851037851037852
+      }
+    ]
+  },
+  "cascade_t2_n8": {
+    "n": 8,
+    "N": 256,
+    "k_per_key": 4,
+    "tagbits": 2,
+    "samples": 128,
+    "mean_outer_valid_K2": 5.1171875,
+    "mean_inner_trials": 81.875,
+    "mean_valid_pairs": 21.09375,
+    "mean_candidate_x_size": 20.3828125,
+    "all_true_in_candidate": true,
+    "rows": [
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 10,
+        "candidate_x_size": 10,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 20,
+        "candidate_x_size": 20,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 17,
+        "candidate_x_size": 16,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 23,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 26,
+        "candidate_x_size": 26,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 15,
+        "candidate_x_size": 15,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 31,
+        "candidate_x_size": 31,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 19,
+        "candidate_x_size": 19,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 30,
+        "candidate_x_size": 29,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 16,
+        "candidate_x_size": 16,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 23,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 18,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 9,
+        "inner_trials": 144,
+        "valid_pairs": 40,
+        "candidate_x_size": 39,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 18,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 24,
+        "candidate_x_size": 24,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 15,
+        "candidate_x_size": 14,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 15,
+        "candidate_x_size": 15,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 30,
+        "candidate_x_size": 27,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 14,
+        "candidate_x_size": 14,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 26,
+        "candidate_x_size": 25,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 12,
+        "candidate_x_size": 12,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 28,
+        "candidate_x_size": 27,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 17,
+        "candidate_x_size": 17,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 29,
+        "candidate_x_size": 28,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 22,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 22,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 20,
+        "candidate_x_size": 20,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 10,
+        "candidate_x_size": 10,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 18,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 16,
+        "candidate_x_size": 16,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 23,
+        "candidate_x_size": 23,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 22,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 36,
+        "candidate_x_size": 36,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 26,
+        "candidate_x_size": 26,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 31,
+        "candidate_x_size": 28,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 35,
+        "candidate_x_size": 32,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 23,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 9,
+        "inner_trials": 144,
+        "valid_pairs": 38,
+        "candidate_x_size": 36,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 14,
+        "candidate_x_size": 14,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 18,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 22,
+        "candidate_x_size": 21,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 23,
+        "candidate_x_size": 21,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 11,
+        "candidate_x_size": 11,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 24,
+        "candidate_x_size": 24,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 18,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 27,
+        "candidate_x_size": 25,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 29,
+        "candidate_x_size": 28,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 16,
+        "candidate_x_size": 15,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 20,
+        "candidate_x_size": 20,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 22,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 12,
+        "candidate_x_size": 12,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 9,
+        "candidate_x_size": 9,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 27,
+        "candidate_x_size": 26,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 22,
+        "candidate_x_size": 20,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 10,
+        "candidate_x_size": 10,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 32,
+        "candidate_x_size": 31,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 29,
+        "candidate_x_size": 26,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 10,
+        "candidate_x_size": 10,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 25,
+        "candidate_x_size": 24,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 23,
+        "candidate_x_size": 23,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 19,
+        "candidate_x_size": 19,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 34,
+        "candidate_x_size": 31,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 24,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 41,
+        "candidate_x_size": 41,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 14,
+        "candidate_x_size": 14,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 8,
+        "candidate_x_size": 8,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 16,
+        "candidate_x_size": 16,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 17,
+        "candidate_x_size": 16,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 19,
+        "candidate_x_size": 19,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 14,
+        "candidate_x_size": 14,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 13,
+        "candidate_x_size": 13,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 17,
+        "candidate_x_size": 17,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 17,
+        "candidate_x_size": 17,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 36,
+        "candidate_x_size": 35,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 31,
+        "candidate_x_size": 31,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 33,
+        "candidate_x_size": 30,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 21,
+        "candidate_x_size": 19,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 23,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 18,
+        "candidate_x_size": 17,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 24,
+        "candidate_x_size": 24,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 18,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 32,
+        "candidate_x_size": 30,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 20,
+        "candidate_x_size": 20,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 19,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 18,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 23,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 32,
+        "candidate_x_size": 28,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 9,
+        "inner_trials": 144,
+        "valid_pairs": 37,
+        "candidate_x_size": 34,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 8,
+        "candidate_x_size": 8,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 24,
+        "candidate_x_size": 23,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 19,
+        "candidate_x_size": 19,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 37,
+        "candidate_x_size": 35,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 10,
+        "candidate_x_size": 10,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 36,
+        "candidate_x_size": 35,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 16,
+        "candidate_x_size": 16,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 28,
+        "candidate_x_size": 28,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 18,
+        "candidate_x_size": 17,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 27,
+        "candidate_x_size": 26,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 16,
+        "candidate_x_size": 16,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 20,
+        "candidate_x_size": 20,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 25,
+        "candidate_x_size": 24,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 12,
+        "candidate_x_size": 11,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 27,
+        "candidate_x_size": 27,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 8,
+        "candidate_x_size": 8,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 128,
+        "valid_pairs": 34,
+        "candidate_x_size": 32,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 26,
+        "candidate_x_size": 24,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 24,
+        "candidate_x_size": 24,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 37,
+        "candidate_x_size": 34,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 21,
+        "candidate_x_size": 21,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 19,
+        "candidate_x_size": 18,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 35,
+        "candidate_x_size": 31,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 24,
+        "candidate_x_size": 24,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 28,
+        "candidate_x_size": 28,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 20,
+        "candidate_x_size": 20,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 15,
+        "candidate_x_size": 14,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 11,
+        "candidate_x_size": 11,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 14,
+        "candidate_x_size": 12,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 6,
+        "inner_trials": 96,
+        "valid_pairs": 18,
+        "candidate_x_size": 16,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 15,
+        "candidate_x_size": 15,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 112,
+        "valid_pairs": 22,
+        "candidate_x_size": 22,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 19,
+        "candidate_x_size": 19,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 20,
+        "candidate_x_size": 19,
+        "true_in_candidate": true
+      }
+    ]
+  },
+  "cascade_t4_n8": {
+    "n": 8,
+    "N": 256,
+    "k_per_key": 4,
+    "tagbits": 4,
+    "samples": 128,
+    "mean_outer_valid_K2": 2.1640625,
+    "mean_inner_trials": 34.625,
+    "mean_valid_pairs": 3.2421875,
+    "mean_candidate_x_size": 3.2265625,
+    "all_true_in_candidate": true,
+    "rows": [
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 7,
+        "candidate_x_size": 7,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 4,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 9,
+        "candidate_x_size": 9,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 9,
+        "candidate_x_size": 9,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 8,
+        "candidate_x_size": 8,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 7,
+        "candidate_x_size": 7,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 5,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 80,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 5,
+        "candidate_x_size": 5,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 7,
+        "candidate_x_size": 7,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 4,
+        "inner_trials": 64,
+        "valid_pairs": 8,
+        "candidate_x_size": 8,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 2,
+        "candidate_x_size": 2,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 4,
+        "candidate_x_size": 4,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 2,
+        "inner_trials": 32,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 6,
+        "candidate_x_size": 6,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 1,
+        "inner_trials": 16,
+        "valid_pairs": 1,
+        "candidate_x_size": 1,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 48,
+        "valid_pairs": 3,
+        "candidate_x_size": 3,
+        "true_in_candidate": true
+      }
+    ]
+  },
+  "cascade_t3_n12": {
+    "n": 12,
+    "N": 4096,
+    "k_per_key": 6,
+    "tagbits": 3,
+    "samples": 16,
+    "mean_outer_valid_K2": 8.75,
+    "mean_inner_trials": 560,
+    "mean_valid_pairs": 70.625,
+    "mean_candidate_x_size": 69.9375,
+    "all_true_in_candidate": true,
+    "rows": [
+      {
+        "outer_valid_K2": 12,
+        "inner_trials": 768,
+        "valid_pairs": 94,
+        "candidate_x_size": 92,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 11,
+        "inner_trials": 704,
+        "valid_pairs": 88,
+        "candidate_x_size": 88,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 9,
+        "inner_trials": 576,
+        "valid_pairs": 78,
+        "candidate_x_size": 76,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 448,
+        "valid_pairs": 68,
+        "candidate_x_size": 67,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 12,
+        "inner_trials": 768,
+        "valid_pairs": 103,
+        "candidate_x_size": 101,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 11,
+        "inner_trials": 704,
+        "valid_pairs": 99,
+        "candidate_x_size": 99,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 192,
+        "valid_pairs": 27,
+        "candidate_x_size": 27,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 7,
+        "inner_trials": 448,
+        "valid_pairs": 52,
+        "candidate_x_size": 52,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 8,
+        "inner_trials": 512,
+        "valid_pairs": 58,
+        "candidate_x_size": 56,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 11,
+        "inner_trials": 704,
+        "valid_pairs": 68,
+        "candidate_x_size": 68,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 3,
+        "inner_trials": 192,
+        "valid_pairs": 21,
+        "candidate_x_size": 21,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 14,
+        "inner_trials": 896,
+        "valid_pairs": 112,
+        "candidate_x_size": 112,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 320,
+        "valid_pairs": 37,
+        "candidate_x_size": 37,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 5,
+        "inner_trials": 320,
+        "valid_pairs": 37,
+        "candidate_x_size": 37,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 13,
+        "inner_trials": 832,
+        "valid_pairs": 115,
+        "candidate_x_size": 113,
+        "true_in_candidate": true
+      },
+      {
+        "outer_valid_K2": 9,
+        "inner_trials": 576,
+        "valid_pairs": 73,
+        "candidate_x_size": 73,
+        "true_in_candidate": true
+      }
+    ]
+  },
+  "multi_n8": {
+    "n": 8,
+    "N": 256,
+    "k": 4,
+    "samples": 64,
+    "mean_full_X_set_sizes": [
+      255.5625,
+      255.625
+    ],
+    "mean_full_X_intersection": 1.828125,
+    "mean_K_in_set_sizes": [
+      159.6875,
+      160.890625
+    ],
+    "mean_K_in_intersection": 101.125,
+    "all_true_X_in_intersection": true,
+    "all_true_K_in_in_intersection": true,
+    "rows": [
+      {
+        "full_X_set_sizes": [
+          256,
+          252
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          130,
+          179
+        ],
+        "K_in_intersection": 92,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          170,
+          171
+        ],
+        "K_in_intersection": 112,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          154
+        ],
+        "K_in_intersection": 94,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          153,
+          158
+        ],
+        "K_in_intersection": 103,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          157,
+          168
+        ],
+        "K_in_intersection": 106,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          165,
+          153
+        ],
+        "K_in_intersection": 101,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          158,
+          155
+        ],
+        "K_in_intersection": 97,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          181,
+          180
+        ],
+        "K_in_intersection": 128,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          168,
+          163
+        ],
+        "K_in_intersection": 109,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          148,
+          160
+        ],
+        "K_in_intersection": 93,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 4,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          171,
+          184
+        ],
+        "K_in_intersection": 121,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          164
+        ],
+        "K_in_intersection": 103,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 5,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          163,
+          170
+        ],
+        "K_in_intersection": 112,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          162,
+          148
+        ],
+        "K_in_intersection": 96,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 5,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          166,
+          156
+        ],
+        "K_in_intersection": 102,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          159,
+          169
+        ],
+        "K_in_intersection": 107,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          180,
+          157
+        ],
+        "K_in_intersection": 105,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          250,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          164
+        ],
+        "K_in_intersection": 103,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          171,
+          160
+        ],
+        "K_in_intersection": 104,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          158
+        ],
+        "K_in_intersection": 100,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          157,
+          139
+        ],
+        "K_in_intersection": 85,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          154
+        ],
+        "K_in_intersection": 97,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          149
+        ],
+        "K_in_intersection": 94,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          157,
+          168
+        ],
+        "K_in_intersection": 109,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          148,
+          157
+        ],
+        "K_in_intersection": 93,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          155,
+          157
+        ],
+        "K_in_intersection": 94,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          161
+        ],
+        "K_in_intersection": 100,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          167,
+          158
+        ],
+        "K_in_intersection": 103,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          160,
+          156
+        ],
+        "K_in_intersection": 99,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          169,
+          158
+        ],
+        "K_in_intersection": 109,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          163,
+          136
+        ],
+        "K_in_intersection": 90,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          166,
+          156
+        ],
+        "K_in_intersection": 108,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          145,
+          159
+        ],
+        "K_in_intersection": 84,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          170,
+          157
+        ],
+        "K_in_intersection": 107,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          173,
+          167
+        ],
+        "K_in_intersection": 111,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          150,
+          166
+        ],
+        "K_in_intersection": 100,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          143,
+          164
+        ],
+        "K_in_intersection": 92,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          150,
+          165
+        ],
+        "K_in_intersection": 93,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          173,
+          166
+        ],
+        "K_in_intersection": 111,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          166
+        ],
+        "K_in_intersection": 97,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          164,
+          157
+        ],
+        "K_in_intersection": 97,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          149,
+          145
+        ],
+        "K_in_intersection": 84,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          254
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          166,
+          163
+        ],
+        "K_in_intersection": 107,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          159,
+          166
+        ],
+        "K_in_intersection": 104,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          184,
+          168
+        ],
+        "K_in_intersection": 121,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 4,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          157,
+          142
+        ],
+        "K_in_intersection": 85,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          157,
+          180
+        ],
+        "K_in_intersection": 115,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          168
+        ],
+        "K_in_intersection": 114,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          160,
+          167
+        ],
+        "K_in_intersection": 106,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          137,
+          154
+        ],
+        "K_in_intersection": 82,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          147,
+          162
+        ],
+        "K_in_intersection": 94,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          168,
+          148
+        ],
+        "K_in_intersection": 95,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          154,
+          164
+        ],
+        "K_in_intersection": 93,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          254
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          159,
+          180
+        ],
+        "K_in_intersection": 113,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          158,
+          163
+        ],
+        "K_in_intersection": 98,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          157,
+          156
+        ],
+        "K_in_intersection": 96,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          137,
+          157
+        ],
+        "K_in_intersection": 86,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          254,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          154,
+          162
+        ],
+        "K_in_intersection": 98,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          161,
+          168
+        ],
+        "K_in_intersection": 109,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 4,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          149,
+          144
+        ],
+        "K_in_intersection": 87,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          155,
+          158
+        ],
+        "K_in_intersection": 98,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          168,
+          158
+        ],
+        "K_in_intersection": 111,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          173,
+          163
+        ],
+        "K_in_intersection": 114,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          256,
+          256
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          150,
+          174
+        ],
+        "K_in_intersection": 101,
+        "true_K_in_in_intersection": true
+      }
+    ]
+  },
+  "multi_n12": {
+    "n": 12,
+    "N": 4096,
+    "k": 6,
+    "samples": 6,
+    "mean_full_X_set_sizes": [
+      4095.3333333333335,
+      4095.3333333333335
+    ],
+    "mean_full_X_intersection": 2,
+    "mean_K_in_set_sizes": [
+      2587.3333333333335,
+      2563.1666666666665
+    ],
+    "mean_K_in_intersection": 1631,
+    "all_true_X_in_intersection": true,
+    "all_true_K_in_in_intersection": true,
+    "rows": [
+      {
+        "full_X_set_sizes": [
+          4096,
+          4096
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          2609,
+          2557
+        ],
+        "K_in_intersection": 1649,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          4094,
+          4094
+        ],
+        "full_X_intersection": 1,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          2598,
+          2623
+        ],
+        "K_in_intersection": 1673,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          4096,
+          4096
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          2580,
+          2579
+        ],
+        "K_in_intersection": 1624,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          4096,
+          4096
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          2568,
+          2512
+        ],
+        "K_in_intersection": 1579,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          4094,
+          4096
+        ],
+        "full_X_intersection": 2,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          2571,
+          2522
+        ],
+        "K_in_intersection": 1602,
+        "true_K_in_in_intersection": true
+      },
+      {
+        "full_X_set_sizes": [
+          4096,
+          4094
+        ],
+        "full_X_intersection": 3,
+        "true_X_in_intersection": true,
+        "K_in_set_sizes": [
+          2598,
+          2586
+        ],
+        "K_in_intersection": 1659,
+        "true_K_in_in_intersection": true
+      }
+    ]
+  },
+  "known_x_mitm_n8": {
+    "n": 8,
+    "k": 4,
+    "samples": 64,
+    "mean_matches": 1.015625,
+    "all_true_pair_in_matches": true,
+    "table_size_A": 16,
+    "note": "Given X, enumerate A=2^k S1 values and A=2^k S2 values, match XOR; analogous to 2^256 time/memory for real k=256. X is not known in the P0 unknown-X model."
+  },
+  "known_x_mitm_n12": {
+    "n": 12,
+    "k": 6,
+    "samples": 8,
+    "mean_matches": 1,
+    "all_true_pair_in_matches": true,
+    "table_size_A": 64,
+    "note": "Given X, enumerate A=2^k S1 values and A=2^k S2 values, match XOR; analogous to 2^256 time/memory for real k=256. X is not known in the P0 unknown-X model."
+  }
+}

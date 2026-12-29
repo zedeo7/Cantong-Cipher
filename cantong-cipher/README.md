@@ -31,6 +31,7 @@
 - G3.8：[仿射/非线性对称](../argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [全轮迹](../argoseal/review/G3.8_FULLROUND_TRAILS.md) · [固定公开 P_T 的 Even–Mansour](../argoseal/review/G3.8_EM_FIXED_PT.md) · [独立复核](../argoseal/review/G3.8_REFEREE.md)
 - [Cantong-X G3.9 研究计划](design/CANTONG-X-G3.9-PLAN.md)
 - [Cantong-X G3.9 执行结果](design/CANTONG-X-G3.9-EXECUTION.md) · [G3.9 独立复核](../argoseal/review/G3.9_REFEREE.md)
+- [Cantong-X G3.10 EM DP2 候选](design/CANTONG-X-G3.10-DP2.md) · [G3.10 独立复核](../argoseal/review/G3.10_REFEREE.md)
 - G3.6：[汇总](../argoseal/review/G3.6_REPORT.md) · G3.5：[EM](../argoseal/review/G3.5_EM_REPORT.md) · G3.4：[张量分析](../argoseal/review/G3.4_REPORT.md) · G3.3：[分析](../argoseal/review/G3.3_REPORT.md)
 - G3.7：[s=4 覆盖](../argoseal/review/G3.7_P1_S4.md) · [强割](../argoseal/review/G3.7_P3_STRONG.md)
 
@@ -70,6 +71,7 @@ The project overview is on the repository home page in the [Chinese](../README.m
 - G3.8: [Affine/nonlinear symmetry](../argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [Full-round trails](../argoseal/review/G3.8_FULLROUND_TRAILS.md) · [Even–Mansour with fixed public P_T](../argoseal/review/G3.8_EM_FIXED_PT.md) · [Independent review](../argoseal/review/G3.8_REFEREE.md)
 - [Cantong-X G3.9 research plan](design/CANTONG-X-G3.9-PLAN.md)
 - [Cantong-X G3.9 execution results](design/CANTONG-X-G3.9-EXECUTION.md) · [G3.9 independent review](../argoseal/review/G3.9_REFEREE.md)
+- [Cantong-X G3.10 EM DP2 candidate](design/CANTONG-X-G3.10-DP2.md) · [G3.10 independent review](../argoseal/review/G3.10_REFEREE.md)
 - G3.6: [summary](../argoseal/review/G3.6_REPORT.md) · G3.5: [EM](../argoseal/review/G3.5_EM_REPORT.md) · G3.4: [tensor analysis](../argoseal/review/G3.4_REPORT.md) · G3.3: [analysis](../argoseal/review/G3.3_REPORT.md)
 - G3.7: [s=4 coverage](../argoseal/review/G3.7_P1_S4.md) · [strong cuts](../argoseal/review/G3.7_P3_STRONG.md)
 

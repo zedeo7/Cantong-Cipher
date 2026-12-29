@@ -68,6 +68,7 @@ Cantong-X 的公开结果与证据保存在 [`argoseal/review/`](argoseal/review
 - [G3.8 仿射/非线性对称](argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 全轮迹](argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 Even–Mansour](argoseal/review/G3.8_EM_FIXED_PT.md) · [G3.8 复核](argoseal/review/G3.8_REFEREE.md)
 - [Cantong-X G3.9 研究计划](cantong-cipher/design/CANTONG-X-G3.9-PLAN.md)
 - [Cantong-X G3.9 执行结果](cantong-cipher/design/CANTONG-X-G3.9-EXECUTION.md) · [G3.9 独立复核](argoseal/review/G3.9_REFEREE.md)
+- [Cantong-X G3.10 EM DP2 候选](cantong-cipher/design/CANTONG-X-G3.10-DP2.md) · [G3.10 独立复核](argoseal/review/G3.10_REFEREE.md)
 - [A2 规范](argoseal/docs/SPEC-A2.md) · [参考实现与构建说明](argoseal/README.md)
 
 ### 仓库结构
@@ -145,6 +146,7 @@ Public results and evidence for Cantong-X are collected under [`argoseal/review/
 - [G3.8 affine/nonlinear symmetry](argoseal/review/G3.8_AFFINE_NONLINEAR.md) · [G3.8 full-round trails](argoseal/review/G3.8_FULLROUND_TRAILS.md) · [G3.8 Even–Mansour](argoseal/review/G3.8_EM_FIXED_PT.md) · [G3.8 referee](argoseal/review/G3.8_REFEREE.md)
 - [Cantong-X G3.9 research plan](cantong-cipher/design/CANTONG-X-G3.9-PLAN.md)
 - [Cantong-X G3.9 execution results](cantong-cipher/design/CANTONG-X-G3.9-EXECUTION.md) · [G3.9 independent review](argoseal/review/G3.9_REFEREE.md)
+- [Cantong-X G3.10 EM DP2 candidate](cantong-cipher/design/CANTONG-X-G3.10-DP2.md) · [G3.10 independent review](argoseal/review/G3.10_REFEREE.md)
 - [A2 specification](argoseal/docs/SPEC-A2.md) · [Reference implementation](argoseal/README.md)
 
 ### Repository layout
