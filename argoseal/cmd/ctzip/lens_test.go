@@ -1243,6 +1243,26 @@ func TestLensQueriesFileErrors(t *testing.T) {
 	}
 }
 
+func TestLensResultBudget(t *testing.T) {
+	line := "alpha " + strings.Repeat("a", 1<<19) + "\n"
+	f := lensTestNewFixture(t, map[string][]byte{
+		"a.txt": []byte(strings.Repeat(line, 34) + "\x00\n"),
+		"b.txt": []byte(strings.Repeat(line, 34)),
+		"c.txt": []byte("alpha\n"),
+	})
+	out, _ := f.must(t, "--query", "alpha", "--max-hits", "0", "--json")
+	var result lensQueryJSON
+	lensTestJSON(t, out, &result)
+	if len(result.Hits) != 31 || !result.HitsTruncated || !result.Truncated || result.FilesMatched != 2 || result.TextFiles != 2 {
+		t.Fatalf("unexpected budget result: hits=%d, truncated=%v, files matched=%d, text files=%d", len(result.Hits), result.HitsTruncated, result.FilesMatched, result.TextFiles)
+	}
+	for _, hit := range result.Hits {
+		if hit.Path != "b.txt" {
+			t.Fatalf("unexpected retained hit path: %q", hit.Path)
+		}
+	}
+}
+
 func TestLensQueriesFileMaxHitsAndAuthentication(t *testing.T) {
 	f := lensTestDefaultFixture(t)
 	qf := lensTestWriteQueries(t, f.env.dir, "queries-max.txt", []byte("alpha\nbeta\n"))

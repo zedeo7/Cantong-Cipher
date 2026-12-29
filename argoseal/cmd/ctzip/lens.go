@@ -37,6 +37,7 @@ import (
 )
 
 const (
+	lensResultBudgetBytes   = 16 << 20 // logical retained result bytes, excluding decoder and encoder scratch
 	lensDefaultMaxHits      = 1000
 	lensMaxHitsLimit        = 1000000
 	lensDefaultMaxLineBytes = 1 << 20
@@ -336,7 +337,7 @@ func lensParseArgs(args []string, stdout io.Writer, reOut **regexp.Regexp, folde
 	if s, ok := p.one("max-hits"); ok {
 		n, aerr := strconv.Atoi(s)
 		if aerr != nil || n < 0 || n > lensMaxHitsLimit {
-			return nil, usageErr("无效 --max-hits %q（需要 0..%d；0 表示不限制）", s, lensMaxHitsLimit)
+			return nil, usageErr("无效 --max-hits %q（需要 0..%d；0 表示不限制命中数）", s, lensMaxHitsLimit)
 		}
 		opt.maxHits = n
 	}
@@ -532,7 +533,6 @@ type lensMatcher struct {
 
 	// Per-run scratch, only used by the sequential archive scan.
 	ids    []int32
-	raw    []int32
 	seen   []int32
 	gen    int32
 	folder *lensFolder
@@ -625,25 +625,23 @@ func (m *lensMatcher) match(view []byte) []int32 {
 		}
 		m.gen = 1
 	}
-	raw := m.raw[:0]
+	emit := func(id int32) {
+		if m.seen[id] != m.gen {
+			m.seen[id] = m.gen
+			ids = append(ids, id)
+		}
+	}
 	if m.fold {
 		// ASCII input folds byte-for-byte (A-Z -> a-z); only lines containing
 		// any non-ASCII byte need the Unicode case-folding transformer, which
 		// can map a non-ASCII rune (e.g. U+212A KELVIN SIGN) to ASCII "k".
 		if lensIsASCII(view) {
-			raw = m.ac.matchFoldASCII(view, raw)
+			m.ac.matchFoldASCII(view, emit)
 		} else {
-			raw = m.ac.match(m.folder.fold(view), raw)
+			m.ac.match(m.folder.fold(view), emit)
 		}
 	} else {
-		raw = m.ac.match(view, raw)
-	}
-	m.raw = raw
-	for _, id := range raw {
-		if m.seen[id] != m.gen {
-			m.seen[id] = m.gen
-			ids = append(ids, id)
-		}
+		m.ac.match(view, emit)
 	}
 	// Insertion sort: the matched-id list is usually tiny (query order is the
 	// required output order) and this avoids sort.Slice's reflection alloc.
@@ -742,9 +740,10 @@ func lensNewAC(patterns [][]byte) *lensAC {
 	return a
 }
 
-func (a *lensAC) match(text []byte, ids []int32) []int32 {
+func (a *lensAC) match(text []byte, emit func(int32)) {
 	if a.dense != nil {
-		return a.matchDense(text, false, ids)
+		a.matchDense(text, false, emit)
+		return
 	}
 	state := int32(0)
 	for _, b := range text {
@@ -755,17 +754,19 @@ func (a *lensAC) match(text []byte, ids []int32) []int32 {
 			state = nx
 		}
 		for u := state; u != 0; u = a.dict[u] {
-			ids = append(ids, a.out[u]...)
+			for _, id := range a.out[u] {
+				emit(id)
+			}
 		}
 	}
-	return ids
 }
 
 // matchFoldASCII is match for an all-ASCII line against patterns that were
 // ASCII-case-folded at build time. It never allocates a folded copy.
-func (a *lensAC) matchFoldASCII(text []byte, ids []int32) []int32 {
+func (a *lensAC) matchFoldASCII(text []byte, emit func(int32)) {
 	if a.dense != nil {
-		return a.matchDense(text, true, ids)
+		a.matchDense(text, true, emit)
+		return
 	}
 	state := int32(0)
 	for _, raw := range text {
@@ -780,15 +781,16 @@ func (a *lensAC) matchFoldASCII(text []byte, ids []int32) []int32 {
 			state = nx
 		}
 		for u := state; u != 0; u = a.dict[u] {
-			ids = append(ids, a.out[u]...)
+			for _, id := range a.out[u] {
+				emit(id)
+			}
 		}
 	}
-	return ids
 }
 
 // matchDense walks the complete goto table: no failure-link loop is needed.
 // foldASCII applies the ASCII-only case fold to each input byte on the fly.
-func (a *lensAC) matchDense(text []byte, foldASCII bool, ids []int32) []int32 {
+func (a *lensAC) matchDense(text []byte, foldASCII bool, emit func(int32)) {
 	state := int32(0)
 	for _, raw := range text {
 		b := raw
@@ -797,10 +799,11 @@ func (a *lensAC) matchDense(text []byte, foldASCII bool, ids []int32) []int32 {
 		}
 		state = a.dense[int(state)<<8|int(b)]
 		for u := state; u != 0; u = a.dict[u] {
-			ids = append(ids, a.out[u]...)
+			for _, id := range a.out[u] {
+				emit(id)
+			}
 		}
 	}
-	return ids
 }
 
 func lensIsASCII(b []byte) bool {
@@ -995,6 +998,7 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 		singleFolder = newLensFolder()
 	}
 	var entries uint64
+	var resultBytes int
 
 	for {
 		th, nerr := tr.Next()
@@ -1068,6 +1072,17 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 
 		res.filesScanned++
 		fileHitStart := len(res.hits)
+		fileResultStart := resultBytes
+		retainHit := func(query string, textLen int) bool {
+			// Include per-entry metadata so even empty text consumes budget.
+			cost := 64 + len(query) + len(name) + textLen
+			if res.hitsTruncated || (opt.maxHits > 0 && len(res.hits) >= opt.maxHits) || cost > lensResultBudgetBytes-resultBytes {
+				res.hitsTruncated = true
+				return false
+			}
+			resultBytes += cost
+			return true
+		}
 		prevHitsTruncated := res.hitsTruncated
 		prevAnyLineTruncated := res.anyLineTruncate
 		fileMatched := false
@@ -1092,7 +1107,7 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 				fileMatched = true
 				text, haveText := "", false
 				for _, id := range ids {
-					if opt.maxHits == 0 || len(res.hits) < opt.maxHits {
+					if retainHit(opt.queries[id], len(view)) {
 						if !haveText {
 							text = string(view)
 							haveText = true
@@ -1105,9 +1120,7 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 							res.anyLineTruncate = true
 						}
 					} else {
-						// The total --max-hits cap is reached; keep scanning
-						// and authenticating, only stop retaining output.
-						res.hitsTruncated = true
+						break
 					}
 				}
 				return nil
@@ -1116,15 +1129,11 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 				return nil
 			}
 			fileMatched = true
-			if opt.maxHits == 0 || len(res.hits) < opt.maxHits {
+			if retainHit("", len(view)) {
 				res.hits = append(res.hits, lensHit{Path: name, Line: ln.Number, Text: string(view), LineTruncated: ln.Truncated})
 				if ln.Truncated {
 					res.anyLineTruncate = true
 				}
-			} else {
-				// The limit is reached, but continue scanning and validating
-				// the whole archive; only the retained output is truncated.
-				res.hitsTruncated = true
 			}
 			return nil
 		})
@@ -1134,7 +1143,9 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 		if !accepted {
 			// A file that later proves binary/non-decodable is skipped as a
 			// whole; none of its provisional hits or list entries survive.
+			clear(res.hits[fileHitStart:])
 			res.hits = res.hits[:fileHitStart]
+			resultBytes = fileResultStart
 			res.hitsTruncated = prevHitsTruncated
 			res.anyLineTruncate = prevAnyLineTruncated
 			continue
@@ -1145,6 +1156,11 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 				res.filesMatched++
 			}
 		} else {
+			cost := 64 + len(name)
+			if cost > lensResultBudgetBytes-resultBytes {
+				return nil, resourceErr("文本成员列表超过 %d 字节结果预算", lensResultBudgetBytes)
+			}
+			resultBytes += cost
 			res.files = append(res.files, lensListed{Path: name, Size: th.Size})
 		}
 	}
@@ -1405,7 +1421,6 @@ func lensHasBinaryControl(text []byte) bool {
 }
 
 func lensWriteOutput(stdout, stderr io.Writer, opt *lensOptions, res *lensResult) error {
-	var buf bytes.Buffer
 	if opt.json {
 		var v interface{}
 		switch opt.mode {
@@ -1446,12 +1461,13 @@ func lensWriteOutput(stdout, stderr io.Writer, opt *lensOptions, res *lensResult
 				Size: len(res.showContent), Encoding: opt.encoding, Content: string(res.showContent),
 			}
 		}
-		enc := json.NewEncoder(&buf)
+		enc := json.NewEncoder(stdout)
 		enc.SetEscapeHTML(false)
 		if err := enc.Encode(v); err != nil {
-			return &cliError{code: exitInternal, kind: "内部错误", msg: "编码 JSON 输出失败"}
+			return ioErr("写入 JSON 输出失败: %v", err)
 		}
 	} else {
+		buf := bufio.NewWriter(stdout)
 		switch opt.mode {
 		case "query":
 			for _, h := range res.hits {
@@ -1480,14 +1496,18 @@ func lensWriteOutput(stdout, stderr io.Writer, opt *lensOptions, res *lensResult
 		case "show":
 			buf.Write(res.showContent)
 		}
-	}
-	if _, err := stdout.Write(buf.Bytes()); err != nil {
-		return ioErr("写入标准输出失败: %v", err)
+		if err := buf.Flush(); err != nil {
+			return ioErr("写入标准输出失败: %v", err)
+		}
 	}
 	// JSON carries hits_truncated/truncated explicitly; human output keeps
 	// stdout machine-readable and reports the hit cap on stderr.
 	if !opt.json && opt.mode == "query" && res.hitsTruncated {
-		fmt.Fprintf(stderr, "ctzip: 提示: 命中数达到 --max-hits %d，更多匹配未输出（已完整扫描并验证整个归档）\n", opt.maxHits)
+		if opt.maxHits > 0 && len(res.hits) >= opt.maxHits {
+			fmt.Fprintf(stderr, "ctzip: 提示: 命中数达到 --max-hits %d，更多匹配未输出（已完整扫描并验证整个归档）\n", opt.maxHits)
+		} else {
+			fmt.Fprintf(stderr, "ctzip: 提示: 达到 %d MiB 结果预算，更多匹配未输出（已完整扫描并验证整个归档）\n", lensResultBudgetBytes>>20)
+		}
 	}
 	return nil
 }
