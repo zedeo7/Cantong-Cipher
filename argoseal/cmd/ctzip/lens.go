@@ -1087,7 +1087,10 @@ func lensScanTar(r io.Reader, opt *lensOptions, re *regexp.Regexp, foldedQuery s
 		prevAnyLineTruncated := res.anyLineTruncate
 		fileMatched := false
 		accepted, serr := lensScanLines(tr, th.Size, opt.encoding, opt.maxLineBytes, func(ln lensLine) error {
-			if opt.mode != "query" {
+			// Once a file has contributed to files_matched and a hit was
+			// already omitted, further matches cannot change the result.
+			// lensScanLines still validates every line of the member.
+			if opt.mode != "query" || (fileMatched && res.hitsTruncated) {
 				return nil
 			}
 			// Hits are single physical lines: remove CR (CRLF's trailing CR
@@ -1406,9 +1409,12 @@ func lensGB18030(raw []byte) ([]byte, bool) {
 // binary members from being searched or listed as text.
 func lensHasBinaryControl(text []byte) bool {
 	for len(text) > 0 {
-		r, sz := utf8.DecodeRune(text)
-		if r == utf8.RuneError && sz == 1 {
-			return true
+		r, sz := rune(text[0]), 1
+		if r >= utf8.RuneSelf {
+			r, sz = utf8.DecodeRune(text)
+			if r == utf8.RuneError && sz == 1 {
+				return true
+			}
 		}
 		if r == 0x00 || r == 0x7F ||
 			(r < 0x20 && r != '\t' && r != '\r' && r != '\f' && r != '\v') ||

@@ -1243,6 +1243,29 @@ func TestLensQueriesFileErrors(t *testing.T) {
 	}
 }
 
+func TestLensTruncationStillValidatesAndCountsMembers(t *testing.T) {
+	f := lensTestNewFixture(t, map[string][]byte{
+		"a.txt": []byte("alpha\nalpha\n"),
+		"b.txt": []byte("alpha\nalpha\n\x00\n"),
+		"c.txt": []byte("no match\nalpha\nalpha\n"),
+		"d.txt": []byte("no match\n"),
+	})
+	for _, extra := range [][]string{
+		{"--query", "alpha"},
+		{"--query", "al.*a", "--regex"},
+	} {
+		args := append(extra, "--max-hits", "1", "--json")
+		out, _ := f.must(t, args...)
+		var result lensQueryJSON
+		lensTestJSON(t, out, &result)
+		if len(result.Hits) != 1 || result.Hits[0].Path != "a.txt" ||
+			!result.HitsTruncated || result.FilesScanned != 4 ||
+			result.TextFiles != 3 || result.FilesMatched != 2 {
+			t.Fatalf("unexpected result after output truncation: %+v", result)
+		}
+	}
+}
+
 func TestLensResultBudget(t *testing.T) {
 	line := "alpha " + strings.Repeat("a", 1<<19) + "\n"
 	f := lensTestNewFixture(t, map[string][]byte{
