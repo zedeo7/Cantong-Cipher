@@ -27,9 +27,12 @@ directory. Do not edit `vendor/github.com/bodgit/sevenzip` directly.
   dictionary.
 
 The upstream AES-256 7z KDF cap (`internal/aes7z/key.go`,
-`maxCyclesPower = 24`) is already present in v1.6.5 and is unchanged. The
-upstream PPMd, other codecs, header parsing and CPU behavior are unchanged;
-this fork bounds only the LZMA/LZMA2 dictionaries per coder.
+`maxCyclesPower = 24`) is already present in v1.6.5 and is unchanged. [RESOURCE-BUDGET.patch](RESOURCE-BUDGET.patch) adds a 64 MiB limit on a
+single PPMd model and a 128 MiB budget for the sum of LZMA/LZMA2 dictionaries
+and PPMd models declared by one compressed stream. The stream check runs
+before constructing any of its decoders and also covers encoded headers.
+It does not include other codec allocations, metadata, cached readers from
+other streams, or CPU time.
 
 ## Reproduce / restore
 
@@ -50,7 +53,7 @@ go vet -mod=vendor ./...
 
 To rebuild the fork from upstream: download
 `github.com/bodgit/sevenzip@v1.6.5`, copy the module into an empty
-`third_party/sevenzip`, then run `git apply -p1 HARDENING.patch` inside it.
+`third_party/sevenzip`, then run `git apply -p1 HARDENING.patch` followed by `git apply -p1 RESOURCE-BUDGET.patch` inside it.
 To restore upstream entirely: remove the `github.com/bodgit/sevenzip` replace
 directive, delete this directory, and run `go mod tidy` followed by
 `go mod vendor`.

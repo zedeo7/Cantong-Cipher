@@ -102,6 +102,9 @@ func sevenZipReadError(err error, havePassword bool) error {
 	if errors.Is(err, sevenzip.ErrDictionaryTooLarge) {
 		return wrappedResource("7z 字典大小超过固定上限 %d 字节: %v", sevenzip.MaxDictionarySize, err)
 	}
+	if errors.Is(err, sevenzip.ErrPPMdModelMemory) || errors.Is(err, sevenzip.ErrFolderDecoderMemory) {
+		return wrappedResource("7z 解码内存超限: %v", err)
+	}
 	var rp *sevenzip.ReadError
 	if errors.As(err, &rp) {
 		if rp.Encrypted {
