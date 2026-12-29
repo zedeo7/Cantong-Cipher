@@ -1243,6 +1243,49 @@ func TestLensQueriesFileErrors(t *testing.T) {
 	}
 }
 
+func TestLensTruncationStillValidatesAndCountsMembers(t *testing.T) {
+	f := lensTestNewFixture(t, map[string][]byte{
+		"a.txt": []byte("alpha\nalpha\n"),
+		"b.txt": []byte("alpha\nalpha\n\x00\n"),
+		"c.txt": []byte("no match\nalpha\nalpha\n"),
+		"d.txt": []byte("no match\n"),
+	})
+	for _, extra := range [][]string{
+		{"--query", "alpha"},
+		{"--query", "al.*a", "--regex"},
+	} {
+		args := append(extra, "--max-hits", "1", "--json")
+		out, _ := f.must(t, args...)
+		var result lensQueryJSON
+		lensTestJSON(t, out, &result)
+		if len(result.Hits) != 1 || result.Hits[0].Path != "a.txt" ||
+			!result.HitsTruncated || result.FilesScanned != 4 ||
+			result.TextFiles != 3 || result.FilesMatched != 2 {
+			t.Fatalf("unexpected result after output truncation: %+v", result)
+		}
+	}
+}
+
+func TestLensResultBudget(t *testing.T) {
+	line := "alpha " + strings.Repeat("a", 1<<19) + "\n"
+	f := lensTestNewFixture(t, map[string][]byte{
+		"a.txt": []byte(strings.Repeat(line, 34) + "\x00\n"),
+		"b.txt": []byte(strings.Repeat(line, 34)),
+		"c.txt": []byte("alpha\n"),
+	})
+	out, _ := f.must(t, "--query", "alpha", "--max-hits", "0", "--json")
+	var result lensQueryJSON
+	lensTestJSON(t, out, &result)
+	if len(result.Hits) != 31 || !result.HitsTruncated || !result.Truncated || result.FilesMatched != 2 || result.TextFiles != 2 {
+		t.Fatalf("unexpected budget result: hits=%d, truncated=%v, files matched=%d, text files=%d", len(result.Hits), result.HitsTruncated, result.FilesMatched, result.TextFiles)
+	}
+	for _, hit := range result.Hits {
+		if hit.Path != "b.txt" {
+			t.Fatalf("unexpected retained hit path: %q", hit.Path)
+		}
+	}
+}
+
 func TestLensQueriesFileMaxHitsAndAuthentication(t *testing.T) {
 	f := lensTestDefaultFixture(t)
 	qf := lensTestWriteQueries(t, f.env.dir, "queries-max.txt", []byte("alpha\nbeta\n"))

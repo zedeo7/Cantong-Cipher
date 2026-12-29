@@ -1,0 +1,101 @@
+[
+  {
+    "scenario": "small-files",
+    "run": 1,
+    "files": 2048,
+    "input_bytes": 524288,
+    "archive_bytes": 15110,
+    "archive_sha256": "2DE2485563B55D3318ACCE6F3F2ED88453E1B0CC304E254033B8E16CBC42616C",
+    "elapsed_ms": 178.65,
+    "peak_working_set_bytes": 88100864,
+    "exit_code": 0
+  },
+  {
+    "scenario": "small-files",
+    "run": 2,
+    "files": 2048,
+    "input_bytes": 524288,
+    "archive_bytes": 15110,
+    "archive_sha256": "2DE2485563B55D3318ACCE6F3F2ED88453E1B0CC304E254033B8E16CBC42616C",
+    "elapsed_ms": 177.64,
+    "peak_working_set_bytes": 87388160,
+    "exit_code": 0
+  },
+  {
+    "scenario": "small-files",
+    "run": 3,
+    "files": 2048,
+    "input_bytes": 524288,
+    "archive_bytes": 15110,
+    "archive_sha256": "2DE2485563B55D3318ACCE6F3F2ED88453E1B0CC304E254033B8E16CBC42616C",
+    "elapsed_ms": 176.09,
+    "peak_working_set_bytes": 87560192,
+    "exit_code": 0
+  },
+  {
+    "scenario": "large-files",
+    "run": 1,
+    "files": 2,
+    "input_bytes": 16777216,
+    "archive_bytes": 19166,
+    "archive_sha256": "8EA3C23B05A36296BA1F67AE114E8B551E7848CF6565AF4C7245900565826788",
+    "elapsed_ms": 358.36,
+    "peak_working_set_bytes": 145846272,
+    "exit_code": 0
+  },
+  {
+    "scenario": "large-files",
+    "run": 2,
+    "files": 2,
+    "input_bytes": 16777216,
+    "archive_bytes": 19166,
+    "archive_sha256": "8EA3C23B05A36296BA1F67AE114E8B551E7848CF6565AF4C7245900565826788",
+    "elapsed_ms": 353.64,
+    "peak_working_set_bytes": 145854464,
+    "exit_code": 0
+  },
+  {
+    "scenario": "large-files",
+    "run": 3,
+    "files": 2,
+    "input_bytes": 16777216,
+    "archive_bytes": 19166,
+    "archive_sha256": "8EA3C23B05A36296BA1F67AE114E8B551E7848CF6565AF4C7245900565826788",
+    "elapsed_ms": 371.67,
+    "peak_working_set_bytes": 145915904,
+    "exit_code": 0
+  },
+  {
+    "scenario": "long-hits",
+    "run": 1,
+    "files": 1,
+    "input_bytes": 17825792,
+    "archive_bytes": 4350,
+    "archive_sha256": "F3EF54EC8AE35CFA43BDFED278843275D694FBD3BF32EFFB525535BCFF860FEF",
+    "elapsed_ms": 352.19,
+    "peak_working_set_bytes": 143462400,
+    "exit_code": 0
+  },
+  {
+    "scenario": "long-hits",
+    "run": 2,
+    "files": 1,
+    "input_bytes": 17825792,
+    "archive_bytes": 4350,
+    "archive_sha256": "F3EF54EC8AE35CFA43BDFED278843275D694FBD3BF32EFFB525535BCFF860FEF",
+    "elapsed_ms": 376.48,
+    "peak_working_set_bytes": 143241216,
+    "exit_code": 0
+  },
+  {
+    "scenario": "long-hits",
+    "run": 3,
+    "files": 1,
+    "input_bytes": 17825792,
+    "archive_bytes": 4350,
+    "archive_sha256": "F3EF54EC8AE35CFA43BDFED278843275D694FBD3BF32EFFB525535BCFF860FEF",
+    "elapsed_ms": 352.82,
+    "peak_working_set_bytes": 143572992,
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "scenario": "small-files",
+    "run": 1,
+    "variant": "before",
+    "elapsed_ms": 146.93
+  },
+  {
+    "scenario": "small-files",
+    "run": 1,
+    "variant": "after",
+    "elapsed_ms": 134.36
+  },
+  {
+    "scenario": "small-files",
+    "run": 2,
+    "variant": "after",
+    "elapsed_ms": 147.86
+  },
+  {
+    "scenario": "small-files",
+    "run": 2,
+    "variant": "before",
+    "elapsed_ms": 137.66
+  },
+  {
+    "scenario": "small-files",
+    "run": 3,
+    "variant": "before",
+    "elapsed_ms": 154.9
+  },
+  {
+    "scenario": "small-files",
+    "run": 3,
+    "variant": "after",
+    "elapsed_ms": 139.44
+  },
+  {
+    "scenario": "small-files",
+    "run": 4,
+    "variant": "after",
+    "elapsed_ms": 159.82
+  },
+  {
+    "scenario": "small-files",
+    "run": 4,
+    "variant": "before",
+    "elapsed_ms": 132.29
+  },
+  {
+    "scenario": "small-files",
+    "run": 5,
+    "variant": "before",
+    "elapsed_ms": 143.13
+  },
+  {
+    "scenario": "small-files",
+    "run": 5,
+    "variant": "after",
+    "elapsed_ms": 138.43
+  },
+  {
+    "scenario": "small-files",
+    "run": 6,
+    "variant": "after",
+    "elapsed_ms": 149.21
+  },
+  {
+    "scenario": "small-files",
+    "run": 6,
+    "variant": "before",
+    "elapsed_ms": 138.98
+  },
+  {
+    "scenario": "small-files",
+    "run": 7,
+    "variant": "before",
+    "elapsed_ms": 152.92
+  },
+  {
+    "scenario": "small-files",
+    "run": 7,
+    "variant": "after",
+    "elapsed_ms": 149.18
+  },
+  {
+    "scenario": "large-files",
+    "run": 1,
+    "variant": "before",
+    "elapsed_ms": 258.58
+  },
+  {
+    "scenario": "large-files",
+    "run": 1,
+    "variant": "after",
+    "elapsed_ms": 258.08
+  },
+  {
+    "scenario": "large-files",
+    "run": 2,
+    "variant": "after",
+    "elapsed_ms": 253.88
+  },
+  {
+    "scenario": "large-files",
+    "run": 2,
+    "variant": "before",
+    "elapsed_ms": 263.32
+  },
+  {
+    "scenario": "large-files",
+    "run": 3,
+    "variant": "before",
+    "elapsed_ms": 261.4
+  },
+  {
+    "scenario": "large-files",
+    "run": 3,
+    "variant": "after",
+    "elapsed_ms": 278.15
+  },
+  {
+    "scenario": "large-files",
+    "run": 4,
+    "variant": "after",
+    "elapsed_ms": 290.74
+  },
+  {
+    "scenario": "large-files",
+    "run": 4,
+    "variant": "before",
+    "elapsed_ms": 261.04
+  },
+  {
+    "scenario": "large-files",
+    "run": 5,
+    "variant": "before",
+    "elapsed_ms": 271.62
+  },
+  {
+    "scenario": "large-files",
+    "run": 5,
+    "variant": "after",
+    "elapsed_ms": 254.74
+  },
+  {
+    "scenario": "large-files",
+    "run": 6,
+    "variant": "after",
+    "elapsed_ms": 265.01
+  },
+  {
+    "scenario": "large-files",
+    "run": 6,
+    "variant": "before",
+    "elapsed_ms": 264.79
+  },
+  {
+    "scenario": "large-files",
+    "run": 7,
+    "variant": "before",
+    "elapsed_ms": 338.46
+  },
+  {
+    "scenario": "large-files",
+    "run": 7,
+    "variant": "after",
+    "elapsed_ms": 247.21
+  },
+  {
+    "scenario": "long-hits",
+    "run": 1,
+    "variant": "before",
+    "elapsed_ms": 278.06
+  },
+  {
+    "scenario": "long-hits",
+    "run": 1,
+    "variant": "after",
+    "elapsed_ms": 265.1
+  },
+  {
+    "scenario": "long-hits",
+    "run": 2,
+    "variant": "after",
+    "elapsed_ms": 269.78
+  },
+  {
+    "scenario": "long-hits",
+    "run": 2,
+    "variant": "before",
+    "elapsed_ms": 277.89
+  },
+  {
+    "scenario": "long-hits",
+    "run": 3,
+    "variant": "before",
+    "elapsed_ms": 275.59
+  },
+  {
+    "scenario": "long-hits",
+    "run": 3,
+    "variant": "after",
+    "elapsed_ms": 257.02
+  },
+  {
+    "scenario": "long-hits",
+    "run": 4,
+    "variant": "after",
+    "elapsed_ms": 270.61
+  },
+  {
+    "scenario": "long-hits",
+    "run": 4,
+    "variant": "before",
+    "elapsed_ms": 294.34
+  },
+  {
+    "scenario": "long-hits",
+    "run": 5,
+    "variant": "before",
+    "elapsed_ms": 274.09
+  },
+  {
+    "scenario": "long-hits",
+    "run": 5,
+    "variant": "after",
+    "elapsed_ms": 266.4
+  },
+  {
+    "scenario": "long-hits",
+    "run": 6,
+    "variant": "after",
+    "elapsed_ms": 264.37
+  },
+  {
+    "scenario": "long-hits",
+    "run": 6,
+    "variant": "before",
+    "elapsed_ms": 284.08
+  },
+  {
+    "scenario": "long-hits",
+    "run": 7,
+    "variant": "before",
+    "elapsed_ms": 272.02
+  },
+  {
+    "scenario": "long-hits",
+    "run": 7,
+    "variant": "after",
+    "elapsed_ms": 257.77
+  }
+]
