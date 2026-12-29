@@ -59,11 +59,11 @@ type t64v2Cipher struct {
 // responsible for supplying the real Archive Key and SHA-256 of the full Header.
 func newT64V2Cipher(ak [32]byte, headerHash [32]byte) (*t64v2Cipher, error) {
 	c := new(t64v2Cipher)
-	if err := t64v2DeriveKey(c.kIn[:], ak[:], headerHash[:], t64v2LabelIn); err != nil {
+	if err := t64v2DeriveKey(&c.kIn, &ak, &headerHash, t64v2LabelIn); err != nil {
 		c.clear()
 		return nil, err
 	}
-	if err := t64v2DeriveKey(c.kOut[:], ak[:], headerHash[:], t64v2LabelOut); err != nil {
+	if err := t64v2DeriveKey(&c.kOut, &ak, &headerHash, t64v2LabelOut); err != nil {
 		c.clear()
 		return nil, err
 	}
@@ -71,12 +71,12 @@ func newT64V2Cipher(ak [32]byte, headerHash [32]byte) (*t64v2Cipher, error) {
 }
 
 // t64v2DeriveKey implements HKDF-SHA-512(IKM=ak, salt=headerHash, info=label||P, L=64).
-func t64v2DeriveKey(dst, ak, headerHash []byte, label string) error {
+func t64v2DeriveKey(dst *[64]byte, ak, headerHash *[32]byte, label string) error {
 	info := make([]byte, 0, len(label)+len(t64v2Params))
 	info = append(info, label...)
 	info = append(info, t64v2Params[:]...)
-	r := hkdf.New(sha512.New, ak, headerHash, info)
-	n, err := io.ReadFull(r, dst)
+	r := hkdf.New(sha512.New, ak[:], headerHash[:], info)
+	n, err := io.ReadFull(r, dst[:])
 	if err != nil {
 		return errors.New("argoseal: T64-2 HKDF-SHA-512 key derivation failed: " + err.Error())
 	}
