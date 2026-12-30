@@ -1,0 +1,309 @@
+{
+  "schema": "argoseal-g312-h512-spec-check-v1",
+  "generated_local": "2026-12-30T13:20:41+0800",
+  "spec_version": "canonical-v1.1",
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "check": "label_names_exact",
+      "pass": true
+    },
+    {
+      "check": "label_L_H512_HBIND",
+      "pass": true,
+      "detail": {
+        "length": 29,
+        "hex": "4152475345414c342f683531322f6865616465722d62696e642f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_AK",
+      "pass": true,
+      "detail": {
+        "length": 29,
+        "hex": "4152475345414c342f683531322f616b2d777261702d6b65792f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_AK_AAD",
+      "pass": true,
+      "detail": {
+        "length": 29,
+        "hex": "4152475345414c342f683531322f616b2d777261702d6161642f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_PADKEY",
+      "pass": true,
+      "detail": {
+        "length": 25,
+        "hex": "4152475345414c342f683531322f7061642d6b65792f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_TAGKEY",
+      "pass": true,
+      "detail": {
+        "length": 25,
+        "hex": "4152475345414c342f683531322f7461672d6b65792f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_PAD",
+      "pass": true,
+      "detail": {
+        "length": 21,
+        "hex": "4152475345414c342f683531322f7061642f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_TAG",
+      "pass": true,
+      "detail": {
+        "length": 27,
+        "hex": "4152475345414c342f683531322f78736565642d7461672f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_HTAG",
+      "pass": true,
+      "detail": {
+        "length": 28,
+        "hex": "4152475345414c342f683531322f6865616465722d7461672f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_AEADKEY",
+      "pass": true,
+      "detail": {
+        "length": 26,
+        "hex": "4152475345414c342f683531322f616561642d6b65792f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_CHUNK",
+      "pass": true,
+      "detail": {
+        "length": 23,
+        "hex": "4152475345414c342f683531322f6368756e6b2f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_FOOTER",
+      "pass": true,
+      "detail": {
+        "length": 24,
+        "hex": "4152475345414c342f683531322f666f6f7465722f763100"
+      }
+    },
+    {
+      "check": "label_L_H512_EOF",
+      "pass": true,
+      "detail": {
+        "length": 21,
+        "hex": "4152475345414c342f683531322f656f662f763100"
+      }
+    },
+    {
+      "check": "labels_match_G3.11_H512_ENVELOPE",
+      "pass": true,
+      "detail": {
+        "parsed": 12,
+        "spec": 12
+      }
+    },
+    {
+      "check": "prefix_fields_contiguous_48",
+      "pass": true,
+      "detail": {
+        "end": 48
+      }
+    },
+    {
+      "check": "slot_fields_contiguous_2520",
+      "pass": true,
+      "detail": {
+        "end": 2520
+      }
+    },
+    {
+      "check": "slot_public_prefix_2280",
+      "pass": true,
+      "detail": {
+        "public_end": 2280
+      }
+    },
+    {
+      "check": "header_tag_and_slot_count_limits",
+      "pass": true
+    },
+    {
+      "check": "boundary_N_1",
+      "pass": true,
+      "detail": {
+        "public_slots_bytes": 2280,
+        "last_slot_offset": 48,
+        "header_tag_offset": 2568,
+        "header_len": 2584
+      }
+    },
+    {
+      "check": "boundary_N_2",
+      "pass": true,
+      "detail": {
+        "public_slots_bytes": 4560,
+        "last_slot_offset": 2568,
+        "header_tag_offset": 5088,
+        "header_len": 5104
+      }
+    },
+    {
+      "check": "boundary_N_256",
+      "pass": true,
+      "detail": {
+        "public_slots_bytes": 583680,
+        "last_slot_offset": 642648,
+        "header_tag_offset": 645168,
+        "header_len": 645184
+      }
+    },
+    {
+      "check": "boundary_N_set",
+      "pass": true
+    },
+    {
+      "check": "prefix_multibyte_unsigned_big_endian",
+      "pass": true,
+      "detail": {
+        "version": "u16be",
+        "suite_id": "u16be",
+        "flags": "u16be",
+        "header_len": "u32be",
+        "chunk_size": "u32be",
+        "slot_count": "u16be",
+        "reserved0": "u16be",
+        "reserved1": "u32be"
+      }
+    },
+    {
+      "check": "slot_index_zero_based",
+      "pass": true
+    },
+    {
+      "check": "x_once_per_archive_shared",
+      "pass": true,
+      "detail": "X is sampled once per archive and shared by all recipient slots"
+    },
+    {
+      "check": "ctx_definition",
+      "pass": true,
+      "detail": "ctx_i = HBIND_v2 || BE16(i), i zero-based in 0..N-1"
+    },
+    {
+      "check": "kat_input_lengths",
+      "pass": true
+    },
+    {
+      "check": "kat_ss_ranges",
+      "pass": true
+    },
+    {
+      "check": "kat_ctx_range_00_21",
+      "pass": true
+    },
+    {
+      "check": "kat_nonce_range_40_57",
+      "pass": true
+    },
+    {
+      "check": "kat_X_range_00_7f",
+      "pass": true
+    },
+    {
+      "check": "kat_K_raw_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+      }
+    },
+    {
+      "check": "kat_K_pad_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "35fa3697fe8e017e825200142ebeae14b448ff2e3d8ffca433fd8f8b29a4f8c4d2c26b96da36f46a5e03b86d845957558da4a76b63920d969b5a8e84f5bce177"
+      }
+    },
+    {
+      "check": "kat_K_tag_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "335a4298c0cf5dd0f37628a694c6faf6cf0203f43926d5062c4280f7a68a8138f39064fd83ca8b283174f9aeec28abc42c24f9ed8c023469791e6a1f55b0f9a6"
+      }
+    },
+    {
+      "check": "kat_K_ak_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "da13f12c275878d25177a3854dea70ac767495f209f95b27ee1987ffe80499ad"
+      }
+    },
+    {
+      "check": "kat_Pad_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "ab1ff165e63cc0b2962fd5b9f8462cb5f00c1d542e97661c419fee33056a2d3caf58b7bd6819a807f0ff203e42f7c351a258e46045c629d1abde700ae7fa6a20475021eb93f1e79a2558e95cc04033c560039ca37d849c6c5a48a3beff6e225ebdcc6c80fa0611e14b90bfb98fe99c60bc73dd20b45632c924b2e652d6d523fd"
+      }
+    },
+    {
+      "check": "kat_C_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "ab1ef366e239c6b59e26dfb2f44b22bae01d0f473a82700b5986f428197733238f79959e4c3c8e20d8d60a156edaed7e9269d65371f31fe693e74a31dbc7541f071163a8d7b4a1dd6d11a3178c0d7d8a3052cef029d1ca3b0211f9e5a3337c01ddad0ee39e63778623f9d5d2e384f20fcc02af53c02344be5ccb9c29aaa85d82"
+      }
+    },
+    {
+      "check": "kat_T_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "ac4afe0b0383403269a10329bae16d97bff886c9856576b5a89755408bcead4868cf79812aa2e7da87e4811fae4b6c2da7e348a00beb31c7f608d841286b9978"
+      }
+    },
+    {
+      "check": "kat_K_in_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+      }
+    },
+    {
+      "check": "kat_K_out_hex",
+      "pass": true,
+      "detail": {
+        "got_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+      }
+    },
+    {
+      "check": "kat_K_in_out_are_X_halves",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "input_hashes": {
+    "ss1_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "ss2_sha256": "72dbb7336c76780023f83da4c355f2eeea85733b13d3477697917790c1229084",
+    "ctx_sha256": "14cdbf171499f86bd18b262243d669067efbdbb5431a48289cf02f2b5448b3d4",
+    "nonce_sha256": "122e47ced9afa0c6f8e98e36b8aa7e25ddb7d9f418c8241c3620cfe5663c92c6",
+    "X_sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+  },
+  "kat_outputs": {
+    "K_raw_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "K_pad_hex": "35fa3697fe8e017e825200142ebeae14b448ff2e3d8ffca433fd8f8b29a4f8c4d2c26b96da36f46a5e03b86d845957558da4a76b63920d969b5a8e84f5bce177",
+    "K_tag_hex": "335a4298c0cf5dd0f37628a694c6faf6cf0203f43926d5062c4280f7a68a8138f39064fd83ca8b283174f9aeec28abc42c24f9ed8c023469791e6a1f55b0f9a6",
+    "K_ak_hex": "da13f12c275878d25177a3854dea70ac767495f209f95b27ee1987ffe80499ad",
+    "Pad_hex": "ab1ff165e63cc0b2962fd5b9f8462cb5f00c1d542e97661c419fee33056a2d3caf58b7bd6819a807f0ff203e42f7c351a258e46045c629d1abde700ae7fa6a20475021eb93f1e79a2558e95cc04033c560039ca37d849c6c5a48a3beff6e225ebdcc6c80fa0611e14b90bfb98fe99c60bc73dd20b45632c924b2e652d6d523fd",
+    "C_hex": "ab1ef366e239c6b59e26dfb2f44b22bae01d0f473a82700b5986f428197733238f79959e4c3c8e20d8d60a156edaed7e9269d65371f31fe693e74a31dbc7541f071163a8d7b4a1dd6d11a3178c0d7d8a3052cef029d1ca3b0211f9e5a3337c01ddad0ee39e63778623f9d5d2e384f20fcc02af53c02344be5ccb9c29aaa85d82",
+    "T_hex": "ac4afe0b0383403269a10329bae16d97bff886c9856576b5a89755408bcead4868cf79812aa2e7da87e4811fae4b6c2da7e348a00beb31c7f608d841286b9978",
+    "K_in_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "K_out_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+  }
+}

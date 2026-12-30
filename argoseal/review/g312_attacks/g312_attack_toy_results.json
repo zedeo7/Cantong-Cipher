@@ -1,0 +1,794 @@
+{
+  "schema": "g312-h512-attack-toy-v1",
+  "scope": "toy scale only; no real 512-bit attack/proof",
+  "unknown_X_k6": {
+    "k": 6,
+    "samples": 8,
+    "mean_Sx": 2576.75,
+    "mean_Skin": 1910,
+    "mean_Skout": 1911.875,
+    "mean_valid_pairs": 2.25,
+    "mean_valid_x": 2.25,
+    "mean_advantage": 0.6981990231990232,
+    "all_true_in": true,
+    "rows": [
+      {
+        "Sx": 2590,
+        "Skin": 1931,
+        "Skout": 1936,
+        "valid_pairs": 4,
+        "valid_x": 4,
+        "I": 1257,
+        "advantage": 0.693040293040293,
+        "true_in": true
+      },
+      {
+        "Sx": 2563,
+        "Skin": 1874,
+        "Skout": 1928,
+        "valid_pairs": 3,
+        "valid_x": 3,
+        "I": 1220,
+        "advantage": 0.702075702075702,
+        "true_in": true
+      },
+      {
+        "Sx": 2556,
+        "Skin": 1900,
+        "Skout": 1882,
+        "valid_pairs": 4,
+        "valid_x": 4,
+        "I": 1243,
+        "advantage": 0.6964590964590964,
+        "true_in": true
+      },
+      {
+        "Sx": 2580,
+        "Skin": 1907,
+        "Skout": 1903,
+        "valid_pairs": 1,
+        "valid_x": 1,
+        "I": 1212,
+        "advantage": 0.704029304029304,
+        "true_in": true
+      },
+      {
+        "Sx": 2583,
+        "Skin": 1922,
+        "Skout": 1904,
+        "valid_pairs": 1,
+        "valid_x": 1,
+        "I": 1254,
+        "advantage": 0.6937728937728938,
+        "true_in": true
+      },
+      {
+        "Sx": 2579,
+        "Skin": 1919,
+        "Skout": 1895,
+        "valid_pairs": 2,
+        "valid_x": 2,
+        "I": 1242,
+        "advantage": 0.6967032967032967,
+        "true_in": true
+      },
+      {
+        "Sx": 2592,
+        "Skin": 1913,
+        "Skout": 1940,
+        "valid_pairs": 1,
+        "valid_x": 1,
+        "I": 1221,
+        "advantage": 0.7018315018315018,
+        "true_in": true
+      },
+      {
+        "Sx": 2571,
+        "Skin": 1914,
+        "Skout": 1907,
+        "valid_pairs": 2,
+        "valid_x": 2,
+        "I": 1238,
+        "advantage": 0.6976800976800976,
+        "true_in": true
+      }
+    ]
+  },
+  "known_X_kak_k6": {
+    "k": 6,
+    "samples": 24,
+    "mean_bucket_size": 61.166666666666664,
+    "mean_matching_kpad": 1.7916666666666667,
+    "mean_matching_x": 1.7916666666666667,
+    "all_true_in_bucket": true,
+    "all_true_in_kpad": true,
+    "all_true_in_x": true,
+    "rows": [
+      {
+        "bucket_size": 59,
+        "true_in_bucket": true,
+        "matching_kpad": 3,
+        "true_in_kpad": true,
+        "matching_x": 3,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 70,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 53,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 60,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 78,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 74,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 60,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 61,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 65,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 45,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 63,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 54,
+        "true_in_bucket": true,
+        "matching_kpad": 4,
+        "true_in_kpad": true,
+        "matching_x": 4,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 64,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 62,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 58,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 67,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 60,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 61,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 62,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 55,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 67,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 62,
+        "true_in_bucket": true,
+        "matching_kpad": 1,
+        "true_in_kpad": true,
+        "matching_x": 1,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 56,
+        "true_in_bucket": true,
+        "matching_kpad": 2,
+        "true_in_kpad": true,
+        "matching_x": 2,
+        "true_in_x": true
+      },
+      {
+        "bucket_size": 52,
+        "true_in_bucket": true,
+        "matching_kpad": 4,
+        "true_in_kpad": true,
+        "matching_x": 4,
+        "true_in_x": true
+      }
+    ]
+  },
+  "image_collisions_k6": {
+    "k": 6,
+    "samples": 8,
+    "mean_kp_image": 2594.625,
+    "mean_kt_image": 2590.5,
+    "mean_tag_image": 1928.375,
+    "mean_pair_space": 4096,
+    "rows": [
+      {
+        "kp_image": 2573,
+        "kt_image": 2600,
+        "tag_image": 1952,
+        "pair_space": 4096
+      },
+      {
+        "kp_image": 2588,
+        "kt_image": 2567,
+        "tag_image": 1880,
+        "pair_space": 4096
+      },
+      {
+        "kp_image": 2612,
+        "kt_image": 2607,
+        "tag_image": 1920,
+        "pair_space": 4096
+      },
+      {
+        "kp_image": 2570,
+        "kt_image": 2607,
+        "tag_image": 1951,
+        "pair_space": 4096
+      },
+      {
+        "kp_image": 2609,
+        "kt_image": 2583,
+        "tag_image": 1927,
+        "pair_space": 4096
+      },
+      {
+        "kp_image": 2565,
+        "kt_image": 2573,
+        "tag_image": 1896,
+        "pair_space": 4096
+      },
+      {
+        "kp_image": 2603,
+        "kt_image": 2590,
+        "tag_image": 1959,
+        "pair_space": 4096
+      },
+      {
+        "kp_image": 2637,
+        "kt_image": 2597,
+        "tag_image": 1942,
+        "pair_space": 4096
+      }
+    ]
+  },
+  "nonce_reuse_k6": {
+    "same_kraw_nonce": true,
+    "c1_xor_c2_equals_x1_xor_x2": true,
+    "x1_xor_x2": 1950305,
+    "note": "same K_raw and nonce reused for two X leaks XOR; fresh nonce prevents this toy."
+  },
+  "multi_recipient_k6": {
+    "k": 6,
+    "samples": 4,
+    "mean_X_intersection": 1.75,
+    "mean_Kin_intersection": 901.5,
+    "all_true_X_in": true,
+    "all_true_Kin_in": true,
+    "rows": [
+      {
+        "X_intersection": 3,
+        "true_X_in": true,
+        "Kin_intersection": 890,
+        "true_Kin_in": true,
+        "X_sizes": [
+          2588,
+          2555
+        ],
+        "Kin_sizes": [
+          1902,
+          1871
+        ]
+      },
+      {
+        "X_intersection": 1,
+        "true_X_in": true,
+        "Kin_intersection": 878,
+        "true_Kin_in": true,
+        "X_sizes": [
+          2564,
+          2571
+        ],
+        "Kin_sizes": [
+          1911,
+          1902
+        ]
+      },
+      {
+        "X_intersection": 1,
+        "true_X_in": true,
+        "Kin_intersection": 904,
+        "true_Kin_in": true,
+        "X_sizes": [
+          2620,
+          2567
+        ],
+        "Kin_sizes": [
+          1949,
+          1901
+        ]
+      },
+      {
+        "X_intersection": 2,
+        "true_X_in": true,
+        "Kin_intersection": 934,
+        "true_Kin_in": true,
+        "X_sizes": [
+          2572,
+          2613
+        ],
+        "Kin_sizes": [
+          1919,
+          1961
+        ]
+      }
+    ]
+  },
+  "multi_target_known_X_k6": {
+    "k": 6,
+    "N": 4096,
+    "Rvals": [
+      1,
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "results": {
+      "1": {
+        "R": 1,
+        "samples": 8,
+        "mean_first_hit_candidate": 2972.5,
+        "mean_pad_evals": 2972.5,
+        "all_found": true,
+        "rows": [
+          {
+            "R": 1,
+            "first_hit_candidate": 4005,
+            "pad_evals": 4005,
+            "found": true
+          },
+          {
+            "R": 1,
+            "first_hit_candidate": 3109,
+            "pad_evals": 3109,
+            "found": true
+          },
+          {
+            "R": 1,
+            "first_hit_candidate": 3774,
+            "pad_evals": 3774,
+            "found": true
+          },
+          {
+            "R": 1,
+            "first_hit_candidate": 727,
+            "pad_evals": 727,
+            "found": true
+          },
+          {
+            "R": 1,
+            "first_hit_candidate": 3905,
+            "pad_evals": 3905,
+            "found": true
+          },
+          {
+            "R": 1,
+            "first_hit_candidate": 3852,
+            "pad_evals": 3852,
+            "found": true
+          },
+          {
+            "R": 1,
+            "first_hit_candidate": 3743,
+            "pad_evals": 3743,
+            "found": true
+          },
+          {
+            "R": 1,
+            "first_hit_candidate": 665,
+            "pad_evals": 665,
+            "found": true
+          }
+        ]
+      },
+      "2": {
+        "R": 2,
+        "samples": 8,
+        "mean_first_hit_candidate": 1390.25,
+        "mean_pad_evals": 2779.875,
+        "all_found": true,
+        "rows": [
+          {
+            "R": 2,
+            "first_hit_candidate": 39,
+            "pad_evals": 78,
+            "found": true
+          },
+          {
+            "R": 2,
+            "first_hit_candidate": 549,
+            "pad_evals": 1098,
+            "found": true
+          },
+          {
+            "R": 2,
+            "first_hit_candidate": 1301,
+            "pad_evals": 2601,
+            "found": true
+          },
+          {
+            "R": 2,
+            "first_hit_candidate": 1799,
+            "pad_evals": 3597,
+            "found": true
+          },
+          {
+            "R": 2,
+            "first_hit_candidate": 1194,
+            "pad_evals": 2387,
+            "found": true
+          },
+          {
+            "R": 2,
+            "first_hit_candidate": 569,
+            "pad_evals": 1137,
+            "found": true
+          },
+          {
+            "R": 2,
+            "first_hit_candidate": 3835,
+            "pad_evals": 7669,
+            "found": true
+          },
+          {
+            "R": 2,
+            "first_hit_candidate": 1836,
+            "pad_evals": 3672,
+            "found": true
+          }
+        ]
+      },
+      "4": {
+        "R": 4,
+        "samples": 8,
+        "mean_first_hit_candidate": 831.625,
+        "mean_pad_evals": 3325,
+        "all_found": true,
+        "rows": [
+          {
+            "R": 4,
+            "first_hit_candidate": 278,
+            "pad_evals": 1111,
+            "found": true
+          },
+          {
+            "R": 4,
+            "first_hit_candidate": 468,
+            "pad_evals": 1871,
+            "found": true
+          },
+          {
+            "R": 4,
+            "first_hit_candidate": 1942,
+            "pad_evals": 7767,
+            "found": true
+          },
+          {
+            "R": 4,
+            "first_hit_candidate": 2140,
+            "pad_evals": 8557,
+            "found": true
+          },
+          {
+            "R": 4,
+            "first_hit_candidate": 672,
+            "pad_evals": 2687,
+            "found": true
+          },
+          {
+            "R": 4,
+            "first_hit_candidate": 598,
+            "pad_evals": 2390,
+            "found": true
+          },
+          {
+            "R": 4,
+            "first_hit_candidate": 425,
+            "pad_evals": 1699,
+            "found": true
+          },
+          {
+            "R": 4,
+            "first_hit_candidate": 130,
+            "pad_evals": 518,
+            "found": true
+          }
+        ]
+      },
+      "16": {
+        "R": 16,
+        "samples": 8,
+        "mean_first_hit_candidate": 399,
+        "mean_pad_evals": 6380.375,
+        "all_found": true,
+        "rows": [
+          {
+            "R": 16,
+            "first_hit_candidate": 77,
+            "pad_evals": 1232,
+            "found": true
+          },
+          {
+            "R": 16,
+            "first_hit_candidate": 1172,
+            "pad_evals": 18752,
+            "found": true
+          },
+          {
+            "R": 16,
+            "first_hit_candidate": 601,
+            "pad_evals": 9616,
+            "found": true
+          },
+          {
+            "R": 16,
+            "first_hit_candidate": 261,
+            "pad_evals": 4172,
+            "found": true
+          },
+          {
+            "R": 16,
+            "first_hit_candidate": 182,
+            "pad_evals": 2902,
+            "found": true
+          },
+          {
+            "R": 16,
+            "first_hit_candidate": 81,
+            "pad_evals": 1296,
+            "found": true
+          },
+          {
+            "R": 16,
+            "first_hit_candidate": 651,
+            "pad_evals": 10406,
+            "found": true
+          },
+          {
+            "R": 16,
+            "first_hit_candidate": 167,
+            "pad_evals": 2667,
+            "found": true
+          }
+        ]
+      },
+      "64": {
+        "R": 64,
+        "samples": 8,
+        "mean_first_hit_candidate": 54.25,
+        "mean_pad_evals": 3436.25,
+        "all_found": true,
+        "rows": [
+          {
+            "R": 64,
+            "first_hit_candidate": 130,
+            "pad_evals": 8314,
+            "found": true
+          },
+          {
+            "R": 64,
+            "first_hit_candidate": 11,
+            "pad_evals": 645,
+            "found": true
+          },
+          {
+            "R": 64,
+            "first_hit_candidate": 92,
+            "pad_evals": 5854,
+            "found": true
+          },
+          {
+            "R": 64,
+            "first_hit_candidate": 13,
+            "pad_evals": 806,
+            "found": true
+          },
+          {
+            "R": 64,
+            "first_hit_candidate": 43,
+            "pad_evals": 2720,
+            "found": true
+          },
+          {
+            "R": 64,
+            "first_hit_candidate": 19,
+            "pad_evals": 1169,
+            "found": true
+          },
+          {
+            "R": 64,
+            "first_hit_candidate": 86,
+            "pad_evals": 5478,
+            "found": true
+          },
+          {
+            "R": 64,
+            "first_hit_candidate": 40,
+            "pad_evals": 2504,
+            "found": true
+          }
+        ]
+      },
+      "256": {
+        "R": 256,
+        "samples": 8,
+        "mean_first_hit_candidate": 17.5,
+        "mean_pad_evals": 4353.625,
+        "all_found": true,
+        "rows": [
+          {
+            "R": 256,
+            "first_hit_candidate": 13,
+            "pad_evals": 3318,
+            "found": true
+          },
+          {
+            "R": 256,
+            "first_hit_candidate": 15,
+            "pad_evals": 3738,
+            "found": true
+          },
+          {
+            "R": 256,
+            "first_hit_candidate": 9,
+            "pad_evals": 2248,
+            "found": true
+          },
+          {
+            "R": 256,
+            "first_hit_candidate": 5,
+            "pad_evals": 1090,
+            "found": true
+          },
+          {
+            "R": 256,
+            "first_hit_candidate": 45,
+            "pad_evals": 11402,
+            "found": true
+          },
+          {
+            "R": 256,
+            "first_hit_candidate": 4,
+            "pad_evals": 806,
+            "found": true
+          },
+          {
+            "R": 256,
+            "first_hit_candidate": 15,
+            "pad_evals": 3645,
+            "found": true
+          },
+          {
+            "R": 256,
+            "first_hit_candidate": 34,
+            "pad_evals": 8582,
+            "found": true
+          }
+        ]
+      }
+    },
+    "note": "Testing a candidate K_pad against all R slot-specific Pad functions costs R evaluations; the R target set does not make the function common. Expected first-hit candidate index ~N/(R+1), so expected Pad evaluations ~N*R/(R+1) ≈N, not N/R."
+  },
+  "notes": [
+    "K_ak bucket size in toy is ~2^k (=64 for k=6), analogous to ~2^256 real; it is not a free attacker list.",
+    "matching_kpad / matching_x counts are ~1-2 (true pair plus collisions), not a reduced search in a fixed time budget.",
+    "S_X/K_in counts are for K_raw-pair enumeration with K_pad/K_tag truncated to 2k bits (real 512-bit ratio).",
+    "No toy implements HMAC-SHA512 internal key-splitting; no such attack is known."
+  ]
+}

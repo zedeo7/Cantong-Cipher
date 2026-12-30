@@ -1,0 +1,72 @@
+{
+  "our_kat_sha256": "3cf49516278c60ed0d168f84b7004f521cda8487520c12be0212bb4226ac3b1a",
+  "canonical_v1_1_core": {
+    "source": "g312_spec/h512_kat_core_v1_1.json",
+    "schema": "argoseal-g312-h512-kat-core-v1.1",
+    "spec_version": "canonical-v1.1",
+    "inputs_match": {
+      "ss1_hex": true,
+      "ss2_hex": true,
+      "ctx_hex": true,
+      "slot_nonce_hex": true,
+      "X_hex": true
+    },
+    "outputs_match": {
+      "K_raw_hex": true,
+      "K_pad_hex": true,
+      "K_tag_hex": true,
+      "K_ak_hex": true,
+      "Pad_hex": true,
+      "C_hex": true,
+      "T_hex": true,
+      "K_in_hex": true,
+      "K_out_hex": true
+    },
+    "all_inputs_match": true,
+    "all_outputs_match": true
+  },
+  "g311_t1_toy": {
+    "source": "g311_h512/g311_h512_toy_results.json",
+    "schema": "g311-h512-toy-v1",
+    "labels_match": {
+      "PADKEY": true,
+      "TAGKEY": true,
+      "AK": true,
+      "PAD": true,
+      "TAG": true
+    },
+    "comparable_kind": "labels only; toy_n8/toy_n12 use truncated toy parameters n=8/12, N=256/4096, not byte-level K_pad/T vectors",
+    "toy_n8": {
+      "n": 8,
+      "N": 256,
+      "k_bits_per_ss": 4,
+      "X_bits": 16
+    },
+    "toy_n12": {
+      "n": 12,
+      "N": 4096,
+      "k_bits_per_ss": 6,
+      "X_bits": 24
+    }
+  },
+  "g311_envelope_toy": {
+    "source": "g311_envelope/h512_envelope_toy_results.json",
+    "schema": "argoseal-g311-h512-envelope-toy-v1",
+    "draft_vector_name": "TOY ONLY / G4 OPEN: ARGSEAL4/suite6/transform3 H512 single-HMAC stream X-Seed envelope",
+    "different_inputs": true,
+    "k_in_is_x_prefix": true,
+    "k_out_is_x_suffix": true,
+    "published_fields": [
+      "header_n1_hex",
+      "hbind_n1_hex",
+      "hfull_n1_hex",
+      "k_aead_n1_hex",
+      "k_in_n1_hex",
+      "k_out_n1_hex",
+      "header_tag_n1_hex",
+      "c_n1_hex",
+      "joint_tag_n1_hex"
+    ],
+    "note": "different probabilistic inputs; no K_raw/K_pad/K_tag/K_ak bytes and no finite-field toy K_pad/T to compare. Only interface identities are compared."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "schema": "cantong-x-g312-h512-pyref-kat/1",
+  "checked_fields": [
+    "K_raw",
+    "K_pad",
+    "K_tag",
+    "K_ak",
+    "Pad",
+    "C",
+    "T",
+    "X",
+    "K_in",
+    "K_out"
+  ]
+}

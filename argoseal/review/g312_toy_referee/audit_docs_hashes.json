@@ -1,0 +1,43 @@
+{
+  "hashes": {
+    "G3.12_H512_SPEC.md": "fe275f6ffb7ccd7ffa82609833b2c03cd3256cf3df53b4517550e41719b1c311",
+    "G3.12_H512_PYREF.md": "f84972925abb6be583a94716594a714ebcb8109412ff69313134ed39b362ca55",
+    "G3.12_H512_GOREF.md": "d55b6d7a2cfb98f3144188dd17089bde60f7e2c4a96228642ee8124e0e01911a",
+    "G3.12_H512_GAME.md": "622a93dabc985d748bf4e65bd0034ee5da8a883ac43147575fd4d86d248bbc44",
+    "G3.12_H512_ATTACKS.md": "20c302f09010c28ca7b45154eb3ba11f16d3318eb893d12332efdf82234d3f02",
+    "G3.12_H512_KEM_CEILING.md": "162f3dccc2a2e5772c11661ba30e49474b47334674275a7c1ee02a6a528a3f94",
+    "g312_spec/h512_spec_v1_1.json": "e9aeed0317630da4b0eb861f6d0bd5540a1a2d98d80474c45dc39eac337c29d8",
+    "g312_spec/h512_kat_core_v1_1.json": "1fde2be64edb32d5c1ccb65cdc9b698180b8963cfd7fb61e70be1128cf9de479",
+    "g312_spec/h512_spec_check.py": "965cc901834e0261b53705f19331359321b1be7e428a05d16dbe8856c5489fd3",
+    "g312_spec/h512_spec_check_results.json": "c18e57d1d08f91b3e76c6e316271be1fec4a75d37ce16dc22972eb65ba9fedf1",
+    "g312_spec/h512_spec_check.log": "75f67684ed9ba7406f4130e711b48edc398645bebc71ddb08afda8d0e5ca4a99",
+    "g312_pyref/g312_h512_ref.py": "e1b58abaeb7ad8cd3fe82ee9b5874b98c1f4e48b4114276f1b11039d6ea921b0",
+    "g312_pyref/test_g312_h512.py": "9b0fe44b27fe45ec36c00c7e287b51f5e1d4a7f87755585c761dd726b5d331d8",
+    "g312_pyref/compare_spec_outputs.py": "b0f9163f89ad8b991b621436376d904c7687fedd1e53ac790474d6f22b859733",
+    "g312_pyref/h512_kat_v1.json": "3cf49516278c60ed0d168f84b7004f521cda8487520c12be0212bb4226ac3b1a",
+    "g312_pyref/selftest_result.json": "5344a5c6b5eb88e26d93ad6ea7b9fe3b2df20aa562396e8e43d168ad6c168f3f",
+    "g312_pyref/verify_result.json": "9e0f14e9955e54f4f35af962c92694d8ade85d560363abb9b98da2f85fe489c2",
+    "g312_pyref/comparison_results.json": "ceb4cdc040e2615f3f168370a1976424a0f02126357c82b9fd789c18be0b9caa",
+    "g312_pyref/unittest.log": "01476cf393a3b80992d5e3e861a4b6c46972548fc2634ec3a03316b3474fac82",
+    "g312_pyref/compare_spec_outputs.log": "8e918875fff8d9b654b8a5276166d868df0be7340ce7a29beb980b819a4ced30",
+    "g312_goref/go.mod": "9a498886bddad1253aceedd194f005ef379b791acdc09f1704163dee737681ac",
+    "g312_goref/h512.go": "e069967e24a3e89a20c2aa60971562b60d3375302ac411c8fc2d9e890b87f379",
+    "g312_goref/kat.go": "31f9a070cffd23b9876bb0fecde9674cd658f86cbdb7ef56ab34e55759a18bb9",
+    "g312_goref/kat_expected.go": "a1d28f9952f32da0e68e1cb0b2f048e7651a38f06148784703661fed28181d9f",
+    "g312_goref/selfcheck.go": "3909a869337081bf2ab1c698b416328bae822fac63a83a67cb5641dccb3e4fff",
+    "g312_goref/main.go": "8097e791735c58bdce81bd4d4a89963b9f3a5fd9fe78f362e75d8de59d9e1716",
+    "g312_goref/h512_test.go": "433263176ea95d48010f5515387a74dc6b5d04140cc9dcf72865c043c0a213e1",
+    "g312_goref/vectors/kat_v1.json": "7ae04e7fcac4d065b8b436ac5a20d5069aad4c17acf0cea1479f655cd965f8d5",
+    "G3.11_REFEREE.md": "8c31f11c038acbcee956e49f8a918f57c6fd17d9be8d3fb127d9fe76f3689c19",
+    "G3.11_H512_COMPARISON.md": "ee736c82d37e729c47ab1a007d95fb793397b40fb7a2eac6efeb3c2b20ffe7e8"
+  },
+  "text_checks": {
+    "current_G311_referee_has_withdrawal": true,
+    "current_G311_referee_old_hash": false,
+    "ATTACKS_still_claims_referee_sync_pending": false,
+    "ATTACKS_t4_current_hash": true,
+    "GAME_mentions_504_only_with_withdrawal": true,
+    "KEM_no_504_string": true,
+    "G312_no_other_old_multi_target_claim": true
+  }
+}

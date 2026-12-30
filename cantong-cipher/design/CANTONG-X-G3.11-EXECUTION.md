@@ -60,11 +60,11 @@
 
 ## 3. 独立复核与证据等级
 
-- **独立总体裁判** `G3.11_REFEREE.md`（SHA-256 `24fbc49b…`）：H512 可作为新的 primary conditional research candidate；无未关闭 Blocker/High/Medium 审稿错误；G4 NO-GO；不可冻结/实现/默认启用 suite 6。裁判重跑 H512/ENVELOPE/红队/比较四套 toy 一致；独立 z3/numpy 复核 r1/r2 结果。
+- **独立总体裁判** `G3.11_REFEREE.md`（G3.12 更正后 SHA-256 `8c31f11c…`）：H512 可作为新的 primary conditional research candidate；无未关闭 Blocker/High/Medium 审稿错误；G4 NO-GO；不可冻结/实现/默认启用 suite 6。裁判重跑 H512/ENVELOPE/红队/比较四套 toy 一致；独立 z3/numpy 复核 r1/r2 结果。**G3.12 红队更正：旧“多目标 2^504”句已撤回（canonical 每槽 ctx/nonce 不同，逐槽验证成本抵消 N 目标倍率；仍约 2^512）**。
 - **独立红队** `G3.11_H512_REDTEAM.md`（`96844e9e…`）：在明确假设下未发现 <2^512 HMAC key-splitting/MITM/tag-oracle/多接收者等攻击；X-Wing 128、known-X 只约 2^512（非下界）、单 ss 2^256 等边界已写入；计数口径已修正。
 - **独立 toy 审计** `G3.11_H512_TOY_REFEREE.md`（`f9ac4c71…`）：公式一致，独立 toy 复现 pair 像约 `0.632N/0.468N/0.70`、full-K_pad 超集约 `N/0.632N/0.65`；K_pad/K_tag 碰撞与 known-X 无两表 MITM 已验证。
 - **独立 trails 复核** `G3.11_TRAILS_REFEREE.md`（`9b37c5bd…`）：独立重写 ChaCha QR/Z3 模型确认 r1/r2 结果；r2 单 bit 的报告中“≥19”是复核时点（当时只看到 W≤18）；随后最终日志含 W19 UNSAT，lead 又独立重跑 W19 UNSAT（39.1s），所以最终≥20。此差异是收尾时间差，不是结果矛盾。缺少原始 `g311_r2_singlebit.json`（只有 logs/partial JSON），因此仍为 OPEN，不外推。
-- `G3.11_H512.md`（`9997d906…`）、`G3.11_H512_ENVELOPE.md`（`1ab14006…`）、`G3.11_H512_COMPARISON.md`（`3e74716f…`）为最终文字版；最终 hash/口径以裁判表为准。
+- `G3.11_H512.md`（`9997d906…`）、`G3.11_H512_ENVELOPE.md`（`1ab14006…`）、`G3.11_H512_COMPARISON.md`（G3.12 多目标更正后 `ee736c82…`）为最终文字版；最终 hash/口径以裁判表为准。
 
 ## 4. 下一步/停止条件
 

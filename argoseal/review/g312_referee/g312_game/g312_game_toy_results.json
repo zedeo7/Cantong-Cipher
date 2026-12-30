@@ -1,0 +1,22 @@
+{
+  "python": "3.12.14",
+  "schema": "g312-game-ideal-transcript-toy-v1",
+  "summary": {
+    "C_independent_of_true_key_by_construction_and_enumeration": true,
+    "NX": 8,
+    "all_conditional_C_uniform_for_each_true_key": true,
+    "check": true,
+    "coverage_probability_for_q_keys": {
+      "1": 0.25,
+      "2": 0.5,
+      "3": 0.75,
+      "4": 1.0
+    },
+    "max_distinct_X_candidates_given_C": 4,
+    "mean_distinct_X_candidates_given_C": 3.310546875,
+    "min_distinct_X_candidates_given_C": 1,
+    "nkeys": 4,
+    "number_of_pad_tables": 4096,
+    "scope": "tiny ideal-random-function transcript lemma only; not H512 or HMAC implementation, no qE=2 bound proven computationally"
+  }
+}

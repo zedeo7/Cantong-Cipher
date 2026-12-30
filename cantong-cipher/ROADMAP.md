@@ -52,6 +52,8 @@
 
 **G3.11 H512 + 缩轮 trail（2026-12-30）**：[CANTONG-X-G3.11-EXECUTION.md](design/CANTONG-X-G3.11-EXECUTION.md)。单 512-bit-key HMAC-SHA512 掩码 H512 在明示 PRF 模型中移除 DP2 的已知-X 2^256 两表 MITM（通用约 2^512），成为新的 primary conditional candidate；z3 solver 成功给出 raw C20 r1 min weight 0（概率1高比特线性结构）、r1 单bit=2、r2 任意=2；r2 单bit ≥20、r3 ≥4 仍 OPEN。仅 raw C20 r≤2，未涉及 P_T/20轮；G4仍 NO-GO，suite 6 不冻结/不实现，生产未改。
 
+**G3.12 H512 规范 v1.1 + KAT + G4 游戏（2026-12-30）**：[CANTONG-X-G3.12-EXECUTION.md](design/CANTONG-X-G3.12-EXECUTION.md)。X 归档级共享、零基 ctx、统一大端收口；规范检查 41/41，Python/Go/独立第三实现核心 KAT 一致。G4 仅有随机 P + 组合 jPRF 的条件归约/游戏，真实 HMAC、固定 P_T、完整 Header A6、多目标紧界仍 OPEN；撤回旧多目标 2^504（逐槽 ctx/nonce 不同，成本仍约2^512）。KEM 上限仍 X-Wing ~128-bit；G4 NO-GO，suites6 不冻结/不实现、生产未改。
+
 ## 2A. 高压缩工作流（2026-12-26 后续，独立于 G3）
 
 - **设计**：[CANTONG-7Z-DESIGN.md](design/CANTONG-7Z-DESIGN.md) 已梳理 7z 的 LZMA2 solid、BCJ/BCJ2、Delta、PPMd、BZip2、DEFLATE、zstd 的取舍；建议第一阶段只采用 **LZMA2 solid**（保留 raw/DEFLATE/zstd），BCJ x86/ARM64 只作为后续可选过滤器，PPMd/BZip2/Delta/BCJ2 不进入首版 v4；不采用 7z AES/容器。设计还给出独立 **CANTONG4/version4/suite6** 草案（加密 manifest、逻辑内容流、块级格式），**未冻结、未实现**。

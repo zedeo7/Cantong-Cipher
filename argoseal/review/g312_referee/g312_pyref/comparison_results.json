@@ -1,0 +1,28 @@
+{
+  "our_kat_sha256": "3cf49516278c60ed0d168f84b7004f521cda8487520c12be0212bb4226ac3b1a",
+  "canonical_v1_1_core": {
+    "source": "g312_spec/h512_kat_core_v1_1.json",
+    "schema": "argoseal-g312-h512-kat-core-v1.1",
+    "spec_version": "canonical-v1.1",
+    "inputs_match": {
+      "ss1_hex": true,
+      "ss2_hex": true,
+      "ctx_hex": true,
+      "slot_nonce_hex": true,
+      "X_hex": true
+    },
+    "outputs_match": {
+      "K_raw_hex": true,
+      "K_pad_hex": true,
+      "K_tag_hex": true,
+      "K_ak_hex": true,
+      "Pad_hex": true,
+      "C_hex": true,
+      "T_hex": true,
+      "K_in_hex": true,
+      "K_out_hex": true
+    },
+    "all_inputs_match": true,
+    "all_outputs_match": true
+  }
+}

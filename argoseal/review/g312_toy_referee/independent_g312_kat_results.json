@@ -1,0 +1,200 @@
+{
+  "schema": "g312-h512-referee-independent-v1",
+  "all_checks_pass": true,
+  "checks": {
+    "labels_all_12_exact_and_in_G311": true,
+    "spec_version_v11": true,
+    "spec_kat_inputs_exact": true,
+    "spec_kat_9_outputs_exact": true,
+    "python_inputs_exact": true,
+    "python_9_outputs_exact": true,
+    "python_field_bytes_sha256_exact": true,
+    "python_labels_5_exact": true,
+    "go_committed_inputs_exact": true,
+    "go_committed_9_outputs_exact": true,
+    "go_committed_output_sha_exact": true,
+    "go_committed_core_sha_exact": true,
+    "go_committed_labels_5_exact": true,
+    "go_hardcoded_expected_map_exact": true,
+    "go_hardcoded_core_sha_exact": true,
+    "go_source_5_label_literals_exact": true,
+    "go_source_uint32_bigendian_counter": true,
+    "go_source_hmac_equal_tag": true,
+    "go_source_verify_before_pad_in_Open": true,
+    "go_source_5_tests_present": true,
+    "prefix_fields_contiguous": true,
+    "prefix_size_48": true,
+    "slot_fields_contiguous": true,
+    "slot_size_2520": true,
+    "slot_public_size_2280": true,
+    "prefix_encodings_exact": true,
+    "boundaries_N1_N2_N256_exact": true,
+    "conventions_X_once_shared_zero_based_bigendian": true,
+    "independent_negative_checks_all_true": true
+  },
+  "labels": {
+    "L_H512_HBIND": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_AK": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_AK_AAD": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_PADKEY": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_TAGKEY": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_PAD": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_TAG": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_HTAG": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_AEADKEY": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_CHUNK": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_FOOTER": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    },
+    "L_H512_EOF": {
+      "present": true,
+      "ascii_nul_exact": true,
+      "hex_exact": true,
+      "ascii_len_exact": true,
+      "single_trailing_nul": true,
+      "in_G311_envelope_literal": true
+    }
+  },
+  "independent_outputs_hex": {
+    "K_raw": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "K_pad": "35fa3697fe8e017e825200142ebeae14b448ff2e3d8ffca433fd8f8b29a4f8c4d2c26b96da36f46a5e03b86d845957558da4a76b63920d969b5a8e84f5bce177",
+    "K_tag": "335a4298c0cf5dd0f37628a694c6faf6cf0203f43926d5062c4280f7a68a8138f39064fd83ca8b283174f9aeec28abc42c24f9ed8c023469791e6a1f55b0f9a6",
+    "K_ak": "da13f12c275878d25177a3854dea70ac767495f209f95b27ee1987ffe80499ad",
+    "Pad": "ab1ff165e63cc0b2962fd5b9f8462cb5f00c1d542e97661c419fee33056a2d3caf58b7bd6819a807f0ff203e42f7c351a258e46045c629d1abde700ae7fa6a20475021eb93f1e79a2558e95cc04033c560039ca37d849c6c5a48a3beff6e225ebdcc6c80fa0611e14b90bfb98fe99c60bc73dd20b45632c924b2e652d6d523fd",
+    "C": "ab1ef366e239c6b59e26dfb2f44b22bae01d0f473a82700b5986f428197733238f79959e4c3c8e20d8d60a156edaed7e9269d65371f31fe693e74a31dbc7541f071163a8d7b4a1dd6d11a3178c0d7d8a3052cef029d1ca3b0211f9e5a3337c01ddad0ee39e63778623f9d5d2e384f20fcc02af53c02344be5ccb9c29aaa85d82",
+    "T": "ac4afe0b0383403269a10329bae16d97bff886c9856576b5a89755408bcead4868cf79812aa2e7da87e4811fae4b6c2da7e348a00beb31c7f608d841286b9978",
+    "K_in": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "K_out": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+  },
+  "independent_core_sha256": "c0b9dc9a0fe48d90b1ae66dc415417378d8edd39a43978c6b57bc561f77f52db",
+  "spec_kat_outputs": {
+    "K_raw": true,
+    "K_pad": true,
+    "K_tag": true,
+    "K_ak": true,
+    "Pad": true,
+    "C": true,
+    "T": true,
+    "K_in": true,
+    "K_out": true
+  },
+  "python_outputs": {
+    "K_raw": true,
+    "K_pad": true,
+    "K_tag": true,
+    "K_ak": true,
+    "Pad": true,
+    "C": true,
+    "T": true,
+    "K_in": true,
+    "K_out": true
+  },
+  "go_outputs": {
+    "k_raw": true,
+    "k_pad": true,
+    "k_tag": true,
+    "k_ak": true,
+    "pad": true,
+    "c": true,
+    "t": true,
+    "k_in": true,
+    "k_out": true
+  },
+  "negative_checks": {
+    "correct_tag": true,
+    "wrong_tag_label": true,
+    "wrong_nonce": true,
+    "modified_C": true,
+    "K_pad_as_tag_key": true,
+    "modified_T": true,
+    "wrong_counter_encoding": true,
+    "independent_hex_in_spec_prose": true,
+    "pad_counter0_first": true,
+    "pad_counter1_second": true
+  },
+  "go_tests_static": [
+    "TestFixedKATAndCommittedVector",
+    "TestMatchesCanonicalV11SharedKAT",
+    "TestOpenRejectsModifiedCAndTagBeforeRecovery",
+    "TestContextAndNonceSeparation",
+    "TestInvalidLengths"
+  ],
+  "go_execution_status": "NOT_EXECUTED: no go executable found on PATH, common install paths, or workspace toolchain directories",
+  "spec_sha256_in_audit": "e9aeed0317630da4b0eb861f6d0bd5540a1a2d98d80474c45dc39eac337c29d8",
+  "kat_sha256_in_audit": "1fde2be64edb32d5c1ccb65cdc9b698180b8963cfd7fb61e70be1128cf9de479"
+}

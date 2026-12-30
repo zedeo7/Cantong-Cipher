@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "checks": {
+    "original_tag_accepts": true,
+    "wrong_tag_label_rejected": true,
+    "wrong_nonce_rejected": true,
+    "modified_c_rejected": true,
+    "wrong_tag_key_rejected": true,
+    "recovery_accepts_original": true,
+    "recovery_rejects_changed_c_before_xor": true
+  },
+  "negative_cases": {
+    "wrong_tag_label_tag_hex": "f8fd52e89f2a8a2a25bfcdf50cd50782429d5f5c81c88408198c0ba13fb6fbe4d42119958c034823c12d0f4c84b7a7d56bd29ed8b26b37630e4cfdffd68d1f4b",
+    "wrong_nonce_hex": "414142434445464748494a4b4c4d4e4f5051525354555657",
+    "wrong_nonce_tag_hex": "d07901b25f60ee64808cf3cc6995ce55e35597aefc93d0b5275c59bfa94fb42fa4292580d54a10417700a64779b3fc1e17fb769a5f3faa89bf93171de9793245",
+    "modified_c_hex": "aa1ef366e239c6b59e26dfb2f44b22bae01d0f473a82700b5986f428197733238f79959e4c3c8e20d8d60a156edaed7e9269d65371f31fe693e74a31dbc7541f071163a8d7b4a1dd6d11a3178c0d7d8a3052cef029d1ca3b0211f9e5a3337c01ddad0ee39e63778623f9d5d2e384f20fcc02af53c02344be5ccb9c29aaa85d82"
+  }
+}
