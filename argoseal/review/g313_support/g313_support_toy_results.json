@@ -1,0 +1,164 @@
+{
+  "purpose": "G3.13 T3 finite toy: EM support-only counterexamples and H512 candidate-image structure. Not a proof about real H512/HMAC.",
+  "no_P_oracle_arbitrary_D_exact": {
+    "D_two_related_keys": {
+      "n": 3,
+      "N": 8,
+      "q_E": 2,
+      "q_P": 0,
+      "keys": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "num_permutations": 40320,
+      "num_keys": 2,
+      "total_ordered_output_pairs": 80640,
+      "possible_ordered_distinct_output_pairs": 56,
+      "expected_count_each": 1440,
+      "observed_min_count": 1440,
+      "observed_max_count": 1440,
+      "exact_uniform_on_ordered_distinct_pairs": true,
+      "note": "For every fixed (a,b), P -> P(. xor a) xor b is a bijection on Perm; a mixture over D is therefore uniform."
+    },
+    "D_three_keys": {
+      "n": 3,
+      "N": 8,
+      "q_E": 2,
+      "q_P": 0,
+      "keys": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "num_permutations": 40320,
+      "num_keys": 3,
+      "total_ordered_output_pairs": 120960,
+      "possible_ordered_distinct_output_pairs": 56,
+      "expected_count_each": 2160,
+      "observed_min_count": 2160,
+      "observed_max_count": 2160,
+      "exact_uniform_on_ordered_distinct_pairs": true,
+      "note": "For every fixed (a,b), P -> P(. xor a) xor b is a bijection on Perm; a mixture over D is therefore uniform."
+    }
+  },
+  "counterexample_shared_a": {
+    "n": 6,
+    "N": 64,
+    "M": 4,
+    "D": "uniform on {(0,b): b=0..M-1}",
+    "q_E": 1,
+    "q_P": 1,
+    "trials": 30000,
+    "real_accept": 1.0,
+    "ideal_accept_empirical": 0.06416666666666666,
+    "ideal_accept_exact": 0.0625,
+    "advantage_empirical": 0.9358333333333333,
+    "advantage_exact": 0.9375,
+    "proposed_q2_over_N_plus_qT_over_N_plus_T_over_M": 0.28125,
+    "independent_uniform_baseline_2qT_over_N": 0.03125,
+    "bound_fails": true,
+    "note": "All M candidates share a=0; one P query at 0 plus E(0) gives b directly and tests membership in B."
+  },
+  "counterexample_related_a_equals_b": {
+    "n": 6,
+    "N": 64,
+    "M": 8,
+    "A": "0..M-1",
+    "D": "uniform on {(a,a): a in A}",
+    "q_E": 2,
+    "q_P": 4,
+    "Delta": 1,
+    "P_query_inputs": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "trials": 30000,
+    "real_accept_empirical": 1.0,
+    "real_accept_exact": 1.0,
+    "ideal_accept_empirical": 0.11646666666666666,
+    "ideal_accept_union_bound_2T_over_N": 0.125,
+    "advantage_empirical": 0.8835333333333333,
+    "advantage_lower_bound": 0.875,
+    "proposed_q2_over_N_plus_qT_over_N_plus_T_over_M": 0.6875,
+    "independent_uniform_baseline_2qT_over_N": 0.25,
+    "bound_fails": true,
+    "note": "Both marginals are uniform on A, but a,b are perfectly correlated; q=2 lets one P query test both a=z and a=z xor 1."
+  },
+  "codex_image_vs_subset": {
+    "domain_size_K": 4,
+    "codomain_size_U": 8,
+    "fixed_image_size_M": 2,
+    "functions_enumerated_total": 4096,
+    "functions_with_image_size_M": 392,
+    "num_images_S": 28,
+    "functions_per_image_set_all_equal": true,
+    "functions_per_image_set": [
+      14
+    ],
+    "conditional_output_uniform_on_S_after_summing_over_all_F": true,
+    "fixed_F_example": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "fixed_F_output_histogram": [
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fixed_F_total_variation_from_uniform_on_image": 0.25,
+    "note": "Equivalence holds if only the image S (not the full function table/preimages) is exposed; it is not a support-only EM theorem."
+  },
+  "h512_candidate_image": {
+    "n": 6,
+    "N": 64,
+    "trials": 500,
+    "mean": {
+      "Kpad_image": 40.736,
+      "X_image": 40.54,
+      "Kin_projection": 30.23,
+      "Kout_projection": 30.256,
+      "product_of_projection_sizes": 916.654,
+      "preimage_weighted_vs_uniform_TV": 0.21004041448437846,
+      "max_preimage": 3.976,
+      "direct_random_function_X_image": 63.492
+    },
+    "fractions_over_N": {
+      "Kpad_image": 0.6365,
+      "X_image": 0.6334375,
+      "Kin_projection": 0.47234375,
+      "Kout_projection": 0.47275,
+      "direct_random_function_X_image": 0.9920625
+    },
+    "note": "Candidate images, not the sampling law of X. True X is uniform on N^2. If the full public function F0/G is known, weights are preimage counts; only if just the image is exposed is the output uniform on the image."
+  },
+  "notes": [
+    "Support-only means D is known and |supp(D)|<=M; weights/geometry may matter.",
+    "The proposed bound q^2/N+qT/N+T/M is false already for q=1,T=1.",
+    "Independent-uniform baseline (Codex follow-up, external input): Adv<=min{1,2qT/N} for random P with both keys uniform on all N values. It needs both keys uniform over the full space, not just support-limited.",
+    "H512 uses independent uniform 1024-bit X (so K_in,K_out independent uniform) and, after the jPRF hybrid, C/T independent of X. Support image counts do not replace that condition."
+  ]
+}

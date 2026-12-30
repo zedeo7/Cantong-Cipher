@@ -1,0 +1,9 @@
+command: python review/g313_fixedpt/fixed_pt_counterexamples.py
+n_bits=8 N=256 Delta=1 key_samples=20000 random_perm_samples=20
+all_permutations_valid=True
+P=identity/linear/translation/planted qP=0 empirical accept rates: identity_P=1.000000, linear_bit_rotate_P=1.000000, translation_P=1.000000, planted_differential_nonlinear_P=1.000000
+exact advantage of simple fixed-P counterexamples: 0.996078431
+random-P control qP=0 accept rate: 0.015850
+random-P full-codebook mean TV: 0.608039216 (min 0.584313725, max 0.635294118)
+universal full-codebook TV lower bound at qP=N: 0.498039216
+results: C:\Users\Administrator\Documents\deepseek-harness\default-workspace\请假侠\argoseal\review\g313_referee\g313_fixedpt\fixed_pt_counterexamples_results.json

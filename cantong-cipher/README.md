@@ -34,6 +34,7 @@
 - [Cantong-X G3.10 EM DP2 候选](design/CANTONG-X-G3.10-DP2.md) · [G3.10 独立复核](../argoseal/review/G3.10_REFEREE.md)
 - [Cantong-X G3.11 H512 与缩轮 trail](design/CANTONG-X-G3.11-EXECUTION.md) · [G3.11 独立复核](../argoseal/review/G3.11_REFEREE.md)
 - [Cantong-X G3.12 H512 规范 v1.1、KAT 与 G4 游戏](design/CANTONG-X-G3.12-EXECUTION.md) · [G3.12 独立复核](../argoseal/review/G3.12_REFEREE.md)
+- [Cantong-X G3.13 G4 证明冲刺与数学障碍](design/CANTONG-X-G3.13-EXECUTION.md) · [G3.13 独立复核](../argoseal/review/G3.13_REFEREE.md)
 - G3.6：[汇总](../argoseal/review/G3.6_REPORT.md) · G3.5：[EM](../argoseal/review/G3.5_EM_REPORT.md) · G3.4：[张量分析](../argoseal/review/G3.4_REPORT.md) · G3.3：[分析](../argoseal/review/G3.3_REPORT.md)
 - G3.7：[s=4 覆盖](../argoseal/review/G3.7_P1_S4.md) · [强割](../argoseal/review/G3.7_P3_STRONG.md)
 
@@ -76,6 +77,7 @@ The project overview is on the repository home page in the [Chinese](../README.m
 - [Cantong-X G3.10 EM DP2 candidate](design/CANTONG-X-G3.10-DP2.md) · [G3.10 independent review](../argoseal/review/G3.10_REFEREE.md)
 - [Cantong-X G3.11 H512 and reduced-round trails](design/CANTONG-X-G3.11-EXECUTION.md) · [G3.11 independent review](../argoseal/review/G3.11_REFEREE.md)
 - [Cantong-X G3.12 H512 spec v1.1, KAT and G4 game](design/CANTONG-X-G3.12-EXECUTION.md) · [G3.12 independent review](../argoseal/review/G3.12_REFEREE.md)
+- [Cantong-X G3.13 G4 proof sprint and mathematical obstructions](design/CANTONG-X-G3.13-EXECUTION.md) · [G3.13 independent review](../argoseal/review/G3.13_REFEREE.md)
 - G3.6: [summary](../argoseal/review/G3.6_REPORT.md) · G3.5: [EM](../argoseal/review/G3.5_EM_REPORT.md) · G3.4: [tensor analysis](../argoseal/review/G3.4_REPORT.md) · G3.3: [analysis](../argoseal/review/G3.3_REPORT.md)
 - G3.7: [s=4 coverage](../argoseal/review/G3.7_P1_S4.md) · [strong cuts](../argoseal/review/G3.7_P3_STRONG.md)
 

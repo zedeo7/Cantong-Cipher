@@ -1,0 +1,205 @@
+{
+  "python": "3.9.1",
+  "schema": "g313-image-equivalence-v1",
+  "summary": {
+    "codomain_size_U": 4,
+    "conditional_only_on_image_FK_uniform_on_image": true,
+    "domain_size_K": 3,
+    "full_table_example": {
+      "F_table": [
+        0,
+        0,
+        1
+      ],
+      "P_FK_discrete": {
+        "0": 0.6666666666666666,
+        "1": 0.3333333333333333
+      },
+      "image": [
+        0,
+        1
+      ],
+      "not_uniform_on_image_conditioned_on_full_table": true
+    },
+    "image_rows": [
+      {
+        "empirical_FK_distribution": {
+          "0": 1.0
+        },
+        "image": [
+          0
+        ],
+        "image_size": 1,
+        "number_of_functions": 1
+      },
+      {
+        "empirical_FK_distribution": {
+          "1": 1.0
+        },
+        "image": [
+          1
+        ],
+        "image_size": 1,
+        "number_of_functions": 1
+      },
+      {
+        "empirical_FK_distribution": {
+          "2": 1.0
+        },
+        "image": [
+          2
+        ],
+        "image_size": 1,
+        "number_of_functions": 1
+      },
+      {
+        "empirical_FK_distribution": {
+          "3": 1.0
+        },
+        "image": [
+          3
+        ],
+        "image_size": 1,
+        "number_of_functions": 1
+      },
+      {
+        "empirical_FK_distribution": {
+          "0": 0.5,
+          "1": 0.5
+        },
+        "image": [
+          0,
+          1
+        ],
+        "image_size": 2,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "0": 0.5,
+          "2": 0.5
+        },
+        "image": [
+          0,
+          2
+        ],
+        "image_size": 2,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "0": 0.5,
+          "3": 0.5
+        },
+        "image": [
+          0,
+          3
+        ],
+        "image_size": 2,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "1": 0.5,
+          "2": 0.5
+        },
+        "image": [
+          1,
+          2
+        ],
+        "image_size": 2,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "1": 0.5,
+          "3": 0.5
+        },
+        "image": [
+          1,
+          3
+        ],
+        "image_size": 2,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "2": 0.5,
+          "3": 0.5
+        },
+        "image": [
+          2,
+          3
+        ],
+        "image_size": 2,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "0": 0.3333333333333333,
+          "1": 0.3333333333333333,
+          "2": 0.3333333333333333
+        },
+        "image": [
+          0,
+          1,
+          2
+        ],
+        "image_size": 3,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "0": 0.3333333333333333,
+          "1": 0.3333333333333333,
+          "3": 0.3333333333333333
+        },
+        "image": [
+          0,
+          1,
+          3
+        ],
+        "image_size": 3,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "0": 0.3333333333333333,
+          "2": 0.3333333333333333,
+          "3": 0.3333333333333333
+        },
+        "image": [
+          0,
+          2,
+          3
+        ],
+        "image_size": 3,
+        "number_of_functions": 6
+      },
+      {
+        "empirical_FK_distribution": {
+          "1": 0.3333333333333333,
+          "2": 0.3333333333333333,
+          "3": 0.3333333333333333
+        },
+        "image": [
+          1,
+          2,
+          3
+        ],
+        "image_size": 3,
+        "number_of_functions": 6
+      }
+    ],
+    "number_of_random_functions": 64,
+    "scope": "finite ideal random-function/image lemma only; no H512/HMAC/EM support-bound or qE=2 proof",
+    "unconditional_F_of_uniform_K_uniform_on_U": true,
+    "unconditional_distribution": {
+      "0": 0.25,
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.25
+    },
+    "uniform_M_subset_pair_uniform_on_fixed_S": true
+  }
+}

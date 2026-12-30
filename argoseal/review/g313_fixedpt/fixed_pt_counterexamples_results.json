@@ -1,0 +1,262 @@
+{
+  "schema": "argoseal-g313-fixedpt-counterexamples-v1",
+  "generated_local": "2026-12-30T13:34:28+0800",
+  "toy_parameters": {
+    "n_bits": 8,
+    "N": 256,
+    "Delta": 1,
+    "seed": 20041009751478356,
+    "n_key_samples": 20000,
+    "n_random_permutations": 20
+  },
+  "fixed_P_qP0_simple_counterexamples": [
+    {
+      "name": "identity_P",
+      "q_E": 2,
+      "q_P": 0,
+      "key_distribution": "K1,K2 independent uniform in {0..255} (full toy key space)",
+      "delta": 1,
+      "accept_event": "E(0) xor E(1) == target",
+      "target_hex": "01",
+      "samples": 20000,
+      "accept_count": 20000,
+      "accept_rate_empirical": 1.0,
+      "ideal_random_permutation_accept_probability": 0.00392156862745098,
+      "advantage_empirical": 0.996078431372549,
+      "exact_real_accept_probability_if_known": 1.0,
+      "exact_advantage": 0.996078431372549
+    },
+    {
+      "name": "linear_bit_rotate_P",
+      "q_E": 2,
+      "q_P": 0,
+      "key_distribution": "K1,K2 independent uniform in {0..255} (full toy key space)",
+      "delta": 1,
+      "accept_event": "E(0) xor E(1) == target",
+      "target_hex": "02",
+      "samples": 20000,
+      "accept_count": 20000,
+      "accept_rate_empirical": 1.0,
+      "ideal_random_permutation_accept_probability": 0.00392156862745098,
+      "advantage_empirical": 0.996078431372549,
+      "exact_real_accept_probability_if_known": 1.0,
+      "exact_advantage": 0.996078431372549
+    },
+    {
+      "name": "translation_P",
+      "q_E": 2,
+      "q_P": 0,
+      "key_distribution": "K1,K2 independent uniform in {0..255} (full toy key space)",
+      "delta": 1,
+      "accept_event": "E(0) xor E(1) == target",
+      "target_hex": "01",
+      "samples": 20000,
+      "accept_count": 20000,
+      "accept_rate_empirical": 1.0,
+      "ideal_random_permutation_accept_probability": 0.00392156862745098,
+      "advantage_empirical": 0.996078431372549,
+      "exact_real_accept_probability_if_known": 1.0,
+      "exact_advantage": 0.996078431372549
+    },
+    {
+      "name": "planted_differential_nonlinear_P",
+      "q_E": 2,
+      "q_P": 0,
+      "key_distribution": "K1,K2 independent uniform in {0..255} (full toy key space)",
+      "delta": 1,
+      "accept_event": "E(0) xor E(1) == target",
+      "target_hex": "80",
+      "samples": 20000,
+      "accept_count": 20000,
+      "accept_rate_empirical": 1.0,
+      "ideal_random_permutation_accept_probability": 0.00392156862745098,
+      "advantage_empirical": 0.996078431372549,
+      "exact_real_accept_probability_if_known": 1.0,
+      "exact_advantage": 0.996078431372549
+    }
+  ],
+  "fixed_P_qP0_random_control": {
+    "name": "one_seeded_random_permutation_control",
+    "q_E": 2,
+    "q_P": 0,
+    "target_hex": "ce",
+    "target_rule": "target = P(1) xor P(0)",
+    "samples": 20000,
+    "accept_rate_empirical": 0.01585,
+    "exact_real_accept_probability": 0.015625,
+    "ideal_random_permutation_accept_probability": 0.00392156862745098,
+    "advantage_exact_for_this_event": 0.01170343137254902,
+    "note": "This is one fixed random P and one event, not an average theorem; it illustrates only the qP=0 target-level behavior."
+  },
+  "full_codebook_qE2_lower_bound": {
+    "q_E": 2,
+    "q_P_full_codebook_evaluations": 256,
+    "fixed_delta": 1,
+    "per_random_permutation": [
+      {
+        "seed": 1000,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 96,
+        "ddt_max_count": 8,
+        "tv_real_difference_vs_uniform_nonzero": 0.6235294117647059
+      },
+      {
+        "seed": 1001,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 103,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.596078431372549
+      },
+      {
+        "seed": 1002,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 104,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.592156862745098
+      },
+      {
+        "seed": 1003,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 106,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.5843137254901961
+      },
+      {
+        "seed": 1004,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 101,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.6039215686274509
+      },
+      {
+        "seed": 1005,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 97,
+        "ddt_max_count": 8,
+        "tv_real_difference_vs_uniform_nonzero": 0.6196078431372549
+      },
+      {
+        "seed": 1006,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 103,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.596078431372549
+      },
+      {
+        "seed": 1007,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 103,
+        "ddt_max_count": 8,
+        "tv_real_difference_vs_uniform_nonzero": 0.596078431372549
+      },
+      {
+        "seed": 1008,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 102,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.6
+      },
+      {
+        "seed": 1009,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 101,
+        "ddt_max_count": 8,
+        "tv_real_difference_vs_uniform_nonzero": 0.6039215686274509
+      },
+      {
+        "seed": 1010,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 98,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.615686274509804
+      },
+      {
+        "seed": 1011,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 95,
+        "ddt_max_count": 8,
+        "tv_real_difference_vs_uniform_nonzero": 0.6274509803921569
+      },
+      {
+        "seed": 1012,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 101,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.6039215686274509
+      },
+      {
+        "seed": 1013,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 99,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.611764705882353
+      },
+      {
+        "seed": 1014,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 93,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.6352941176470588
+      },
+      {
+        "seed": 1015,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 94,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.6313725490196078
+      },
+      {
+        "seed": 1016,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 103,
+        "ddt_max_count": 6,
+        "tv_real_difference_vs_uniform_nonzero": 0.596078431372549
+      },
+      {
+        "seed": 1017,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 104,
+        "ddt_max_count": 8,
+        "tv_real_difference_vs_uniform_nonzero": 0.592156862745098
+      },
+      {
+        "seed": 1018,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 96,
+        "ddt_max_count": 10,
+        "tv_real_difference_vs_uniform_nonzero": 0.6235294117647059
+      },
+      {
+        "seed": 1019,
+        "fixed_delta": 1,
+        "ddt_nonzero_support": 100,
+        "ddt_max_count": 8,
+        "tv_real_difference_vs_uniform_nonzero": 0.6078431372549019
+      }
+    ],
+    "random_P_mean_tv": 0.6080392156862745,
+    "random_P_min_tv": 0.5843137254901961,
+    "random_P_max_tv": 0.6352941176470588,
+    "identity_ddt_nonzero_support": 1,
+    "identity_exact_tv": 0.996078431372549,
+    "universal_lower_bound_tv_for_every_permutation": 0.4980392156862745,
+    "universal_lower_bound_formula": "(N-2)/(2*(N-1))",
+    "note": "This is the full-codebook (q_P=N) q_E=2 distinguisher. It is a different model from q_P=0 and applies to every fixed P; hence there is no nontrivial 2-query bound at q_P~N even for an ideal random permutation."
+  },
+  "support_limited_two_query_lemma": {
+    "setting": "arbitrary fixed P, support(K_in) subset S, |S|=M; two E queries",
+    "distinguisher": "D=E(0) xor E(Delta); accept iff D in {P(z) xor P(z xor Delta): z in S}",
+    "real_accept": 1.0,
+    "ideal_accept_upper_bound": "M/(N-1)",
+    "advantage_lower_bound": "1 - M/(N-1)",
+    "note": "P-independent support lemma (G3.8 lineage). With full support M=N, the right side is trivial; H512's 2^512 enumeration reaches the full-codebook threshold, not a proof below it."
+  },
+  "all_permutations_valid": true,
+  "notes": [
+    "n=8 is a toy; the simple attacks depend only on the displayed P structure and lift to n=512.",
+    "The P=identity/linear/translation/planted examples have q_E=2 advantage exactly 1-1/(N-1) with full uniform independent keys.",
+    "The random-P control is one sampled permutation/event, not a theorem about random P.",
+    "The full-codebook lower bound is proved for every fixed P; it explains the q_P~N barrier and is not a P_T-specific structural failure.",
+    "No production code, T64-2, HMAC/H512, or security claim is implemented here."
+  ]
+}

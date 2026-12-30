@@ -1,0 +1,33 @@
+{
+ "counterexample_H2_equals_Trunc_H1": {
+  "relation_holds": "2000/2000",
+  "note": "H1=F and H2=Trunc(F) each satisfy the PRF definition if F is a PRF; the pair is not jointly PRF because H2(x)=Trunc(H1(x)). Random tables illustrate the relation; not actual HMAC."
+ },
+ "same_random_function_two_distinct_inputs": {
+  "num_functions": 256,
+  "distinct_output_pairs": 256,
+  "each_pair_probability": 0.00390625,
+  "jointly_uniform": true,
+  "note": "Same random function on distinct inputs gives exactly uniform independent pair; Kp=Kt alone does not make outputs dependent if the outer function is ideal and inputs are fresh/different. Same input/label would force equality."
+ },
+ "ifm_consistency_vs_true_key": {
+  "N_keys": 8,
+  "leak_bits": 2,
+  "trials": 20000,
+  "avg_consistent_keys": 2.75275,
+  "expected_consistent_given_true": 2.75,
+  "prob_random_key_is_true": 0.12525,
+  "expected_1_over_N": 0.125,
+  "prob_random_key_is_consistent": 0.3491,
+  "expected_1_over_2^leak_bits_plus_1_over_N": 0.34375,
+  "prob_true_key_found_after_q_random_key_queries": [
+   0.0,
+   0.125,
+   0.25,
+   0.375,
+   0.50005
+  ],
+  "prob_a_random_consistent_candidate_is_true": 0.44715,
+  "note": "q/N (not q/2^leak_bits) is the true-key hit probability when q key attempts are counted. A uniformly random consistent candidate is true with probability ~2^-leak_bits for large N (conditional; finite-size toy N=8,m=2 differs because #consistent is not tight), but finding such a candidate itself requires searching; it is not a free attack."
+ }
+}

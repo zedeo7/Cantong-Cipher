@@ -1,0 +1,124 @@
+{
+  "C1": {
+    "N": 64,
+    "M": 4,
+    "q": 1,
+    "T": 1,
+    "real_accept_exact": 1.0,
+    "real_accept_sim": 1.0,
+    "ideal_accept_exact": 0.0625,
+    "ideal_accept_sim": 0.06266666666666666,
+    "advantage_exact": 0.9375,
+    "advantage_sim": 0.9373333333333334,
+    "proposed_bound_q2_over_N_plus_qT_over_N_plus_T_over_M": 0.28125,
+    "bound_below_advantage": true,
+    "independent_uniform_baseline_2qT_over_N": 0.03125,
+    "asymptotic_M_sqrtN_rhs_tends_0": true
+  },
+  "C2": {
+    "N": 64,
+    "M": 8,
+    "q": 2,
+    "T": 4,
+    "real_accept_exact": 1.0,
+    "ideal_accept_upper_bound_M_over_N": 0.125,
+    "ideal_accept_sim": 0.11753333333333334,
+    "advantage_lower_bound_exact": 0.875,
+    "advantage_sim": 0.8824666666666666,
+    "proposed_bound": 0.6875,
+    "bound_below_lower": true,
+    "independent_uniform_baseline_2qT_over_N": 0.25
+  },
+  "image_K3_U4": {
+    "K": 3,
+    "U": 4,
+    "total_functions": 64,
+    "unconditional_counts": {
+      "0": 16,
+      "1": 16,
+      "2": 16,
+      "3": 16
+    },
+    "unconditional_uniform": true,
+    "fixed_full_F_001_hist": {
+      "0": 2,
+      "1": 1
+    },
+    "num_images_conditioned_M": 14,
+    "image_sizes": [
+      1,
+      2,
+      3
+    ],
+    "per_image_function_count_values": [
+      1,
+      6
+    ],
+    "summed_output_uniform_within_each_image": true
+  },
+  "image_K4_U8_M2": {
+    "K": 4,
+    "U": 8,
+    "total_functions": 4096,
+    "unconditional_counts": {
+      "0": 49,
+      "1": 49,
+      "2": 49,
+      "3": 49,
+      "4": 49,
+      "5": 49,
+      "6": 49,
+      "7": 49
+    },
+    "unconditional_uniform": true,
+    "fixed_full_F_001_hist": {
+      "0": 2,
+      "1": 1
+    },
+    "num_images_conditioned_M": 28,
+    "image_sizes": [
+      2
+    ],
+    "per_image_function_count_values": [
+      14
+    ],
+    "summed_output_uniform_within_each_image": true
+  },
+  "fixedP": {
+    "n": 8,
+    "N": 256,
+    "identity_qE2_real_accept": 1.0,
+    "identity_qE2_ideal_accept": 0.00392156862745098,
+    "identity_qE2_advantage": 0.996078431372549,
+    "planted_is_permutation": true,
+    "planted_Px_xor1_eq_Px_xor128_all_x": true,
+    "linear_rotation_is_permutation": true,
+    "linear_rotation_difference_is_key_independent": true,
+    "all_fixedP_fullDDT_TV_lower_bound": 0.4980392156862745,
+    "randomP_identity_accept_overhead": 0.00392156862745098
+  },
+  "HMAC": {
+    "K_tables": 8,
+    "U_outputs": 16,
+    "trunc_bits": 4,
+    "H2_equals_Trunc_H1_all": true,
+    "abstract_counterexample_size_note": "Use 512-bit PRF F and H1=F(K,0||x) 512b, H2=Trunc256(H1) 256b; the report's literal 1024->512 example must be truncated to 512 for the O512/H512 output size.",
+    "random_maps_2_inputs_to_4bit": {
+      "count": 16,
+      "ordered_output_pairs": 16,
+      "each_pair_frequency": [
+        1
+      ],
+      "jointly_uniform": true
+    }
+  },
+  "T5_sanity": {
+    "n": 6,
+    "N": 64,
+    "reps": 300,
+    "full_uniform_D2_advantage_mean": 0.6002116402116402,
+    "left_sqrt_D2_advantage_mean": 0.8857671957671958,
+    "note": "Independent random P/support Monte Carlo; compare report n=6 full ~.599 and left_sqrt ~.888, not expecting identical seed sample."
+  },
+  "all_pass": true
+}
