@@ -1,0 +1,61 @@
+{
+ "toy": true,
+ "note": "TOY only. Real HMAC-SHA256/SHA512 (stdlib) with k-bit ss toy spaces, X=2n bits, tag truncated to n bits. Unknown-X candidate counts and single-ss leak counts are scaling checks, not claims about X-Wing/DP2/H512 at n=512. H512 K_pad/K_tag are truncated to n-bit toy outputs, modeling the T1 K_raw-pair -> 512-bit K_pad image (occupancy ~0.632*2^n); direct K_pad-string enumeration would give X~2^n and K_in/K_out~0.632*2^n.",
+ "results": [
+  {
+   "n_bits": 8,
+   "k_bits_per_ss": 4,
+   "ss_pair_space": 256,
+   "trials": 40,
+   "avg": {
+    "toy_unknownX_candidates_H512": 151.0,
+    "toy_unknownX_candidates_DP2": 256.0,
+    "toy_tag_valid_H512": 3.25,
+    "toy_tag_valid_DP2": 1.925,
+    "toy_knownX_matches_H512_generic": 2.15,
+    "toy_knownX_matches_DP2_mitm_pairs": 1.0,
+    "toy_single_ss_leak_matches_H512": 1.15,
+    "toy_single_ss_leak_matches_DP2": 1.0,
+    "toy_H512_Kin_support_size": 110.0,
+    "toy_DP2_Kin_support_size": 164.0,
+    "toy_H512_diffimage_advantage_delta1": 0.7217647058823533,
+    "toy_DP2_diffimage_advantage_delta1": 0.6445098039215689
+   },
+   "cost_notes": {
+    "H512_knownX_generic_key_trials_per_sample": 256,
+    "DP2_knownX_MITM_table_entries_per_side": 16,
+    "H512_unknownX_scan_pairs": 256,
+    "DP2_unknownX_scan_pairs": 256,
+    "single_ss_leak_trials": 16
+   }
+  },
+  {
+   "n_bits": 12,
+   "k_bits_per_ss": 6,
+   "ss_pair_space": 4096,
+   "trials": 6,
+   "avg": {
+    "toy_unknownX_candidates_H512": 2556.0,
+    "toy_unknownX_candidates_DP2": 4096.0,
+    "toy_tag_valid_H512": 2.6666666666666665,
+    "toy_tag_valid_DP2": 1.8333333333333333,
+    "toy_knownX_matches_H512_generic": 1.8333333333333333,
+    "toy_knownX_matches_DP2_mitm_pairs": 1.0,
+    "toy_single_ss_leak_matches_H512": 1.0,
+    "toy_single_ss_leak_matches_DP2": 1.0,
+    "toy_H512_Kin_support_size": 1883.0,
+    "toy_DP2_Kin_support_size": 2630.0,
+    "toy_H512_diffimage_advantage_delta1": 0.7022385022385023,
+    "toy_DP2_diffimage_advantage_delta1": 0.6470492470492469
+   },
+   "cost_notes": {
+    "H512_knownX_generic_key_trials_per_sample": 4096,
+    "DP2_knownX_MITM_table_entries_per_side": 64,
+    "H512_unknownX_scan_pairs": 4096,
+    "DP2_unknownX_scan_pairs": 4096,
+    "single_ss_leak_trials": 64
+   }
+  }
+ ],
+ "elapsed_s": 0.66
+}

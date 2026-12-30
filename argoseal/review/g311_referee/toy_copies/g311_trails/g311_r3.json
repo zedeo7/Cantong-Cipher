@@ -1,0 +1,40 @@
+{
+ "schema": "g311-z3-c20-trails-v1",
+ "rounds": 3,
+ "single_bit": false,
+ "weight_model": "sum_{additions} #{j<=30: not(a_j=b_j=g_j)}; validity local rule V1/V2",
+ "nvars_named": 5072,
+ "n_additions": 48,
+ "n_weight_indicators": 1488,
+ "build_seconds": 0.48,
+ "checks": [
+  {
+   "W": 0,
+   "result": "unsat",
+   "seconds": 0.0
+  },
+  {
+   "W": 1,
+   "result": "unsat",
+   "seconds": 1.01
+  },
+  {
+   "W": 2,
+   "result": "unsat",
+   "seconds": 8.81
+  },
+  {
+   "W": 3,
+   "result": "unsat",
+   "seconds": 27.83
+  },
+  {
+   "W": 4,
+   "result": "unknown",
+   "seconds": 90.01
+  }
+ ],
+ "interpretation": [],
+ "wall_seconds": 128.31,
+ "z3_version": "5.5.0"
+}

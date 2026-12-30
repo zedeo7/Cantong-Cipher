@@ -1,0 +1,115 @@
+{
+ "schema": "g311-z3-c20-trails-v1",
+ "rounds": 2,
+ "single_bit": true,
+ "single_bit_out": false,
+ "status": "INCOMPLETE / PARTIAL - run stopped at lead deadline; JSON-at-end not written, this is parsed from z3_r2_singlebit.log",
+ "checks": [
+  {
+   "W": 0,
+   "result": "unsat",
+   "seconds": 0.0
+  },
+  {
+   "W": 1,
+   "result": "unsat",
+   "seconds": 0.4
+  },
+  {
+   "W": 2,
+   "result": "unsat",
+   "seconds": 1.6
+  },
+  {
+   "W": 3,
+   "result": "unsat",
+   "seconds": 3.5
+  },
+  {
+   "W": 4,
+   "result": "unsat",
+   "seconds": 4.7
+  },
+  {
+   "W": 5,
+   "result": "unsat",
+   "seconds": 9.7
+  },
+  {
+   "W": 6,
+   "result": "unsat",
+   "seconds": 5.2
+  },
+  {
+   "W": 7,
+   "result": "unsat",
+   "seconds": 10.1
+  },
+  {
+   "W": 8,
+   "result": "unsat",
+   "seconds": 11.4
+  },
+  {
+   "W": 9,
+   "result": "unsat",
+   "seconds": 12.1
+  },
+  {
+   "W": 10,
+   "result": "unsat",
+   "seconds": 10.7
+  },
+  {
+   "W": 11,
+   "result": "unsat",
+   "seconds": 9.8
+  },
+  {
+   "W": 12,
+   "result": "unsat",
+   "seconds": 17.9
+  },
+  {
+   "W": 13,
+   "result": "unsat",
+   "seconds": 18.8
+  },
+  {
+   "W": 14,
+   "result": "unsat",
+   "seconds": 22.3
+  },
+  {
+   "W": 15,
+   "result": "unsat",
+   "seconds": 15.8
+  },
+  {
+   "W": 16,
+   "result": "unsat",
+   "seconds": 25.5
+  },
+  {
+   "W": 17,
+   "result": "unsat",
+   "seconds": 27.0
+  },
+  {
+   "W": 18,
+   "result": "unsat",
+   "seconds": 37.1
+  },
+  {
+   "W": 19,
+   "result": "unsat",
+   "seconds": 43.6
+  }
+ ],
+ "min_weight_found": null,
+ "note": "W=0..19 UNSAT; open above (no SAT found, no whole-range proof); >=20",
+ "interpretation": [
+  "UNSAT rows are solver results for the stated trail model; no SAT witness for r=2 single-bit input was reached.",
+  "OPEN: not a bound for 20 rounds."
+ ]
+}

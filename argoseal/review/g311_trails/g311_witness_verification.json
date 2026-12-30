@@ -1,0 +1,45 @@
+{
+ "schema": "g311-witness-verification-v1",
+ "rows": [
+  {
+   "tag": "r1",
+   "rounds": 1,
+   "single_bit": false,
+   "W": 0,
+   "N": 65536,
+   "hits": 65536,
+   "p_hat": 1.0,
+   "trail_prob_2_minus_W": 1.0,
+   "ratio_p_over_trail": 1.0,
+   "all_additions_valid": true,
+   "weight_sum": 0
+  },
+  {
+   "tag": "r1_singlebit",
+   "rounds": 1,
+   "single_bit": true,
+   "W": 2,
+   "N": 4194304,
+   "hits": 1048076,
+   "p_hat": 0.24988079071044922,
+   "trail_prob_2_minus_W": 0.25,
+   "ratio_p_over_trail": 0.9995231628417969,
+   "all_additions_valid": true,
+   "weight_sum": 2
+  },
+  {
+   "tag": "r2",
+   "rounds": 2,
+   "single_bit": false,
+   "W": 2,
+   "N": 4194304,
+   "hits": 1048388,
+   "p_hat": 0.2499551773071289,
+   "trail_prob_2_minus_W": 0.25,
+   "ratio_p_over_trail": 0.9998207092285156,
+   "all_additions_valid": true,
+   "weight_sum": 2
+  }
+ ],
+ "note": "Simulation of the actual ChaCha column(+diagonal) round difference on random inputs; the witness output difference is observed with frequency >= 2^{-W}. Equality would indicate a single dominant trail (not proven)."
+}

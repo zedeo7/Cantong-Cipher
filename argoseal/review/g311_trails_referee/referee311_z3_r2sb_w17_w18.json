@@ -1,0 +1,26 @@
+{
+  "17": {
+    "rounds": 2,
+    "single_bit": true,
+    "single_bit_out": false,
+    "W": 17,
+    "result": "unsat",
+    "solve_seconds": 37.965,
+    "build_seconds": 0.314,
+    "n_additions": 32,
+    "n_weight_indicators": 992,
+    "total_seconds": 38.279
+  },
+  "18": {
+    "rounds": 2,
+    "single_bit": true,
+    "single_bit_out": false,
+    "W": 18,
+    "result": "unsat",
+    "solve_seconds": 38.852,
+    "build_seconds": 0.314,
+    "n_additions": 32,
+    "n_weight_indicators": 992,
+    "total_seconds": 39.166
+  }
+}

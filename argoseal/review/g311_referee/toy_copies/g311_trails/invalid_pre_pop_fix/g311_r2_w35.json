@@ -1,0 +1,20 @@
+{
+ "schema": "g311-z3-c20-trails-v1",
+ "rounds": 2,
+ "single_bit": false,
+ "weight_model": "sum_{additions} #{j<=30: not(a_j=b_j=g_j)}; validity local rule V1/V2",
+ "nvars_named": 3552,
+ "n_additions": 32,
+ "n_weight_indicators": 992,
+ "build_seconds": 0.31,
+ "checks": [
+  {
+   "W": 35,
+   "result": "unknown",
+   "seconds": 60.01
+  }
+ ],
+ "interpretation": [],
+ "wall_seconds": 60.36,
+ "z3_version": "5.5.0"
+}
