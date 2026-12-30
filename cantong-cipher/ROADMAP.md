@@ -56,6 +56,8 @@
 
 **G3.13 G4 证明冲刺（2026-12-30）**：[CANTONG-X-G3.13-EXECUTION.md](design/CANTONG-X-G3.13-EXECUTION.md)。条件定理：ideal jPRF + random P + CT-only 下 H512 的 random-P 两-key EM 归约，q_E=2 项 min{1,4q_P/2^512}；support-only EM 界被 C1/C2 反例否定；固定公开 P_T 有 P=id 反例且随机-P 模型不能迁移；Codex 外部数学输入用于 joint-PRF/EM 基准。**G4 仍 NO-GO；条件理论/小 n toy，不生产。**
 
+**G3.14 三个障碍修复（2026-12-30）**：[CANTONG-X-G3.14-EXECUTION.md](design/CANTONG-X-G3.14-EXECUTION.md)。H512 canonical v1.2（K_ak=Trunc32(HMAC-SHA512)，suite7/transform4，核心标签/v1、信封/AK标签/v2）消除跨哈希 joint 障碍，KAT三方一致；support-only 反例只适用于受限/相关密钥模型，不适用于真实独立均匀 X；固定 P_T 只能走理想置换假设、换 keyed 标准原语、放弃独立 EM 或继续 P_T-specific 证明。**G4 NO-GO；v1.2 条件候选，不生产。**
+
 ## 2A. 高压缩工作流（2026-12-26 后续，独立于 G3）
 
 - **设计**：[CANTONG-7Z-DESIGN.md](design/CANTONG-7Z-DESIGN.md) 已梳理 7z 的 LZMA2 solid、BCJ/BCJ2、Delta、PPMd、BZip2、DEFLATE、zstd 的取舍；建议第一阶段只采用 **LZMA2 solid**（保留 raw/DEFLATE/zstd），BCJ x86/ARM64 只作为后续可选过滤器，PPMd/BZip2/Delta/BCJ2 不进入首版 v4；不采用 7z AES/容器。设计还给出独立 **CANTONG4/version4/suite6** 草案（加密 manifest、逻辑内容流、块级格式），**未冻结、未实现**。

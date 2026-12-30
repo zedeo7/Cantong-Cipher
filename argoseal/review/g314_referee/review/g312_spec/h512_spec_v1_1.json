@@ -1,0 +1,97 @@
+{
+  "schema": "argoseal-g312-h512-spec-v1.1",
+  "spec_version": "canonical-v1.1",
+  "status": "research specification candidate; production format and G4 not frozen",
+  "base_spec": "argoseal/review/G3.11_H512_ENVELOPE.md canonical v1",
+  "scope": "X-Seed-H512 research envelope, ARGSEAL4/v4/suite6/transform3 placeholder; no production codec",
+  "conventions": {
+    "integer_encoding": "unsigned big-endian for every multi-byte prefix/context/counter field",
+    "slot_index_base": 0,
+    "slot_index_definition": "i is the zero-based actual slot index in Header order; 0 <= i < slot_count",
+    "x_scope": "X is sampled once per archive and shared by all recipient slots",
+    "archive_secrets": ["AK(32B, once per archive)", "nonce_prefix(16B, once per archive)", "X(128B, once per archive, shared)"],
+    "per_slot_randomness": ["slot_nonce_i(24B)", "X-Wing encapsulation #1", "X-Wing encapsulation #2"],
+    "ctx_definition": "ctx(i)=HBIND_v2 || BE16(i), where i is zero-based actual slot index",
+    "nonce_prefix_scope": "archive-level; used by header_tag/record nonce prefix and as K_aead salt, not as X-Seed Pad/Tag nonce",
+    "slot_nonce_scope": "per recipient slot; used in Pad block messages, T message, KDF labels via ctx/HBIND, and wrapped_ak AEAD nonce",
+    "wire_byte_order_exception": "ChaCha20/Poly1305 internal word/tag details follow the underlying A2/XChaCha20-Poly1305 primitive; all H512 protocol integers listed here are unsigned big-endian"
+  },
+  "labels": [
+    {"name": "L_H512_HBIND", "ascii_with_nul": "ARGSEAL4/h512/header-bind/v1\u0000", "ascii_len": 29, "hex": "4152475345414c342f683531322f6865616465722d62696e642f763100"},
+    {"name": "L_H512_AK", "ascii_with_nul": "ARGSEAL4/h512/ak-wrap-key/v1\u0000", "ascii_len": 29, "hex": "4152475345414c342f683531322f616b2d777261702d6b65792f763100"},
+    {"name": "L_H512_AK_AAD", "ascii_with_nul": "ARGSEAL4/h512/ak-wrap-aad/v1\u0000", "ascii_len": 29, "hex": "4152475345414c342f683531322f616b2d777261702d6161642f763100"},
+    {"name": "L_H512_PADKEY", "ascii_with_nul": "ARGSEAL4/h512/pad-key/v1\u0000", "ascii_len": 25, "hex": "4152475345414c342f683531322f7061642d6b65792f763100"},
+    {"name": "L_H512_TAGKEY", "ascii_with_nul": "ARGSEAL4/h512/tag-key/v1\u0000", "ascii_len": 25, "hex": "4152475345414c342f683531322f7461672d6b65792f763100"},
+    {"name": "L_H512_PAD", "ascii_with_nul": "ARGSEAL4/h512/pad/v1\u0000", "ascii_len": 21, "hex": "4152475345414c342f683531322f7061642f763100"},
+    {"name": "L_H512_TAG", "ascii_with_nul": "ARGSEAL4/h512/xseed-tag/v1\u0000", "ascii_len": 27, "hex": "4152475345414c342f683531322f78736565642d7461672f763100"},
+    {"name": "L_H512_HTAG", "ascii_with_nul": "ARGSEAL4/h512/header-tag/v1\u0000", "ascii_len": 28, "hex": "4152475345414c342f683531322f6865616465722d7461672f763100"},
+    {"name": "L_H512_AEADKEY", "ascii_with_nul": "ARGSEAL4/h512/aead-key/v1\u0000", "ascii_len": 26, "hex": "4152475345414c342f683531322f616561642d6b65792f763100"},
+    {"name": "L_H512_CHUNK", "ascii_with_nul": "ARGSEAL4/h512/chunk/v1\u0000", "ascii_len": 23, "hex": "4152475345414c342f683531322f6368756e6b2f763100"},
+    {"name": "L_H512_FOOTER", "ascii_with_nul": "ARGSEAL4/h512/footer/v1\u0000", "ascii_len": 24, "hex": "4152475345414c342f683531322f666f6f7465722f763100"},
+    {"name": "L_H512_EOF", "ascii_with_nul": "ARGSEAL4/h512/eof/v1\u0000", "ascii_len": 21, "hex": "4152475345414c342f683531322f656f662f763100"}
+  ],
+  "header": {
+    "prefix_size": 48,
+    "slot_size": 2520,
+    "slot_public_size": 2280,
+    "header_tag_size": 16,
+    "slot_count_min": 1,
+    "slot_count_max": 256,
+    "header_len_formula": "64 + 2520*N",
+    "header_tag_offset_formula": "48 + 2520*N",
+    "last_slot_offset_formula": "48 + 2520*(N-1)",
+    "prefix_fields": [
+      {"name": "magic", "offset": 0, "length": 8, "encoding": "bytes", "constraint": "ASCII ARGSEAL4"},
+      {"name": "version", "offset": 8, "length": 2, "encoding": "u16be", "constraint": "4"},
+      {"name": "suite_id", "offset": 10, "length": 2, "encoding": "u16be", "constraint": "6"},
+      {"name": "flags", "offset": 12, "length": 2, "encoding": "u16be", "constraint": "0"},
+      {"name": "payload_kind", "offset": 14, "length": 1, "encoding": "u8", "constraint": "1 or 2"},
+      {"name": "transform_id", "offset": 15, "length": 1, "encoding": "u8", "constraint": "3"},
+      {"name": "header_len", "offset": 16, "length": 4, "encoding": "u32be", "constraint": "64+2520*N and equals actual header length"},
+      {"name": "chunk_size", "offset": 20, "length": 4, "encoding": "u32be", "constraint": "1048576"},
+      {"name": "nonce_prefix", "offset": 24, "length": 16, "encoding": "bytes", "constraint": "CSPRNG, per archive"},
+      {"name": "slot_count", "offset": 40, "length": 2, "encoding": "u16be", "constraint": "N in 1..256"},
+      {"name": "reserved0", "offset": 42, "length": 2, "encoding": "u16be", "constraint": "0"},
+      {"name": "reserved1", "offset": 44, "length": 4, "encoding": "u32be", "constraint": "0"}
+    ],
+    "slot_fields": [
+      {"name": "recipient_hint", "offset": 0, "length": 16, "encoding": "bytes"},
+      {"name": "slot_nonce", "offset": 16, "length": 24, "encoding": "bytes", "scope": "per slot CSPRNG"},
+      {"name": "kem_ct1", "offset": 40, "length": 1120, "encoding": "bytes", "maps_to": "ss1 via X-Wing decapsulation"},
+      {"name": "kem_ct2", "offset": 1160, "length": 1120, "encoding": "bytes", "maps_to": "ss2 via independent X-Wing decapsulation"},
+      {"name": "wrapped_ak", "offset": 2280, "length": 48, "encoding": "bytes", "formula": "XChaCha20-Poly1305(K_ak_i, slot_nonce_i, AK, AAD=L_H512_AK_AAD||ctx_i)"},
+      {"name": "C", "offset": 2328, "length": 128, "encoding": "bytes", "formula": "X xor Pad_i"},
+      {"name": "T", "offset": 2456, "length": 64, "encoding": "bytes", "formula": "HMAC-SHA512(K_tag_i, L_H512_TAG||ctx_i||slot_nonce_i||C_i)"}
+    ],
+    "tail_fields": [
+      {"name": "header_tag", "offset_formula": "48 + 2520*N", "length": 16, "encoding": "bytes", "formula": "XChaCha20-Poly1305(AK, nonce_prefix||BE64(0xC000000000000000), empty, AAD=L_H512_HTAG||prefix(48)||all full slots)"}
+    ],
+    "boundaries": [
+      {"N": 1, "public_slots_bytes": 2280, "last_slot_offset": 48, "header_tag_offset": 2568, "header_len": 2584},
+      {"N": 2, "public_slots_bytes": 4560, "last_slot_offset": 2568, "header_tag_offset": 5088, "header_len": 5104},
+      {"N": 256, "public_slots_bytes": 583680, "last_slot_offset": 642648, "header_tag_offset": 645168, "header_len": 645184}
+    ]
+  },
+  "formulas": {
+    "hbinding": "HBIND_v2 = SHA-256(L_H512_HBIND || prefix(48) || slot_public_0(2280) || ... || slot_public_{N-1}(2280))",
+    "slot_public": "recipient_hint16 || slot_nonce24 || kem_ct1(1120) || kem_ct2(1120)",
+    "ctx": "ctx_i = HBIND_v2 || BE16(i), i zero-based in 0..N-1",
+    "k_raw": "K_raw_i = ss1_i || ss2_i (64B, secret HMAC key; not exposed)",
+    "k_pad": "K_pad_i = HMAC-SHA512(K_raw_i, L_H512_PADKEY || ctx_i) (64B)",
+    "k_tag": "K_tag_i = HMAC-SHA512(K_raw_i, L_H512_TAGKEY || ctx_i) (64B)",
+    "k_ak": "K_ak_i = HMAC-SHA256(K_raw_i, L_H512_AK || ctx_i) (32B; both ss required)",
+    "pad": "Pad_i = HMAC-SHA512(K_pad_i, L_H512_PAD||ctx_i||slot_nonce_i||BE32(0)) || HMAC-SHA512(K_pad_i, L_H512_PAD||ctx_i||slot_nonce_i||BE32(1)) (128B)",
+    "C": "C_i = X xor Pad_i (128B); same X for every slot",
+    "T": "T_i = HMAC-SHA512(K_tag_i, L_H512_TAG||ctx_i||slot_nonce_i||C_i) (64B, full, no truncation)",
+    "K_in": "K_in = X[0:64]",
+    "K_out": "K_out = X[64:128]",
+    "wrapped_ak": "wrapped_ak_i = XChaCha20-Poly1305.Seal(K_ak_i, nonce=slot_nonce_i, plaintext=AK, AAD=L_H512_AK_AAD||ctx_i)",
+    "header_tag": "header_tag = XChaCha20-Poly1305.Seal(AK, nonce=nonce_prefix||BE64(0xC000000000000000), plaintext=empty, AAD=L_H512_HTAG||prefix(48)||all full slots)",
+    "H_full": "H_full = SHA-256(full header including header_tag)",
+    "K_aead": "K_aead = HKDF-SHA-256(IKM=AK, salt=nonce_prefix, info=L_H512_AEADKEY||H_full, L=32)"
+  },
+  "kat": {
+    "core_vector_file": "h512_kat_core_v1_1.json",
+    "vector_scope": "K_raw/K_pad/K_tag/K_ak/Pad/C/T/K_in/K_out only; ctx is direct KAT input, not a claim about a real HBIND+index value. wrapped_ak/header_tag need AK, nonce_prefix and full slots and are outside this core vector."
+  }
+}

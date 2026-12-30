@@ -1,0 +1,44 @@
+{
+  "schema": "argoseal-g314-h512-kat-core-v1.2",
+  "spec_version": "canonical-v1.2",
+  "purpose": "v1.2 shared core KAT for independent Python/Go reference implementations; not a security proof or production-format KAT.",
+  "label_profile": "L_H512V2_* /v2 envelope/AK labels; L_H512_PADKEY/TAGKEY/PAD/TAG stay /v1",
+  "vector_scope": "same fixed core inputs as v1.1. K_raw, K_pad, K_tag, Pad, C, T, K_in, K_out are byte-identical to v1.1; K_ak differs. ctx is a direct KAT input, not asserted to be a real HBIND. wrapped_ak/header_tag need AK/nonce_prefix/slots and are outside this core KAT.",
+  "inputs": {
+    "ss1_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "ss2_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "ctx_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021",
+    "slot_nonce_hex": "404142434445464748494a4b4c4d4e4f5051525354555657",
+    "X_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+  },
+  "expected_outputs": {
+    "K_raw_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "K_pad_hex": "35fa3697fe8e017e825200142ebeae14b448ff2e3d8ffca433fd8f8b29a4f8c4d2c26b96da36f46a5e03b86d845957558da4a76b63920d969b5a8e84f5bce177",
+    "K_tag_hex": "335a4298c0cf5dd0f37628a694c6faf6cf0203f43926d5062c4280f7a68a8138f39064fd83ca8b283174f9aeec28abc42c24f9ed8c023469791e6a1f55b0f9a6",
+    "K_ak_hex": "7b67169aa6c154c72f96f1d45d833a37cdf0819d916d7f489cf83f0c877a2289",
+    "Pad_hex": "ab1ff165e63cc0b2962fd5b9f8462cb5f00c1d542e97661c419fee33056a2d3caf58b7bd6819a807f0ff203e42f7c351a258e46045c629d1abde700ae7fa6a20475021eb93f1e79a2558e95cc04033c560039ca37d849c6c5a48a3beff6e225ebdcc6c80fa0611e14b90bfb98fe99c60bc73dd20b45632c924b2e652d6d523fd",
+    "C_hex": "ab1ef366e239c6b59e26dfb2f44b22bae01d0f473a82700b5986f428197733238f79959e4c3c8e20d8d60a156edaed7e9269d65371f31fe693e74a31dbc7541f071163a8d7b4a1dd6d11a3178c0d7d8a3052cef029d1ca3b0211f9e5a3337c01ddad0ee39e63778623f9d5d2e384f20fcc02af53c02344be5ccb9c29aaa85d82",
+    "T_hex": "ac4afe0b0383403269a10329bae16d97bff886c9856576b5a89755408bcead4868cf79812aa2e7da87e4811fae4b6c2da7e348a00beb31c7f608d841286b9978",
+    "K_in_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "K_out_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+  },
+  "comparison_to_v1_1": {
+    "same_inputs": true,
+    "unchanged_outputs": [
+      "K_raw_hex",
+      "K_pad_hex",
+      "K_tag_hex",
+      "Pad_hex",
+      "C_hex",
+      "T_hex",
+      "K_in_hex",
+      "K_out_hex"
+    ],
+    "changed_outputs": [
+      "K_ak_hex"
+    ],
+    "reason": "K_ak changes from HMAC-SHA256(K_raw,L_AK||ctx) to Trunc32(HMAC-SHA512(K_raw,L_AK_v2||ctx)); envelope/AK labels use /v2, shared core KDF labels remain /v1.",
+    "old_K_ak_hex": "da13f12c275878d25177a3854dea70ac767495f209f95b27ee1987ffe80499ad",
+    "new_K_ak_hex": "7b67169aa6c154c72f96f1d45d833a37cdf0819d916d7f489cf83f0c877a2289"
+  }
+}

@@ -1,0 +1,90 @@
+{
+ "note": "Arithmetic/route table only; not a security proof. qP baseline is the conditional random-P transcript baseline quoted in G3.13 G4 proof (bad event <=2 q_E q_P/N); exact literature constants are not independently verified here.",
+ "qP_examples": {
+  "qP=2^64": {
+   "baseline_bound_min_1_4qP_over_N": 5.503284107318959e-135,
+   "bound_log2_approx": -446
+  },
+  "qP=2^128": {
+   "baseline_bound_min_1_4qP_over_N": 1.0151767349262597e-115,
+   "bound_log2_approx": -382
+  },
+  "qP=2^256": {
+   "baseline_bound_min_1_4qP_over_N": 3.454467422037778e-77,
+   "bound_log2_approx": -254
+  },
+  "qP=2^384": {
+   "baseline_bound_min_1_4qP_over_N": 1.1754943508222875e-38,
+   "bound_log2_approx": -126
+  },
+  "qP=2^496": {
+   "baseline_bound_min_1_4qP_over_N": 6.103515625e-05,
+   "bound_log2_approx": -14
+  },
+  "qP=2^500": {
+   "baseline_bound_min_1_4qP_over_N": 0.0009765625,
+   "bound_log2_approx": -10
+  },
+  "qP=2^508": {
+   "baseline_bound_min_1_4qP_over_N": 0.25,
+   "bound_log2_approx": -2
+  },
+  "qP=2^510": {
+   "baseline_bound_min_1_4qP_over_N": 1,
+   "bound_log2_approx": null
+  },
+  "qP=2^511": {
+   "baseline_bound_min_1_4qP_over_N": 1,
+   "bound_log2_approx": null
+  },
+  "qP=2^512": {
+   "baseline_bound_min_1_4qP_over_N": 1,
+   "bound_log2_approx": null
+  }
+ },
+ "routes": [
+  {
+   "route": "A_ideal_permutation_model",
+   "assumption": "P_T is explicitly modeled as a uniform public random permutation A4",
+   "real_object_proof": false,
+   "code_or_format_change": "none (model/declaration only)",
+   "qP_budget_note": "conditional random-P baseline only; q_P must be far below N; fixed public P_T can be evaluated offline and no actual bound"
+  },
+  {
+   "route": "B1_keyed_Threefish512",
+   "assumption": "Threefish-512 keyed tweakable PRP / ideal cipher heuristic; no formal PRP proof",
+   "real_object_proof": false,
+   "key_bytes": 64,
+   "block_bytes": 64,
+   "tweak_bytes": 16,
+   "x_bytes": 128,
+   "blocks_for_X": 2,
+   "standard": "Skein core, SHA-3 finalist; not a NIST final cipher/standard",
+   "code_or_format_change": "new KEM/suite fields; replace H512 pad/EM core; K_enc/tag/ctx",
+   "cca": "not an AEAD by itself; EtM/verify full HMAC-SHA512 tag before decrypt"
+  },
+  {
+   "route": "B2_keyed_AES256",
+   "assumption": "AES-256 PRP/PRF or AES-256-GCM AEAD; standard cipher assumption",
+   "real_object_proof": false,
+   "key_bytes": 32,
+   "block_bytes": 16,
+   "x_bytes": 128,
+   "blocks_for_X": 8,
+   "standard": "AES is standard/FIPS 197, widely analyzed; block/key size differs from 512-bit EM",
+   "code_or_format_change": "replace EM/P_T core by AES mode/AEAD; new nonce/tag design; key entropy <=256",
+   "cca": "use AES-GCM or EtM with a standard AEAD; raw CTR/ECB is not CCA"
+  },
+  {
+   "route": "C_drop_independent_EM",
+   "assumption": "outer XChaCha20-Poly1305 standard AEAD with K_aead/KDF assumptions",
+   "real_object_proof": false,
+   "key_bytes": 32,
+   "block_bytes": 64,
+   "x_bytes": 0,
+   "standard": "XChaCha20-Poly1305 standard construction/analysis (A2 outer AEAD)",
+   "code_or_format_change": "remove/disable T64-2/H512 independent EM layer; keep outer AEAD",
+   "note": "avoids fixed-P_T requirement; does not prove P_T; suite5 stays experimental/default-off"
+  }
+ ]
+}

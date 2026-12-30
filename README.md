@@ -72,6 +72,7 @@ Cantong-X 的公开结果与证据保存在 [`argoseal/review/`](argoseal/review
 - [Cantong-X G3.11 H512 与缩轮 trail](cantong-cipher/design/CANTONG-X-G3.11-EXECUTION.md) · [G3.11 独立复核](argoseal/review/G3.11_REFEREE.md)
 - [Cantong-X G3.12 H512 规范 v1.1、KAT 与 G4 游戏](cantong-cipher/design/CANTONG-X-G3.12-EXECUTION.md) · [G3.12 独立复核](argoseal/review/G3.12_REFEREE.md)
 - [Cantong-X G3.13 G4 证明冲刺与数学障碍](cantong-cipher/design/CANTONG-X-G3.13-EXECUTION.md) · [G3.13 独立复核](argoseal/review/G3.13_REFEREE.md)
+- [Cantong-X G3.14 三个障碍的修复](cantong-cipher/design/CANTONG-X-G3.14-EXECUTION.md) · [G3.14 独立复核](argoseal/review/G3.14_REFEREE.md)
 - [A2 规范](argoseal/docs/SPEC-A2.md) · [参考实现与构建说明](argoseal/README.md)
 
 ### 仓库结构
@@ -153,6 +154,7 @@ Public results and evidence for Cantong-X are collected under [`argoseal/review/
 - [Cantong-X G3.11 H512 and reduced-round trails](cantong-cipher/design/CANTONG-X-G3.11-EXECUTION.md) · [G3.11 independent review](argoseal/review/G3.11_REFEREE.md)
 - [Cantong-X G3.12 H512 spec v1.1, KAT and G4 game](cantong-cipher/design/CANTONG-X-G3.12-EXECUTION.md) · [G3.12 independent review](argoseal/review/G3.12_REFEREE.md)
 - [Cantong-X G3.13 G4 proof sprint and mathematical obstructions](cantong-cipher/design/CANTONG-X-G3.13-EXECUTION.md) · [G3.13 independent review](argoseal/review/G3.13_REFEREE.md)
+- [Cantong-X G3.14 fixes for the three obstructions](cantong-cipher/design/CANTONG-X-G3.14-EXECUTION.md) · [G3.14 independent review](argoseal/review/G3.14_REFEREE.md)
 - [A2 specification](argoseal/docs/SPEC-A2.md) · [Reference implementation](argoseal/README.md)
 
 ### Repository layout

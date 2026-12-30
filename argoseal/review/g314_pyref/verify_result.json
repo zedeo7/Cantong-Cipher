@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "schema": "cantong-x-g314-h512-pyref-kat-v12/1",
+  "spec_version": "canonical-v1.2",
+  "checked_fields": [
+    "K_raw",
+    "K_pad",
+    "K_tag",
+    "K_ak",
+    "Pad",
+    "C",
+    "T",
+    "K_in",
+    "K_out"
+  ],
+  "K_ak_is_leftmost32_of_sha512": true,
+  "K_ak_differs_from_v11_hmac_sha256": true
+}

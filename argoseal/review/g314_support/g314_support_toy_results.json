@@ -1,0 +1,119 @@
+{
+  "purpose": "G3.14 T3 finite toy: H512 support-only resolution and v1.2 same-family K_ak checks; not a security proof.",
+  "v12_labels": {
+    "label_count": 12,
+    "all_unique": true,
+    "all_one_terminal_nul": true,
+    "prefix_pairs": [],
+    "L_H512V2_AK": [
+      "ARGSEAL4/h512/ak-wrap-key/v2\u0000"
+    ],
+    "L_H512_PADKEY": [
+      "ARGSEAL4/h512/pad-key/v1\u0000"
+    ],
+    "L_H512_TAGKEY": [
+      "ARGSEAL4/h512/tag-key/v1\u0000"
+    ],
+    "changed_labels": [
+      "L_H512V2_HBIND",
+      "L_H512V2_AK",
+      "L_H512V2_AK_AAD",
+      "L_H512V2_HTAG",
+      "L_H512V2_AEADKEY",
+      "L_H512V2_CHUNK",
+      "L_H512V2_FOOTER",
+      "L_H512V2_EOF"
+    ],
+    "unchanged_labels": [
+      "L_H512_PADKEY",
+      "L_H512_TAGKEY",
+      "L_H512_PAD",
+      "L_H512_TAG"
+    ],
+    "note": "Prefix-free byte labels are necessary for injective HMAC messages; fixed-length/version-distinct labels are the design's domain separation."
+  },
+  "v12_kat": {
+    "kraw_matches": true,
+    "kpad_matches_expected": true,
+    "ktag_matches_expected": true,
+    "kak_v2_matches_expected": true,
+    "kak_v2": "7b67169aa6c154c72f96f1d45d833a37cdf0819d916d7f489cf83f0c877a2289",
+    "kak_v1_sha256": "da13f12c275878d25177a3854dea70ac767495f209f95b27ee1987ffe80499ad",
+    "v1_v2_kak_equal": false,
+    "kak_v2_equals_kpad_prefix": false,
+    "kak_v2_equals_ktag_prefix": false,
+    "note": "Only K_ak changes in the fixed direct-ctx core KAT; K_pad/K_tag are byte-identical to v1.1 by the unchanged /v1 core labels."
+  },
+  "v12_same_family_relations": {
+    "trials": 2000,
+    "counts": {
+      "Kpad_eq_Ktag": 0,
+      "Kak_eq_prefix32_Kpad": 0,
+      "Kak_eq_prefix32_Ktag": 0,
+      "prefix32_Kpad_eq_prefix32_Ktag": 0,
+      "Kak_v2_eq_Kak_v1_sha256": 0
+    },
+    "note": "Empirical structural sanity check only. Domain separation plus HMAC-SHA512 PRF is the formal argument; collisions are not asserted impossible, only negligible (~2^-256 / 2^-512)."
+  },
+  "truncation_preimage_toy": {
+    "domain_N": 4096,
+    "output_size": 64,
+    "output_bits": 6,
+    "mean_bucket": 64.0,
+    "observed_mean_bucket": 64,
+    "min_bucket": 49,
+    "max_bucket": 81,
+    "expected_trials_to_find_any_preimage": 64,
+    "expected_trials_to_find_true_key": 4096,
+    "true_key_fraction_for_random_consistent_key": 0.000244140625,
+    "note": "A small K_ak output only restricts K_raw to a large bucket. Finding one preimage is cheap relative to finding the true K_raw; with known X, each false preimage is rejected by Pad/Tag, and all preimages would require scanning the 512-bit domain. This is the IFM intuition, not a real HMAC theorem."
+  },
+  "h512_sampling_vs_cover": {
+    "n": 6,
+    "N": 64,
+    "trials": 300,
+    "true_key_distribution_support": 4096,
+    "mean_candidate_X_image": 40.31666666666667,
+    "mean_candidate_Kin_projection": 30.17,
+    "mean_candidate_Kout_projection": 30.29,
+    "mean_TV_pushforward_vs_uniform_on_image": 0.21342990276385185,
+    "note": "Candidate image is the range of k -> C xor Pad(k) / G(F0(k)); true X is sampled U_{N^2}. A set is not a probability law: the image law weighted by uniform K_raw has preimage weights, and uniform-on-image is a further artificial choice."
+  },
+  "support_resolution_attacks": {
+    "n": 6,
+    "N": 64,
+    "trials": 20000,
+    "D0_support": 4096,
+    "C1_low_seed_support": 4,
+    "C2_low_seed_support": 8,
+    "C1_attack_under_D0": {
+      "real_accept": 0.0631,
+      "ideal_accept": 0.0614,
+      "advantage": 0.0017000000000000001,
+      "exact_expected_adv": 0.0
+    },
+    "C1_attack_under_C1_seed_law": {
+      "real_accept": 1.0,
+      "ideal_accept": 0.0625,
+      "advantage": 0.9375
+    },
+    "C2_attack_under_D0": {
+      "real_accept": 0.1172,
+      "ideal_accept": 0.11825,
+      "advantage": -0.00105
+    },
+    "C2_attack_under_C2_seed_law": {
+      "real_accept": 1.0,
+      "ideal_accept": 0.11825,
+      "advantage": 0.88175,
+      "theoretical_lower_bound": 0.875
+    },
+    "note": "D0 is the actual H512 X sampling law (independent uniform N^2). The C1/C2 attacks are near-perfect only for their matching shaped laws; the same attack under D0 has the ideal/random acceptance rate (advantage 0 in C1)."
+  },
+  "notes": [
+    "Actual H512 sampling: X uniform 1024 bits, K_in/K_out independent uniform 512 bits; candidate image ~0.632N is not a sampling distribution.",
+    "In the jPRF ideal hybrid, C/T are independent of X and the EM keys are independent uniform; the Codex baseline applies only there.",
+    "C1/C2-shaped low-entropy seed definitions can reproduce the counterexamples, but the canonical v1.1/v1.2 X sampling does not.",
+    "v1.2 same-family argument still relies on HMAC-SHA512 multi-query/nested PRF and domain separation; it does not prove HMAC PRF or eliminate fixed P_T/A6 obligations."
+  ]
+}

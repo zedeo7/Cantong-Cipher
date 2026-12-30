@@ -1,0 +1,44 @@
+{
+  "our_v12_kat": "h512_kat_v12.json",
+  "T2_core_schema": "argoseal-g314-h512-kat-core-v1.2",
+  "T2_label_profile": "L_H512V2_* /v2 envelope/AK labels; L_H512_PADKEY/TAGKEY/PAD/TAG stay /v1",
+  "inputs_match": {
+    "ss1_hex": true,
+    "ss2_hex": true,
+    "ctx_hex": true,
+    "slot_nonce_hex": true,
+    "X_hex": true
+  },
+  "outputs_match": {
+    "K_raw_hex": true,
+    "K_pad_hex": true,
+    "K_tag_hex": true,
+    "K_ak_hex": true,
+    "Pad_hex": true,
+    "C_hex": true,
+    "T_hex": true,
+    "K_in_hex": true,
+    "K_out_hex": true
+  },
+  "all_inputs_match": true,
+  "all_outputs_match": true,
+  "labels_match_final_spec": {
+    "PADKEY": true,
+    "TAGKEY": true,
+    "AK": true,
+    "PAD": true,
+    "TAG": true
+  },
+  "compared_with_v11_result_json": {
+    "K_raw": true,
+    "K_pad": true,
+    "K_tag": true,
+    "K_ak": false,
+    "Pad": true,
+    "C": true,
+    "T": true,
+    "K_in": true,
+    "K_out": true
+  },
+  "v11_K_ak_hex": "da13f12c275878d25177a3854dea70ac767495f209f95b27ee1987ffe80499ad"
+}

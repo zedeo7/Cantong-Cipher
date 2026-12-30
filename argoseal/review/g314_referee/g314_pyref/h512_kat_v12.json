@@ -1,0 +1,119 @@
+{
+  "schema": "cantong-x-g314-h512-pyref-kat-v12/1",
+  "spec_version": "canonical-v1.2",
+  "spec": "H512 canonical v1.2 (G3.14 T2 final spec JSON; /v2 AK/envelope profile with shared core KDF labels kept /v1)",
+  "normative_spec": "argoseal/review/g314_spec/h512_spec_v1_2.json; shared core KAT h512_kat_core_v1_2.json",
+  "label_policy": "L_H512V2_AK = ARGSEAL4/h512/ak-wrap-key/v2\\0; L_H512_PADKEY/TAGKEY/PAD/TAG remain /v1 per final T2 spec; suite_id=7, transform_id=4 placeholder for envelope (outside this core KAT)",
+  "scope": "v1.2 core byte reference only; no X-Wing/KEM/AEAD/header/new suite; not production or a security proof",
+  "change_from_v11": "K_ak = Trunc32(HMAC-SHA512(K_raw, L_H512V2_AK||ctx)) with L_H512V2_AK=/v2; the four shared core KDF labels PADKEY/TAGKEY/PAD/TAG stay /v1 per final T2 spec, so only K_ak changes for the same direct ctx inputs",
+  "labels": {
+    "PADKEY": {
+      "ascii": "ARGSEAL4/h512/pad-key/v1\\0",
+      "hex": "4152475345414c342f683531322f7061642d6b65792f763100"
+    },
+    "TAGKEY": {
+      "ascii": "ARGSEAL4/h512/tag-key/v1\\0",
+      "hex": "4152475345414c342f683531322f7461672d6b65792f763100"
+    },
+    "AK": {
+      "ascii": "ARGSEAL4/h512/ak-wrap-key/v2\\0",
+      "hex": "4152475345414c342f683531322f616b2d777261702d6b65792f763200"
+    },
+    "PAD": {
+      "ascii": "ARGSEAL4/h512/pad/v1\\0",
+      "hex": "4152475345414c342f683531322f7061642f763100"
+    },
+    "TAG": {
+      "ascii": "ARGSEAL4/h512/xseed-tag/v1\\0",
+      "hex": "4152475345414c342f683531322f78736565642d7461672f763100"
+    }
+  },
+  "inputs": {
+    "ss1": {
+      "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "bytes": 32,
+      "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+    },
+    "ss2": {
+      "hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "bytes": 32,
+      "sha256": "72dbb7336c76780023f83da4c355f2eeea85733b13d3477697917790c1229084"
+    },
+    "ctx": {
+      "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021",
+      "bytes": 34,
+      "sha256": "14cdbf171499f86bd18b262243d669067efbdbb5431a48289cf02f2b5448b3d4"
+    },
+    "nonce": {
+      "hex": "404142434445464748494a4b4c4d4e4f5051525354555657",
+      "bytes": 24,
+      "sha256": "122e47ced9afa0c6f8e98e36b8aa7e25ddb7d9f418c8241c3620cfe5663c92c6"
+    }
+  },
+  "K_ak_full_hmac_sha512": {
+    "hex": "7b67169aa6c154c72f96f1d45d833a37cdf0819d916d7f489cf83f0c877a2289095beb5ecaee3b67069e24a75493128451cd4ca1953b478a78812068f7726996",
+    "bytes": 64,
+    "sha256": "dbb8b583de5f900dd01358961a867630cdd302aee54266dbe6f69a5f3df317db"
+  },
+  "construction": {
+    "K_raw": "ss1 || ss2 (64B)",
+    "K_pad": "HMAC-SHA512(K_raw, PADKEY||ctx)",
+    "K_tag": "HMAC-SHA512(K_raw, TAGKEY||ctx)",
+    "K_ak": "HMAC-SHA512(K_raw, AK||ctx)[0:32] (leftmost 32B truncation); NOT HMAC-SHA256 and NOT the suffix",
+    "Pad": "HMAC-SHA512(K_pad, PAD||ctx||nonce||BE32(0)) || HMAC-SHA512(K_pad, PAD||ctx||nonce||BE32(1))",
+    "C": "X xor Pad (128B)",
+    "T": "HMAC-SHA512(K_tag, TAG||ctx||nonce||C), full 64B",
+    "K_in": "X[0:64]",
+    "K_out": "X[64:128]"
+  },
+  "K_raw": {
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "bytes": 64,
+    "sha256": "fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108"
+  },
+  "K_pad": {
+    "hex": "35fa3697fe8e017e825200142ebeae14b448ff2e3d8ffca433fd8f8b29a4f8c4d2c26b96da36f46a5e03b86d845957558da4a76b63920d969b5a8e84f5bce177",
+    "bytes": 64,
+    "sha256": "1edfd4a894c8fabba026fa477c0aa06dc235f7e63883aaa878e137f004691d48"
+  },
+  "K_tag": {
+    "hex": "335a4298c0cf5dd0f37628a694c6faf6cf0203f43926d5062c4280f7a68a8138f39064fd83ca8b283174f9aeec28abc42c24f9ed8c023469791e6a1f55b0f9a6",
+    "bytes": 64,
+    "sha256": "a67f810d09c1896bf79c5c7d319d683b47ed9dae204382d1d4b3fe1264bf4080"
+  },
+  "K_ak": {
+    "hex": "7b67169aa6c154c72f96f1d45d833a37cdf0819d916d7f489cf83f0c877a2289",
+    "bytes": 32,
+    "sha256": "435996ea75afc3ade2d24d085b126c0f32027c5d374888ef2c663d6268629601"
+  },
+  "Pad": {
+    "hex": "ab1ff165e63cc0b2962fd5b9f8462cb5f00c1d542e97661c419fee33056a2d3caf58b7bd6819a807f0ff203e42f7c351a258e46045c629d1abde700ae7fa6a20475021eb93f1e79a2558e95cc04033c560039ca37d849c6c5a48a3beff6e225ebdcc6c80fa0611e14b90bfb98fe99c60bc73dd20b45632c924b2e652d6d523fd",
+    "bytes": 128,
+    "sha256": "5cbbdeb935b3064102a5f11f3a0d4638ec7854a968a11167fdbef388beef4895"
+  },
+  "C": {
+    "hex": "ab1ef366e239c6b59e26dfb2f44b22bae01d0f473a82700b5986f428197733238f79959e4c3c8e20d8d60a156edaed7e9269d65371f31fe693e74a31dbc7541f071163a8d7b4a1dd6d11a3178c0d7d8a3052cef029d1ca3b0211f9e5a3337c01ddad0ee39e63778623f9d5d2e384f20fcc02af53c02344be5ccb9c29aaa85d82",
+    "bytes": 128,
+    "sha256": "6845f62ae5762b54637f956b4fd5b0f3c59cdfb094ae70f8ec1d81cc88026207"
+  },
+  "T": {
+    "hex": "ac4afe0b0383403269a10329bae16d97bff886c9856576b5a89755408bcead4868cf79812aa2e7da87e4811fae4b6c2da7e348a00beb31c7f608d841286b9978",
+    "bytes": 64,
+    "sha256": "53b88a2a506d57d22dd76010219432dd3e18b92473d5ee450d8598d00ef7ff6f"
+  },
+  "K_in": {
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "bytes": 64,
+    "sha256": "fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108"
+  },
+  "K_out": {
+    "hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+    "bytes": 64,
+    "sha256": "9afaeef005e286957ee9a18a2481a75c7fc7ba74bae8de50ffa6127b12a62cae"
+  },
+  "X": {
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+    "bytes": 128,
+    "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+  }
+}

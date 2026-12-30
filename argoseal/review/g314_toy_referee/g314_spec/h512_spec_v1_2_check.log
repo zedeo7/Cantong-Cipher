@@ -1,0 +1,8 @@
+command: python review/g314_spec/h512_spec_v1_2_check.py
+python: 3.12.14
+spec_version: canonical-v1.2
+all_checks_pass: True
+checks: 48 / 48 pass
+old K_ak (v1.1 HMAC-SHA256): da13f12c275878d25177a3854dea70ac767495f209f95b27ee1987ffe80499ad
+new K_ak (v1.2 Trunc32(HMAC-SHA512)): 7b67169aa6c154c72f96f1d45d833a37cdf0819d916d7f489cf83f0c877a2289
+core outputs except K_ak identical to v1.1: true
